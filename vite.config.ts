@@ -6,6 +6,7 @@ export default defineConfig({
   server: {
     allowedHosts: [
       'www.gemoraapparel.lk',
+      'https://gemorafe-727633019198.us-central1.run.app'
     ]
   },
   preview: {
@@ -13,6 +14,7 @@ export default defineConfig({
     port: 8080,
     allowedHosts: [
       'www.gemoraapparel.lk',
+      'https://gemorafe-727633019198.us-central1.run.app'
     ]
   }
 })
