@@ -1,0 +1,55 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Hero } from '../components/home/Hero';
+import { TrustMarquee } from '../components/home/TrustMarquee';
+import { ServicesPreview } from '../components/home/ServicesPreview';
+import { CategoryStrip } from '../components/home/CategoryStrip';
+import { BrandIntro } from '../components/home/BrandIntro';
+import { WhyChooseUs } from '../components/home/WhyChooseUs';
+import { HowItWorks } from '../components/home/HowItWorks';
+import { StoriesTeaser } from '../components/home/StoriesTeaser';
+import { Testimonials } from '../components/home/Testimonials';
+import { SectionHeading } from '../components/SectionHeading';
+import { FaqAccordion } from '../components/FaqAccordion';
+import { CtaBanner } from '../components/CtaBanner';
+
+export function Home() {
+  return (
+    <main>
+      <Hero />
+      <TrustMarquee />
+      <ServicesPreview />
+      <BrandIntro />
+      <CategoryStrip />
+      <WhyChooseUs />
+      <HowItWorks />
+      <StoriesTeaser />
+      <Testimonials />
+
+      <section className="bg-ink py-20 lg:py-28" aria-labelledby="home-faq-heading">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <SectionHeading
+                eyebrow="FAQ"
+                title={<span id="home-faq-heading">Questions we hear most</span>}
+                description="Everything about minimums, timelines, artwork and delivery — answered before you ask." />
+              
+              <Link
+                to="/faq"
+                className="mt-8 inline-block text-[11px] uppercase tracking-widest2 text-gold transition hover:text-gold-light">
+                
+                See all questions
+              </Link>
+            </div>
+            <div className="lg:col-span-8">
+              <FaqAccordion limit={5} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CtaBanner />
+    </main>);
+
+}

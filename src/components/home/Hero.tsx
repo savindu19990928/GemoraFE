@@ -1,0 +1,148 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { useQuote } from '../../contexts/QuoteContext';
+import { IMAGES, LOGO_IMAGE, STATS } from '../../data/site';
+
+const HEADLINE = ['Custom', 'Promotional', 'T-Shirts', 'for', 'Businesses,', 'Events', '&', 'Teams'];
+
+export function Hero() {
+  const { openQuote } = useQuote();
+
+  return (
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink">
+      <motion.div
+        initial={{ scale: 1.12, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0">
+        
+        <img
+          src={IMAGES.hero}
+          alt="Folded and hanging premium blank promotional T-shirts in a dark studio"
+          className="h-full w-full object-cover" />
+        
+        <div className="absolute inset-0 bg-ink/72" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+            'linear-gradient(to right, rgba(7,8,10,0.95) 0%, rgba(7,8,10,0.7) 45%, rgba(7,8,10,0.25) 100%)'
+          }} />
+        
+      </motion.div>
+
+      <motion.img
+        src={LOGO_IMAGE}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 0.06, scale: 1 }}
+        transition={{ duration: 2, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="animate-float-slow pointer-events-none absolute -right-10 top-1/2 hidden w-[46vw] max-w-[620px] -translate-y-1/2 lg:block" />
+      
+
+      <div className="relative mx-auto w-full max-w-7xl px-5 pb-24 pt-32 sm:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="mb-7 inline-flex items-center gap-3 border border-gold/40 bg-ink/50 px-4 py-2 backdrop-blur-sm">
+          
+          <span className="h-1.5 w-1.5 bg-gold" />
+          <span className="text-[10px] uppercase tracking-widest2 text-gold">
+            Premium Apparel Manufacturing · Sri Lanka
+          </span>
+        </motion.div>
+
+        <h1 className="max-w-4xl font-display text-[2.6rem] font-light leading-[1.06] text-cream sm:text-6xl lg:text-[4.6rem]">
+          {HEADLINE.map((word, i) =>
+          <motion.span
+            key={`${word}-${i}`}
+            initial={{ opacity: 0, y: 32, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 0.85, delay: 0.28 + i * 0.075, ease: [0.22, 1, 0.36, 1] }}
+            className={`mr-[0.3em] inline-block ${
+            word === 'T-Shirts' ? 'italic text-gold' : ''}`
+            }>
+            
+              {word}
+            </motion.span>
+          )}
+        </h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.95 }}
+          className="mt-8 max-w-xl text-[15px] leading-relaxed text-cream/70 sm:text-base">
+          
+          From a single team kit to ten thousand campaign tees — Gemora Apparel manufactures premium
+          branded clothing with Japanese precision machinery, finest cotton yarn and Italian printing
+          inks. Every order is quoted for you personally, never checked out online.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 1.1 }}
+          className="mt-10 flex flex-wrap items-center gap-4">
+          
+          <button
+            type="button"
+            onClick={() => openQuote()}
+            className="group relative overflow-hidden border border-gold bg-gold px-8 py-4 text-[11px] uppercase tracking-widest2 text-ink">
+            
+            <span className="absolute inset-0 translate-y-full bg-gold-light transition-transform duration-500 ease-silk group-hover:translate-y-0" />
+            <span className="relative flex items-center gap-2">
+              Get a Quote
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          </button>
+          <Link
+            to="/catalog"
+            className="border border-cream/25 px-8 py-4 text-[11px] uppercase tracking-widest2 text-cream transition hover:border-gold hover:text-gold">
+            
+            Browse Catalog
+          </Link>
+        </motion.div>
+
+        <motion.dl
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.35 }}
+          className="mt-16 grid max-w-2xl grid-cols-2 gap-x-8 gap-y-6 border-t border-cream/10 pt-8 sm:grid-cols-4">
+          
+          {STATS.map((stat) =>
+          <div key={stat.label}>
+              <dt className="sr-only">{stat.label}</dt>
+              <dd>
+                <span className="block font-display text-3xl font-light text-gold">{stat.value}</span>
+                <span className="mt-1 block text-[11px] uppercase tracking-[0.14em] text-mist">
+                  {stat.label}
+                </span>
+              </dd>
+            </div>
+          )}
+        </motion.dl>
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.7, duration: 0.8 }}
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 sm:block">
+        
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          className="flex flex-col items-center gap-2 text-mist">
+          
+          <span className="text-[9px] uppercase tracking-widest2">Scroll</span>
+          <ChevronDown className="h-4 w-4 text-gold" />
+        </motion.div>
+      </motion.div>
+    </section>);
+
+}
