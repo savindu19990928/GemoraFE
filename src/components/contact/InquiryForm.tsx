@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, LoaderCircle, TriangleAlert } from 'lucide-react';
+import { CheckCircle2Icon, LoaderCircleIcon, TriangleAlertIcon } from 'lucide-react';
 import { submitContact } from '../../utils/api';
 import type { QuoteReason } from '../../types';
 import { CONTACT } from '../../data/site';
@@ -64,7 +64,7 @@ export function InquiryForm() {
         className="border border-gold/40 bg-coal px-8 py-14 text-center">
         
         <span className="mx-auto flex h-14 w-14 items-center justify-center border border-gold/50 bg-gold/10">
-          <CheckCircle2 className="h-6 w-6 text-gold" />
+          <CheckCircle2Icon className="h-6 w-6 text-gold" />
         </span>
         <h3 className="mt-6 font-display text-2xl font-light text-cream">Message received</h3>
         <p className="mx-auto mt-3 max-w-sm text-[13px] leading-relaxed text-mist">
@@ -177,7 +177,7 @@ export function InquiryForm() {
 
       {status === 'error' &&
       <div className="mt-6 flex items-start gap-3 border border-red-500/40 bg-red-500/10 px-4 py-3">
-          <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+          <TriangleAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
           <p className="text-[12px] leading-relaxed text-red-200">
             We couldn&apos;t send that just now. Please try again or reach us on WhatsApp at{' '}
             {CONTACT.whatsapp}.
@@ -190,7 +190,7 @@ export function InquiryForm() {
         disabled={status === 'sending'}
         className="mt-8 flex w-full items-center justify-center gap-2 border border-gold bg-gold px-8 py-4 text-[11px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light disabled:opacity-70">
         
-        {status === 'sending' && <LoaderCircle className="h-4 w-4 animate-spin" />}
+        {status === 'sending' && <LoaderCircleIcon className="h-4 w-4 animate-spin" />}
         {status === 'sending' ? 'Sending' : 'Send Message'}
       </button>
     </form>);

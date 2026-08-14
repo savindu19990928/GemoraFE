@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRightIcon, MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
 import { Logo } from './Logo';
 import { SocialLinks } from './SocialLinks';
 import { CONTACT, SERVICES } from '../data/site';
@@ -28,22 +29,29 @@ export function Footer() {
 
   return (
     <footer className="border-t border-steel bg-coal">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
+          
+          <div className="sm:col-span-2 lg:col-span-4">
             <Logo size="md" />
             <p className="mt-6 max-w-sm text-[13px] leading-relaxed text-mist">
               Gemora Apparel is a trusted promotional apparel partner, producing premium custom
               T-shirts and branded clothing for businesses, schools, universities, sports teams and
               organisations across Sri Lanka.
             </p>
-            <button
+            <motion.button
+              whileTap={{ scale: 0.97 }}
               type="button"
               onClick={() => openQuote()}
-              className="mt-7 border border-gold px-6 py-3 text-[11px] uppercase tracking-widest2 text-gold transition hover:bg-gold hover:text-ink">
+              className="mt-7 w-full border border-gold px-6 py-3.5 text-[11px] uppercase tracking-widest2 text-gold transition hover:bg-gold hover:text-ink sm:w-auto">
               
               Get a Quote
-            </button>
+            </motion.button>
             <div className="mt-8">
               <SocialLinks />
             </div>
@@ -86,18 +94,18 @@ export function Footer() {
             <ul className="mt-5 space-y-4 text-[13px] text-mist">
               <li>
                 <a href={CONTACT.phoneHref} className="flex items-start gap-3 transition hover:text-cream">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                  <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                   {CONTACT.phone}
                 </a>
               </li>
               <li>
                 <a href={CONTACT.emailHref} className="flex items-start gap-3 transition hover:text-cream">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                  <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                   {CONTACT.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                 <span>
                   {CONTACT.addressLines.map((line) =>
                   <span key={line} className="block">
@@ -116,7 +124,7 @@ export function Footer() {
               </ul>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         <div className="mt-14 gold-rule" />
 
@@ -135,6 +143,21 @@ export function Footer() {
           </ul>
           <p className="text-[11px] tracking-wide text-mist/70">
             © {new Date().getFullYear()} Gemora Apparel (Pvt) Ltd. All rights reserved.
+          </p>
+        </div>
+
+        <div className="mt-8 border-t border-steel/70 pt-6 text-center">
+          <p className="text-[11px] tracking-wide text-mist">
+            Website designed &amp; developed by{' '}
+            <a
+              href="https://www.devrious.lk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 text-gold transition hover:text-gold-light">
+              
+              Devrious
+              <ArrowUpRightIcon className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           </p>
         </div>
       </div>

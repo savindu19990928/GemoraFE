@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRightIcon } from 'lucide-react';
 import { SectionHeading } from '../SectionHeading';
 import { useApiResource } from '../../hooks/useApiResource';
 import { fetchCategories } from '../../utils/api';
@@ -25,7 +25,7 @@ export function CategoryStrip() {
             className="group flex shrink-0 items-center gap-2 text-[11px] uppercase tracking-widest2 text-gold">
             
             Full catalog
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 
@@ -65,7 +65,7 @@ export function CategoryStrip() {
                     </div>
                     <span className="relative mt-8 inline-flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-cream/70 transition group-hover:text-gold">
                       View products
-                      <ArrowUpRight className="h-3 w-3" />
+                      <ArrowUpRightIcon className="h-3 w-3" />
                     </span>
                   </Link>
                 </motion.div>

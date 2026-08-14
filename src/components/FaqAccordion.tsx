@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Plus } from 'lucide-react';
+import { PlusIcon } from 'lucide-react';
 import { FAQS } from '../data/site';
 
 export function FaqAccordion({ limit }: {limit?: number;}) {
@@ -32,7 +32,7 @@ export function FaqAccordion({ limit }: {limit?: number;}) {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="shrink-0 text-gold">
                   
-                  <Plus className="h-4 w-4" />
+                  <PlusIcon className="h-4 w-4" />
                 </motion.span>
               </button>
             </h3>

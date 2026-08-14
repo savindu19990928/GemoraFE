@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRightIcon } from 'lucide-react';
 import { IMAGES } from '../../data/site';
 
 export function BrandIntro() {
@@ -72,7 +72,7 @@ export function BrandIntro() {
             className="group mt-9 inline-flex items-center gap-2 border border-cream/25 px-7 py-3.5 text-[11px] uppercase tracking-widest2 text-cream transition hover:border-gold hover:text-gold">
             
             Read our story
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </motion.div>
       </div>

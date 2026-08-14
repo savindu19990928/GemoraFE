@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { CheckIcon } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { SectionHeading } from '../components/SectionHeading';
 import { ServiceIcon } from '../components/ServiceIcon';
@@ -92,7 +92,7 @@ export function Services() {
                   <ul className="space-y-2.5 lg:col-span-3">
                     {service.details.map((detail) =>
                   <li key={detail} className="flex items-start gap-2.5 text-[13px] text-cream/80">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
+                        <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
                         {detail}
                       </li>
                   )}

@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  CheckCircle2,
-  LoaderCircle,
-  Paperclip,
-  TriangleAlert,
-  X } from
+  CheckCircle2Icon,
+  LoaderCircleIcon,
+  PaperclipIcon,
+  TriangleAlertIcon,
+  XIcon } from
 'lucide-react';
 import { useQuote } from '../contexts/QuoteContext';
 import { submitContact } from '../utils/api';
@@ -160,7 +160,7 @@ export function QuoteModal() {
               className="rounded-full border border-steel p-2 text-mist transition hover:border-gold hover:text-gold"
               aria-label="Close">
               
-                <X className="h-4 w-4" />
+                <XIcon className="h-4 w-4" />
               </button>
             </div>
 
@@ -172,7 +172,7 @@ export function QuoteModal() {
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-gold/10">
               
-                  <CheckCircle2 className="h-8 w-8 text-gold" />
+                  <CheckCircle2Icon className="h-8 w-8 text-gold" />
                 </motion.div>
                 <h3 className="mt-6 font-display text-2xl font-light text-cream">
                   Your request is with our team
@@ -355,7 +355,7 @@ export function QuoteModal() {
                   <span className={labelClass}>Upload logo or artwork</span>
                   <label className="flex cursor-pointer items-center justify-between border border-dashed border-steel bg-ink/40 px-4 py-4 transition hover:border-gold/60">
                     <span className="flex items-center gap-3 text-[13px] text-mist">
-                      <Paperclip className="h-4 w-4 text-gold" />
+                      <PaperclipIcon className="h-4 w-4 text-gold" />
                       {fileName || 'AI, PDF, PSD, SVG or high-resolution PNG'}
                     </span>
                     <span className="text-[11px] uppercase tracking-widest2 text-gold">Browse</span>
@@ -384,7 +384,7 @@ export function QuoteModal() {
 
                 {status === 'error' &&
             <div className="mt-6 flex items-start gap-3 border border-red-500/40 bg-red-500/10 px-4 py-3">
-                    <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+                    <TriangleAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
                     <p className="text-[12px] leading-relaxed text-red-200">
                       We couldn&apos;t send your request just now. Please try again, or reach us
                       directly on WhatsApp at {CONTACT.whatsapp} or {CONTACT.email}.
@@ -402,7 +402,7 @@ export function QuoteModal() {
                 disabled={status === 'sending'}
                 className="flex items-center justify-center gap-2 border border-gold bg-gold px-8 py-3.5 text-[11px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-70">
                 
-                    {status === 'sending' && <LoaderCircle className="h-4 w-4 animate-spin" />}
+                    {status === 'sending' && <LoaderCircleIcon className="h-4 w-4 animate-spin" />}
                     {status === 'sending' ? 'Sending' : 'Send Request'}
                   </button>
                 </div>

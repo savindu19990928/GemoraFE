@@ -17,7 +17,7 @@ export function HowItWorks() {
           description="There is no online checkout. Every order is quoted, approved and produced with a person on the other side of the conversation." />
         
 
-        <ol className="relative mt-16 grid gap-10 lg:grid-cols-5 lg:gap-6">
+        <ol className="relative mt-14 grid gap-8 sm:mt-16 sm:gap-10 lg:grid-cols-5 lg:gap-6">
           <motion.span
             aria-hidden="true"
             initial={{ scaleX: 0 }}
@@ -25,6 +25,14 @@ export function HowItWorks() {
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
             className="absolute left-0 right-0 top-6 hidden h-px origin-left bg-steel lg:block" />
+          
+          <motion.span
+            aria-hidden="true"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute bottom-8 left-6 top-6 w-px origin-top bg-steel lg:hidden" />
           
           {HOW_IT_WORKS.map((item, i) =>
           <motion.li

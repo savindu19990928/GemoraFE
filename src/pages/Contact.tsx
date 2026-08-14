@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ClockIcon, MailIcon, MapPinIcon, MessageCircleIcon, PhoneIcon } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { SectionHeading } from '../components/SectionHeading';
 import { SocialLinks } from '../components/SocialLinks';
@@ -14,21 +14,21 @@ export function Contact() {
 
   const cards = [
   {
-    icon: Phone,
+    icon: PhoneIcon,
     label: 'Call us',
     value: CONTACT.phone,
     href: CONTACT.phoneHref,
     hint: 'Mon – Fri, 8.30 am – 6.00 pm'
   },
   {
-    icon: MessageCircle,
+    icon: MessageCircleIcon,
     label: 'WhatsApp',
     value: CONTACT.whatsapp,
     href: CONTACT.whatsappHref,
     hint: 'Fastest way to share artwork'
   },
   {
-    icon: Mail,
+    icon: MailIcon,
     label: 'Email',
     value: CONTACT.email,
     href: CONTACT.emailHref,
@@ -102,7 +102,7 @@ export function Contact() {
           <div className="space-y-8 lg:col-span-5">
             <div className="border border-steel bg-coal p-7">
               <h2 className="flex items-center gap-3 font-display text-xl font-normal text-cream">
-                <MapPin className="h-4 w-4 text-gold" />
+                <MapPinIcon className="h-4 w-4 text-gold" />
                 Visit our facility
               </h2>
               <address className="mt-4 not-italic text-[14px] leading-relaxed text-mist">
@@ -134,7 +134,7 @@ export function Contact() {
 
             <div className="border border-steel bg-coal p-7">
               <h2 className="flex items-center gap-3 font-display text-xl font-normal text-cream">
-                <Clock className="h-4 w-4 text-gold" />
+                <ClockIcon className="h-4 w-4 text-gold" />
                 Opening hours
               </h2>
               <ul className="mt-4 space-y-2.5 text-[13px] text-mist">

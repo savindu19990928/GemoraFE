@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { CheckIcon } from 'lucide-react';
 import { PageHero } from './PageHero';
 import { CtaBanner } from './CtaBanner';
 import { LEGAL_DOCUMENTS, type LegalDocument } from '../data/legal';
@@ -76,7 +76,7 @@ export function LegalDocumentView({ document }: {document: LegalDocument;}) {
                 <ul className="mt-6 space-y-3">
                       {section.bullets.map((bullet) =>
                   <li key={bullet} className="flex items-start gap-3 text-[14px] leading-relaxed text-mist">
-                          <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-gold" />
+                          <CheckIcon className="mt-1 h-3.5 w-3.5 shrink-0 text-gold" />
                           {bullet}
                         </li>
                   )}

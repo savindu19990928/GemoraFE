@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Eye, FileText } from 'lucide-react';
+import { EyeIcon, FileTextIcon } from 'lucide-react';
 import type { Product } from '../../types';
 import { formatPrice, productImage } from '../../utils/api';
 
@@ -76,13 +76,13 @@ export function ProductCard({ product, index, view, onQuickView, onQuote }: Prod
           alt={product.name}
           className="h-28 w-36 object-contain opacity-90 transition-transform duration-[900ms] ease-silk group-hover:scale-110" />
         
-        <div className="absolute inset-0 flex items-center justify-center gap-2 bg-ink/85 opacity-0 transition-opacity duration-400 group-hover:opacity-100">
+        <div className="absolute inset-0 hidden items-center justify-center gap-2 bg-ink/85 opacity-0 transition-opacity duration-400 group-hover:opacity-100 lg:flex">
           <button
             type="button"
             onClick={() => onQuickView(product)}
             className="flex items-center gap-2 border border-cream/30 px-4 py-2.5 text-[10px] uppercase tracking-widest2 text-cream transition hover:border-gold hover:text-gold">
             
-            <Eye className="h-3.5 w-3.5" />
+            <EyeIcon className="h-3.5 w-3.5" />
             Details
           </button>
           <button
@@ -90,7 +90,7 @@ export function ProductCard({ product, index, view, onQuickView, onQuote }: Prod
             onClick={() => onQuote(product)}
             className="flex items-center gap-2 border border-gold bg-gold px-4 py-2.5 text-[10px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light">
             
-            <FileText className="h-3.5 w-3.5" />
+            <FileTextIcon className="h-3.5 w-3.5" />
             Quote
           </button>
         </div>
@@ -108,6 +108,26 @@ export function ProductCard({ product, index, view, onQuickView, onQuote }: Prod
         <div className="mt-5 flex items-end justify-between border-t border-steel pt-4">
           <span className="text-[13px] text-cream">{formatPrice(product.price)}</span>
           <span className="text-[10px] uppercase tracking-[0.12em] text-mist">per piece</span>
+        </div>
+
+        {/* Touch devices get permanent actions instead of the hover overlay */}
+        <div className="mt-4 grid grid-cols-2 gap-2 lg:hidden">
+          <motion.button
+            whileTap={{ scale: 0.96 }}
+            type="button"
+            onClick={() => onQuickView(product)}
+            className="border border-steel py-3 text-[10px] uppercase tracking-widest2 text-cream">
+            
+            Details
+          </motion.button>
+          <motion.button
+            whileTap={{ scale: 0.96 }}
+            type="button"
+            onClick={() => onQuote(product)}
+            className="border border-gold bg-gold py-3 text-[10px] uppercase tracking-widest2 text-ink">
+            
+            Quote
+          </motion.button>
         </div>
       </div>
     </motion.article>);

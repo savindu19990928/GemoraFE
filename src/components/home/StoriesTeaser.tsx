@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Play } from 'lucide-react';
+import { PlayIcon } from 'lucide-react';
 import { SectionHeading } from '../SectionHeading';
 import { useApiResource } from '../../hooks/useApiResource';
 import { fetchStories } from '../../utils/api';
@@ -51,7 +51,7 @@ export function StoriesTeaser() {
               
                     <div className="absolute inset-x-0 bottom-0 p-6">
                       <span className="flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-gold">
-                        <Play className="h-3 w-3" />
+                        <PlayIcon className="h-3 w-3" />
                         {story.photos.length} photos
                       </span>
                       <h3 className="mt-3 font-display text-xl font-normal text-cream">

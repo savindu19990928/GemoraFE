@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
 import {
-  ArrowLeft,
-  ArrowRight,
-  Pause,
-  Play,
-  SkipForward } from
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  HandIcon,
+  PauseIcon,
+  PlayIcon,
+  SkipForwardIcon } from
 'lucide-react';
 import type { Story } from '../../types';
 import { useQuote } from '../../contexts/QuoteContext';
@@ -70,6 +71,11 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
     return () => window.removeEventListener('keydown', onKey);
   }, [next, previous]);
 
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    if (info.offset.x < -70 || info.velocity.x < -450) next();else
+    if (info.offset.x > 70 || info.velocity.x > 450) previous();
+  };
+
   if (!story || !current) return null;
 
   return (
@@ -82,32 +88,27 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
         <motion.div
           key={`bg-${story.id}`}
           initial={{ opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1.14 }}
+          animate={{ opacity: 1, scale: 1.16 }}
           exit={{ opacity: 0 }}
           transition={{
             opacity: { duration: 1.1, ease: 'easeInOut' },
-            scale: { duration: 22, ease: 'linear' }
+            scale: { duration: 24, ease: 'linear' }
           }}
           className="absolute inset-0">
           
-          <img
-            src={background}
-            alt=""
-            aria-hidden="true"
-            className="h-full w-full object-cover" />
-          
+          <img src={background} alt="" aria-hidden="true" className="h-full w-full object-cover" />
         </motion.div>
       </AnimatePresence>
-      <div className="absolute inset-0 bg-ink/78" />
+      <div className="absolute inset-0 bg-ink/80 sm:bg-ink/78" />
       <div
         className="absolute inset-0"
         style={{
           background:
-          'linear-gradient(to top, rgba(7,8,10,0.96) 0%, rgba(7,8,10,0.45) 45%, rgba(7,8,10,0.75) 100%)'
+          'linear-gradient(to top, rgba(7,8,10,0.97) 0%, rgba(7,8,10,0.5) 45%, rgba(7,8,10,0.8) 100%)'
         }} />
       
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col px-5 pb-10 pt-28 sm:px-8 sm:pt-32">
+      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col px-4 pb-8 pt-24 sm:px-8 sm:pb-10 sm:pt-32">
         {/* Progress segments for the photos in this story */}
         <div className="flex items-center gap-1.5" role="tablist" aria-label="Story photos">
           {photos.map((photo, i) =>
@@ -118,7 +119,7 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
             aria-selected={i === photoIndex}
             aria-label={`Photo ${i + 1}`}
             onClick={() => setPhotoIndex(i)}
-            className="h-0.5 flex-1 overflow-hidden bg-cream/20">
+            className="h-[3px] flex-1 overflow-hidden bg-cream/20">
             
               {i < photoIndex ?
             <span className="block h-full w-full bg-gold" /> :
@@ -135,8 +136,8 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
           )}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
+        <div className="mt-5 flex flex-wrap items-start justify-between gap-4 sm:mt-6 sm:items-center">
+          <div className="min-w-0">
             <span className="text-[10px] uppercase tracking-widest2 text-gold">
               Story {storyIndex + 1} of {stories.length}
             </span>
@@ -147,34 +148,34 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-2 font-display text-2xl font-light text-cream sm:text-3xl">
+                className="mt-2 font-display text-xl font-light text-cream sm:text-3xl">
                 
                 {story.title}
               </motion.h2>
             </AnimatePresence>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
               aria-label={playing ? 'Pause story' : 'Play story'}
               className="border border-cream/25 p-2.5 text-cream transition hover:border-gold hover:text-gold">
               
-              {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              {playing ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={() => goToStory(storyIndex + 1)}
-              className="flex items-center gap-2 border border-cream/25 px-4 py-2.5 text-[10px] uppercase tracking-widest2 text-cream transition hover:border-gold hover:text-gold">
+              className="flex items-center gap-2 border border-cream/25 px-3.5 py-2.5 text-[10px] uppercase tracking-widest2 text-cream transition hover:border-gold hover:text-gold sm:px-4">
               
               Skip Story
-              <SkipForward className="h-3.5 w-3.5" />
+              <SkipForwardIcon className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
 
-        <div className="mt-10 grid flex-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="mt-7 grid flex-1 items-center gap-8 sm:mt-10 lg:grid-cols-2 lg:gap-16">
           {/* Only the photo and its description change as you press next */}
           <div className="relative order-2 lg:order-1">
             <AnimatePresence mode="wait">
@@ -186,36 +187,36 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
                 
                 <span className="flex items-center gap-3 text-[10px] uppercase tracking-widest2 text-gold">
-                  <span className="h-px w-8 bg-gold/60" aria-hidden="true" />
+                  <span className="h-px w-6 bg-gold/60 sm:w-8" aria-hidden="true" />
                   Photo {photoIndex + 1} / {photos.length}
                 </span>
-                <p className="mt-6 max-w-xl font-display text-2xl font-light leading-snug text-cream sm:text-3xl lg:text-[2.4rem]">
+                <p className="mt-4 max-w-xl font-display text-xl font-light leading-snug text-cream xs:text-2xl sm:mt-6 sm:text-3xl lg:text-[2.4rem]">
                   {current.description || story.description}
                 </p>
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-10 sm:gap-3">
               <button
                 type="button"
                 onClick={previous}
                 aria-label="Previous photo"
                 className="border border-cream/25 p-3.5 text-cream transition hover:border-gold hover:text-gold">
                 
-                <ArrowLeft className="h-4 w-4" />
+                <ArrowLeftIcon className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={next}
-                className="group flex items-center gap-2 border border-gold bg-gold px-7 py-3.5 text-[11px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light">
+                className="group flex flex-1 items-center justify-center gap-2 border border-gold bg-gold px-7 py-3.5 text-[11px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light sm:flex-none">
                 
                 Next
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
               <button
                 type="button"
                 onClick={() => openQuote({ reason: 'promo', notes: `Inspired by: ${story.title}` })}
-                className="px-4 py-3.5 text-[11px] uppercase tracking-widest2 text-mist transition hover:text-gold">
+                className="w-full px-1 py-2 text-center text-[11px] uppercase tracking-widest2 text-mist transition hover:text-gold sm:w-auto sm:px-4 sm:py-3.5">
                 
                 Order something like this
               </button>
@@ -230,14 +231,32 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -50, scale: 0.97 }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                className="relative border border-cream/15 bg-coal/50 p-3 backdrop-blur-sm">
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.18}
+                onDragEnd={onDragEnd}
+                className="relative cursor-grab border border-cream/15 bg-coal/50 p-2.5 backdrop-blur-sm active:cursor-grabbing sm:p-3">
                 
                 <img
                   src={current.photo}
                   alt={current.description || story.title}
-                  className="aspect-[4/3] w-full object-cover" />
+                  draggable={false}
+                  className="aspect-[4/3] w-full select-none object-cover" />
                 
-                <figcaption className="flex items-center justify-between gap-4 px-2 py-3 text-[11px] text-mist">
+                {/* Tap zones — tap the left or right of the photo to move through it */}
+                <button
+                  type="button"
+                  aria-label="Previous photo"
+                  onClick={previous}
+                  className="absolute inset-y-3 left-3 w-1/3 lg:hidden" />
+                
+                <button
+                  type="button"
+                  aria-label="Next photo"
+                  onClick={next}
+                  className="absolute inset-y-3 right-3 w-1/3 lg:hidden" />
+                
+                <figcaption className="flex items-center justify-between gap-4 px-1.5 py-3 text-[11px] text-mist sm:px-2">
                   <span className="truncate">{story.title}</span>
                   <span className="shrink-0 text-gold">
                     {String(photoIndex + 1).padStart(2, '0')} /{' '}
@@ -246,16 +265,26 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
                 </figcaption>
               </motion.figure>
             </AnimatePresence>
+
+            <motion.p
+              animate={{ opacity: [0.4, 1, 0.4] }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              className="mt-3 flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest2 text-mist lg:hidden">
+              
+              <HandIcon className="h-3 w-3 text-gold" />
+              Swipe or tap the photo
+            </motion.p>
           </div>
         </div>
 
-        <div className="mt-12 border-t border-cream/10 pt-6">
+        <div className="mt-10 border-t border-cream/10 pt-5 sm:mt-12 sm:pt-6">
           <span className="text-[10px] uppercase tracking-widest2 text-mist">Jump to a story</span>
-          <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
+          <div className="-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
             {stories.map((item, i) =>
-            <button
+            <motion.button
               key={item.id}
               type="button"
+              whileTap={{ scale: 0.96 }}
               onClick={() => goToStory(i)}
               aria-current={i === storyIndex}
               className={`group relative h-16 w-28 shrink-0 overflow-hidden border transition ${
@@ -272,7 +301,7 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
                 <span className="absolute inset-x-0 bottom-0 truncate bg-ink/80 px-2 py-1 text-left text-[9px] uppercase tracking-wide text-cream">
                   {item.title}
                 </span>
-              </button>
+              </motion.button>
             )}
           </div>
         </div>

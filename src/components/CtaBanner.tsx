@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRightIcon } from 'lucide-react';
 import { useQuote } from '../contexts/QuoteContext';
 import { CONTACT, LOGO_IMAGE } from '../data/site';
 
@@ -41,23 +41,25 @@ export function CtaBanner({
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-mist">{description}</p>
         </div>
-        <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-          <button
+        <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row lg:flex-col">
+          <motion.button
+            whileTap={{ scale: 0.97 }}
             type="button"
             onClick={() => openQuote()}
             className="group flex items-center justify-center gap-2 border border-gold bg-gold px-8 py-4 text-[11px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light">
             
             Request Quotation
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
-          <a
+            <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+          </motion.button>
+          <motion.a
+            whileTap={{ scale: 0.97 }}
             href={CONTACT.whatsappHref}
             target="_blank"
             rel="noreferrer"
             className="flex items-center justify-center border border-cream/25 px-8 py-4 text-[11px] uppercase tracking-widest2 text-cream transition hover:border-gold hover:text-gold">
             
             WhatsApp Us
-          </a>
+          </motion.a>
           <Link
             to="/contact"
             className="flex items-center justify-center px-8 py-2 text-[11px] uppercase tracking-widest2 text-mist transition hover:text-gold">

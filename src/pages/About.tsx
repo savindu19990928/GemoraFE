@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { PageHero } from '../components/PageHero';
 import { SectionHeading } from '../components/SectionHeading';
+import { AnimatedCounter } from '../components/AnimatedCounter';
 import { CtaBanner } from '../components/CtaBanner';
 import { Testimonials } from '../components/home/Testimonials';
 import { DIFFERENTIATORS, IMAGES, STATS } from '../data/site';
@@ -73,9 +74,14 @@ export function About() {
 
           <dl className="grid grid-cols-2 gap-px self-start border border-steel bg-steel lg:col-span-5">
             {STATS.map((stat) =>
-            <div key={stat.label} className="bg-coal p-8">
+            <div key={stat.label} className="bg-coal p-6 sm:p-8">
                 <dt className="text-[11px] uppercase tracking-[0.14em] text-mist">{stat.label}</dt>
-                <dd className="mt-3 font-display text-4xl font-light text-gold">{stat.value}</dd>
+                <dd className="mt-3">
+                  <AnimatedCounter
+                  value={stat.value}
+                  className="font-display text-3xl font-light text-gold sm:text-4xl" />
+                
+                </dd>
               </div>
             )}
             <div className="col-span-2 bg-graphite p-8">

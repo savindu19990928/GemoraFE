@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, X } from 'lucide-react';
+import { CheckIcon, XIcon } from 'lucide-react';
 import type { Product } from '../../types';
 import { formatPrice, productImage } from '../../utils/api';
 import { useQuote } from '../../contexts/QuoteContext';
@@ -101,7 +101,7 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
             aria-label="Close"
             className="absolute right-4 top-4 z-10 rounded-full border border-steel bg-coal/80 p-2 text-mist transition hover:border-gold hover:text-gold">
             
-              <X className="h-4 w-4" />
+              <XIcon className="h-4 w-4" />
             </button>
 
             <div className="texture-weave flex items-center justify-center border-b border-steel bg-ink p-12 lg:border-b-0 lg:border-r">
@@ -216,7 +216,7 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
               onClick={requestQuote}
               className="mt-7 flex w-full items-center justify-center gap-2 border border-gold bg-gold px-6 py-4 text-[11px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light">
               
-                <Check className="h-3.5 w-3.5" />
+                <CheckIcon className="h-3.5 w-3.5" />
                 Request Quotation
               </button>
               <p className="mt-3 text-center text-[11px] text-mist">

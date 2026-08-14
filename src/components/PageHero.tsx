@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRightIcon } from 'lucide-react';
 import { LOGO_IMAGE } from '../data/site';
 
 interface PageHeroProps {
@@ -33,7 +33,7 @@ export function PageHero({ eyebrow, title, description, image, children }: PageH
         src={LOGO_IMAGE}
         alt=""
         aria-hidden="true"
-        className="animate-float-slow pointer-events-none absolute -right-16 top-1/2 hidden w-[34vw] max-w-[440px] -translate-y-1/2 opacity-[0.05] lg:block" />
+        className="animate-float-slow pointer-events-none absolute -right-12 top-1/2 w-[70vw] max-w-[280px] -translate-y-1/2 opacity-[0.06] lg:right-[-4rem] lg:w-[34vw] lg:max-w-[440px] lg:opacity-[0.05]" />
 
       }
 
@@ -48,7 +48,7 @@ export function PageHero({ eyebrow, title, description, image, children }: PageH
           <Link to="/" className="transition hover:text-gold">
             Home
           </Link>
-          <ChevronRight className="h-3 w-3 text-gold/70" />
+          <ChevronRightIcon className="h-3 w-3 text-gold/70" />
           <span className="text-cream/70">{eyebrow}</span>
         </motion.nav>
 
@@ -56,7 +56,7 @@ export function PageHero({ eyebrow, title, description, image, children }: PageH
           initial={{ opacity: 0, y: 26, filter: 'blur(6px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-3xl font-display text-4xl font-light leading-[1.1] text-cream sm:text-5xl lg:text-6xl">
+          className="max-w-3xl font-display text-[2.1rem] font-light leading-[1.1] text-cream xs:text-4xl sm:text-5xl lg:text-6xl">
           
           {title}
         </motion.h1>

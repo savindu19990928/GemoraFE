@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRightIcon } from 'lucide-react';
 import { SectionHeading } from '../SectionHeading';
 import { ServiceIcon } from '../ServiceIcon';
 import { SERVICES } from '../../data/site';
@@ -25,7 +25,7 @@ export function ServicesPreview() {
             className="group flex shrink-0 items-center gap-2 text-[11px] uppercase tracking-widest2 text-gold">
             
             All services
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 
@@ -37,6 +37,7 @@ export function ServicesPreview() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6, delay: i % 4 * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -4 }}
             className="group relative bg-coal p-7 transition-colors duration-500 hover:bg-graphite">
             
               <span className="absolute inset-x-0 top-0 h-px w-0 bg-gold transition-all duration-500 ease-silk group-hover:w-full" />
@@ -50,7 +51,7 @@ export function ServicesPreview() {
               className="mt-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-gold/80 transition hover:text-gold">
               
                 Details
-                <ArrowUpRight className="h-3 w-3" />
+                <ArrowUpRightIcon className="h-3 w-3" />
               </Link>
             </motion.article>
           )}
@@ -64,7 +65,7 @@ export function ServicesPreview() {
               className="mt-6 inline-flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-ink">
               
               Talk to our team
-              <ArrowUpRight className="h-3 w-3" />
+              <ArrowUpRightIcon className="h-3 w-3" />
             </Link>
           </div>
         </div>

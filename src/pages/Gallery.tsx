@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Image, Info, RefreshCw } from 'lucide-react';
+import { ImageIcon, InfoIcon, RefreshCwIcon } from 'lucide-react';
 import { StoryViewer } from '../components/gallery/StoryViewer';
 import { SectionHeading } from '../components/SectionHeading';
 import { CtaBanner } from '../components/CtaBanner';
@@ -53,7 +53,7 @@ export function Gallery() {
       <main className="flex min-h-[100svh] items-center justify-center bg-ink px-6 py-32">
         <div className="max-w-md text-center">
           <span className="mx-auto flex h-14 w-14 items-center justify-center border border-steel text-gold">
-            <Image className="h-6 w-6" />
+            <ImageIcon className="h-6 w-6" />
           </span>
           <h1 className="mt-7 font-display text-3xl font-light text-cream">
             No stories to show yet
@@ -67,7 +67,7 @@ export function Gallery() {
             onClick={reload}
             className="mt-8 inline-flex items-center gap-2 border border-gold px-7 py-3.5 text-[11px] uppercase tracking-widest2 text-gold transition hover:bg-gold hover:text-ink">
             
-            <RefreshCw className="h-3.5 w-3.5" />
+            <RefreshCwIcon className="h-3.5 w-3.5" />
             Try again
           </button>
         </div>
@@ -83,7 +83,7 @@ export function Gallery() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           {!live &&
           <div className="mb-10 flex items-start gap-3 border border-gold/40 bg-coal px-5 py-4">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <p className="text-[12px] leading-relaxed text-mist">
                 Showing reference stories — the live story feed could not be reached from this preview.
                 Published stories will appear here automatically once the API responds.

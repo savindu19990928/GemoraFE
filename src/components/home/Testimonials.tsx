@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
+import { ArrowLeftIcon, ArrowRightIcon, QuoteIcon } from 'lucide-react';
 import { SectionHeading } from '../SectionHeading';
 import { TESTIMONIALS } from '../../data/site';
 
@@ -36,7 +36,7 @@ export function Testimonials() {
         
 
         <div className="relative mx-auto mt-14 max-w-3xl">
-          <Quote
+          <QuoteIcon
             className="absolute -top-6 left-1/2 h-10 w-10 -translate-x-1/2 text-gold/30"
             aria-hidden="true" />
           
@@ -71,7 +71,7 @@ export function Testimonials() {
               aria-label="Previous testimonial"
               className="border border-steel p-2.5 text-mist transition hover:border-gold hover:text-gold">
               
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeftIcon className="h-4 w-4" />
             </button>
             <div className="flex items-center gap-2">
               {TESTIMONIALS.map((item, i) =>
@@ -93,7 +93,7 @@ export function Testimonials() {
               aria-label="Next testimonial"
               className="border border-steel p-2.5 text-mist transition hover:border-gold hover:text-gold">
               
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRightIcon className="h-4 w-4" />
             </button>
           </div>
         </div>

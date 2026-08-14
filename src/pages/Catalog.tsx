@@ -2,12 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  Info,
-  LayoutGrid,
-  List,
-  Search,
-  SlidersHorizontal,
-  X } from
+  InfoIcon,
+  LayoutGridIcon,
+  ListIcon,
+  SearchIcon,
+  SlidersHorizontalIcon,
+  XIcon } from
 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { ProductCard } from '../components/catalog/ProductCard';
@@ -157,7 +157,7 @@ export function Catalog() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           {offline &&
           <div className="mb-8 flex items-start gap-3 border border-gold/40 bg-coal px-5 py-4">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <p className="text-[12px] leading-relaxed text-mist">
                 Showing our reference catalog — the live product feed could not be reached from this
                 preview. Category and product data will populate automatically once the API responds.
@@ -171,7 +171,7 @@ export function Catalog() {
             <div className="lg:col-span-9">
               <div className="flex flex-col gap-4 border-b border-steel pb-6 lg:flex-row lg:items-center lg:justify-between">
                 <div className="relative flex-1 lg:max-w-sm">
-                  <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mist" />
+                  <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mist" />
                   <input
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
@@ -186,7 +186,7 @@ export function Catalog() {
                     aria-label="Clear search"
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-mist transition hover:text-gold">
                     
-                      <X className="h-4 w-4" />
+                      <XIcon className="h-4 w-4" />
                     </button>
                   }
                 </div>
@@ -197,7 +197,7 @@ export function Catalog() {
                     onClick={() => setFiltersOpen(true)}
                     className="flex items-center gap-2 border border-steel px-4 py-3 text-[11px] uppercase tracking-widest2 text-cream transition hover:border-gold hover:text-gold lg:hidden">
                     
-                    <SlidersHorizontal className="h-3.5 w-3.5" />
+                    <SlidersHorizontalIcon className="h-3.5 w-3.5" />
                     Filters
                   </button>
                   <label className="sr-only" htmlFor="sort">
@@ -225,7 +225,7 @@ export function Catalog() {
                       view === 'grid' ? 'bg-gold text-ink' : 'text-mist hover:text-gold'}`
                       }>
                       
-                      <LayoutGrid className="h-4 w-4" />
+                      <LayoutGridIcon className="h-4 w-4" />
                     </button>
                     <button
                       type="button"
@@ -236,10 +236,41 @@ export function Catalog() {
                       view === 'list' ? 'bg-gold text-ink' : 'text-mist hover:text-gold'}`
                       }>
                       
-                      <List className="h-4 w-4" />
+                      <ListIcon className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
+              </div>
+
+              {/* Fast category switching on small screens */}
+              <div className="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:hidden">
+                <motion.button
+                  whileTap={{ scale: 0.95 }}
+                  type="button"
+                  onClick={() => setCategory(null)}
+                  className={`shrink-0 border px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition ${
+                  activeCategory === null ?
+                  'border-gold bg-gold text-ink' :
+                  'border-steel text-mist'}`
+                  }>
+                  
+                  All
+                </motion.button>
+                {categories.map((category) =>
+                <motion.button
+                  key={category.id}
+                  whileTap={{ scale: 0.95 }}
+                  type="button"
+                  onClick={() => setCategory(category.id)}
+                  className={`shrink-0 border px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition ${
+                  activeCategory === category.id ?
+                  'border-gold bg-gold text-ink' :
+                  'border-steel text-mist'}`
+                  }>
+                  
+                    {category.name}
+                  </motion.button>
+                )}
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -339,7 +370,7 @@ export function Catalog() {
                 aria-label="Close filters"
                 className="border border-steel p-2 text-mist transition hover:border-gold hover:text-gold">
                 
-                  <X className="h-4 w-4" />
+                  <XIcon className="h-4 w-4" />
                 </button>
               </div>
               {filterPanel}

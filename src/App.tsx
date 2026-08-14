@@ -5,6 +5,8 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { QuoteModal } from './components/QuoteModal';
 import { ScrollToTop } from './components/ScrollToTop';
+import { ScrollProgress } from './components/ScrollProgress';
+import { PageTransition } from './components/PageTransition';
 import { WhatsAppFab } from './components/WhatsAppFab';
 import { Home } from './pages/Home';
 import { Catalog } from './pages/Catalog';
@@ -23,24 +25,27 @@ export function App() {
   return (
     <BrowserRouter>
       <QuoteProvider>
-        <div className="flex min-h-screen w-full flex-col bg-ink">
+        <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-ink">
           <ScrollToTop />
+          <ScrollProgress />
           <Navbar />
           <div className="flex-1">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/catalog" element={<Catalog />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/gallery" element={<Gallery />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/faq" element={<Faq />} />
-              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-              <Route path="/returns-and-exchange" element={<ReturnsPolicy />} />
-              <Route path="/terms-of-service" element={<TermsOfService />} />
-              <Route path="/shipping-and-delivery" element={<ShippingPolicy />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <PageTransition>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/catalog" element={<Catalog />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/gallery" element={<Gallery />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/faq" element={<Faq />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/returns-and-exchange" element={<ReturnsPolicy />} />
+                <Route path="/terms-of-service" element={<TermsOfService />} />
+                <Route path="/shipping-and-delivery" element={<ShippingPolicy />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </PageTransition>
           </div>
           <Footer />
           <QuoteModal />

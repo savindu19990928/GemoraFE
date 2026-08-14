@@ -2,6 +2,7 @@ import React from 'react';
 import { MessageCircle, Music } from 'lucide-react';
 import { FiFacebook, FiInstagram, FiLinkedin } from 'react-icons/fi';
 import { SOCIALS } from '../data/site';
+import { motion } from 'framer-motion';
 
 const ICONS: Record<string, React.ElementType> = {
   Facebook: FiFacebook,
@@ -51,16 +52,18 @@ export function SocialLinks({ variant = 'compact', className = '' }: SocialLinks
         const Icon = ICONS[social.name] ?? MessageCircle;
         return (
           <li key={social.name}>
-            <a
+            <motion.a
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.94 }}
               href={social.href}
               target="_blank"
               rel="noreferrer"
               aria-label={social.name}
               title={social.name}
-              className="flex h-10 w-10 items-center justify-center border border-steel text-mist transition hover:border-gold hover:text-gold">
+              className="flex h-11 w-11 items-center justify-center border border-steel text-mist transition-colors hover:border-gold hover:text-gold">
               
               <Icon className="h-4 w-4" />
-            </a>
+            </motion.a>
           </li>);
 
       })}
