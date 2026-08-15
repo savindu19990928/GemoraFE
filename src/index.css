@@ -24,6 +24,16 @@ body {
   color: var(--cream);
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  /* `clip` rather than `hidden` so decorative overhang is cut without
+     breaking the sticky showcase column. */
+  overflow-x: clip;
+}
+/* 3D card tilt needs a scene depth on the wrapper and a preserved child */
+.perspective-1200 {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
 }
 ::selection {
   background: rgba(201, 162, 39, 0.35);
@@ -77,6 +87,34 @@ body {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+/* Counter-scrolling second row for the trust strip */
+@keyframes marquee-x-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.animate-marquee-reverse {
+  animation: marquee-x-reverse 38s linear infinite;
+}
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+/* Sweeping highlight for loading skeletons — reads as work in progress
+   rather than a dead grey box. */
+@keyframes shimmer-x {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+.animate-shimmer {
+  animation: shimmer-x 1.8s ease-in-out infinite;
+}
 /* The custom Gemora cursor replaces the system pointer on fine-pointer devices */
 .cursor-hidden,
 .cursor-hidden * {
@@ -122,13 +160,59 @@ body {
 .animate-float-slow {
   animation: float-slow 9s ease-in-out infinite;
 }
+/* Ambient gradient wash. Transform-only so it stays off the paint path —
+   two of these drifting against each other read as a living background. */
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(-5%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.18);
+  }
+}
+.animate-drift-a {
+  animation: drift-a 26s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(1);
+  }
+}
+.animate-drift-b {
+  animation: drift-b 34s ease-in-out infinite;
+  will-change: transform;
+}
+/* Slow vertical bob for the hero's floating decorative marks */
+@keyframes float-mark {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0);
+  }
+}
+.animate-float-mark {
+  animation: float-mark 11s ease-in-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-shimmer,
   .animate-ken-burns,
-  .animate-float-slow {
+  .animate-float-slow,
+  .animate-drift-a,
+  .animate-drift-b,
+  .animate-float-mark {
     animation: none;
   }
 }

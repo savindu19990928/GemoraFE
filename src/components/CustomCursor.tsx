@@ -221,11 +221,11 @@ export function CustomCursor() {
         {mode === 'text' ? (
         /* Beam caret, bevelled in the same white */
         <svg
-          width="14"
-          height="28"
+          width="11"
+          height="22"
           viewBox="0 0 14 28"
           fill="none"
-          className="-ml-[7px] -mt-[14px] drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)]">
+          className="-ml-[5.5px] -mt-[11px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
           
             <path
             d="M3.6 3.5h7M3.6 25.5h7M7.1 3.5v22"
@@ -252,11 +252,11 @@ export function CustomCursor() {
            beneath it, a bright inner face and a shaded outer wing, so the
            arrow reads as a raised object rather than a flat glyph. */
         <svg
-          width="21"
-          height="27"
+          width="15"
+          height="19"
           viewBox="0 0 22 28"
           fill="none"
-          className="-ml-[2px] -mt-[1px] drop-shadow-[0_3px_6px_rgba(0,0,0,0.8)]">
+          className="-ml-[1px] -mt-[1px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
           
             <defs>
               <clipPath id="gemora-cursor-face">
@@ -303,7 +303,7 @@ export function CustomCursor() {
         transition={{ duration: 0.15, ease: 'easeOut' }}
         className="absolute left-0 top-0">
         
-        <div className="absolute left-[18px] top-[12px]">
+        <div className="absolute left-[13px] top-[9px]">
           {/* Motion trail, only while the app is auto-scrolling */}
           {dashing && vector &&
           <motion.div
@@ -311,7 +311,7 @@ export function CustomCursor() {
             transition={{ duration: 0.5, repeat: Infinity, ease: 'easeInOut', delay: 0.09 }}
             className="absolute inset-0 flex items-center justify-center">
             
-              <img src={LOGO_IMAGE} alt="" aria-hidden="true" className="h-5 w-6 object-contain" />
+              <img src={LOGO_IMAGE} alt="" aria-hidden="true" className="h-4 w-5 object-contain" />
             </motion.div>
           }
 
@@ -331,14 +331,14 @@ export function CustomCursor() {
             { duration: 0.5, repeat: Infinity, ease: 'easeInOut' } :
             { duration: 0.2, ease: [0.23, 1, 0.32, 1] }
             }
-            className="relative flex h-6 w-6 items-center justify-center">
+            className="relative flex h-5 w-5 items-center justify-center">
             
             {/* The crest itself — identical crown, colour and shape to the logo */}
             <img
               src={LOGO_IMAGE}
               alt=""
               aria-hidden="true"
-              className="h-5 w-6 object-contain drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]" />
+              className="h-4 w-5 object-contain drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]" />
             
 
             {/* Loading — a ring winds around the crown */}

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Hero } from '../components/home/Hero';
 import { TrustMarquee } from '../components/home/TrustMarquee';
 import { ServicesPreview } from '../components/home/ServicesPreview';
+import { ProductShowcase } from '../components/home/ProductShowcase';
 import { CategoryStrip } from '../components/home/CategoryStrip';
 import { BrandIntro } from '../components/home/BrandIntro';
 import { WhyChooseUs } from '../components/home/WhyChooseUs';
@@ -19,6 +20,7 @@ export function Home() {
       <Hero />
       <TrustMarquee />
       <ServicesPreview />
+      <ProductShowcase />
       <BrandIntro />
       <CategoryStrip />
       <WhyChooseUs />

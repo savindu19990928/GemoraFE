@@ -21,6 +21,86 @@ export const IMAGES = {
 
 };
 
+/** Studio garment photography — one shot per production category. */
+export const PRODUCT_IMAGES = {
+  tee: "/a10c2527-37e4-4891-9b7d-2350b4fe2e49.jpg",
+  polo: "/59d4e56f-40a0-464d-a961-b33692b675c4.jpg",
+  hoodie: "/b27f6573-0578-4fd2-a21c-0f7ede5dc06e.jpg",
+
+  jersey: "/8654156e-1b0a-40a3-84ab-0a1dd9249481.jpg",
+
+  workwear: "/2d3c104f-1e28-4cef-b4c9-b0264ac7d6ab.jpg",
+
+  cap: "/5535a795-c934-4031-9cbc-18c6e978e905.jpg"
+};
+
+export interface SignaturePiece {
+  id: string;
+  category: string;
+  name: string;
+  blurb: string;
+  specs: string[];
+  image: string;
+  alt: string;
+}
+
+/**
+ * The five pieces the sticky showcase walks a visitor through — the shortlist
+ * most quotations start from, in the order we usually talk about them.
+ */
+export const SIGNATURE_PIECES: SignaturePiece[] = [
+{
+  id: 'crew-tee',
+  category: 'T-Shirts',
+  name: 'Classic Crew Neck Tee',
+  blurb:
+  'The garment nine out of ten campaigns are built on. Combed cotton, taped shoulders, a body that holds its shape past fifty washes.',
+  specs: ['180 GSM combed cotton', 'Shoulder-to-shoulder taping', 'Screen or DTF print', 'XS – 5XL'],
+  image: PRODUCT_IMAGES.tee,
+  alt: 'A white combed-cotton crew neck t-shirt lit against a dark studio backdrop'
+},
+{
+  id: 'pique-polo',
+  category: 'Polo Shirts',
+  name: 'Corporate Pique Polo',
+  blurb:
+  'A collar that still stands at 6pm. Rib-knit placket, reinforced side vents and an embroidered chest crest matched to your exact Pantone.',
+  specs: ['220 GSM pique knit', 'Rib collar and cuffs', 'Embroidered chest crest', 'Colour-fast dyeing'],
+  image: PRODUCT_IMAGES.polo,
+  alt: 'A navy pique cotton polo shirt lit against a dark studio backdrop'
+},
+{
+  id: 'team-jersey',
+  category: 'Sports Jerseys',
+  name: 'Sublimated Team Jersey',
+  blurb:
+  'Names, numbers and sponsor zones printed edge to edge into the fibre — nothing to crack, peel or lift mid-season.',
+  specs: ['Full-dye sublimation', 'Interlock performance mesh', 'Taped armholes', 'Per-player numbering'],
+  image: PRODUCT_IMAGES.jersey,
+  alt: 'A black sleeveless performance sports jersey lit against a dark studio backdrop'
+},
+{
+  id: 'pullover-hoodie',
+  category: 'Hoodies',
+  name: 'Pullover Hoodie — 320 GSM',
+  blurb:
+  'The merch drop piece. Brushed loop-back fleece, a double-layer hood that keeps its shape and a front panel wide enough for anything.',
+  specs: ['320 GSM brushed fleece', 'Double-layer hood', 'Kangaroo pocket', 'Metal-tipped drawcords'],
+  image: PRODUCT_IMAGES.hoodie,
+  alt: 'A heather grey heavyweight fleece pullover hoodie lit against a dark studio backdrop'
+},
+{
+  id: 'service-shirt',
+  category: 'Staff Uniforms',
+  name: 'Hospitality Service Shirt',
+  blurb:
+  'Built for a double shift. Wrinkle-resistant poplin, department colour coding and seams rated for industrial laundering.',
+  specs: ['Wrinkle-resistant poplin', 'Department colour coding', 'Industrial-wash seams', 'Repeat-order sizing file'],
+  image: PRODUCT_IMAGES.workwear,
+  alt: 'A stone-beige structured work shirt lit against a dark studio backdrop'
+}];
+
+
 export const CONTACT = {
   phone: '+94 71 000 0000',
   phoneHref: 'tel:+94710000000',

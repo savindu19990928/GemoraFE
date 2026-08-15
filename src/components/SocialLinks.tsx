@@ -1,14 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaFacebook, FaInstagram, FaWhatsapp, FaLinkedin, FaTiktok, FaLink } from 'react-icons/fa6';
+import {
+  FaFacebook as FacebookIcon,
+  FaInstagram as InstagramIcon,
+  FaTiktok as MusicIcon,
+  FaWhatsapp as MessageCircleIcon,
+  FaLinkedin as LinkedinIcon
+} from "react-icons/fa";
+import { Stagger, StaggerItem } from './motion/Stagger';
 import { SOCIALS } from '../data/site';
 
 const ICONS: Record<string, React.ElementType> = {
-  Facebook: FaFacebook,
-  Instagram: FaInstagram,
-  WhatsApp: FaWhatsapp,
-  LinkedIn: FaLinkedin,
-  TikTok: FaTiktok
+  Facebook: FacebookIcon,
+  Instagram: InstagramIcon,
+  WhatsApp: MessageCircleIcon,
+  LinkedIn: LinkedinIcon,
+  TikTok: MusicIcon
 };
 
 interface SocialLinksProps {
@@ -19,11 +26,11 @@ interface SocialLinksProps {
 export function SocialLinks({ variant = 'compact', className = '' }: SocialLinksProps) {
   if (variant === 'labelled') {
     return (
-      <ul className={`grid gap-3 sm:grid-cols-2 ${className}`}>
+      <Stagger as="ul" step={0.07} className={`grid gap-3 sm:grid-cols-2 ${className}`}>
         {SOCIALS.map((social) => {
-          const Icon = ICONS[social.name] ?? FaLink;
+          const Icon = ICONS[social.name] ?? MessageCircleIcon;
           return (
-            <li key={social.name}>
+            <StaggerItem key={social.name} as="li" distance={18} duration={0.5} pressable>
               <a
                 href={social.href}
                 target="_blank"
@@ -38,22 +45,25 @@ export function SocialLinks({ variant = 'compact', className = '' }: SocialLinks
                   <span className="block truncate text-[11px] text-mist">{social.handle}</span>
                 </span>
               </a>
-            </li>);
+            </StaggerItem>);
 
         })}
-      </ul>);
+      </Stagger>);
 
   }
 
+  /* The icons pop in one after another — on a phone this row is often the only
+     thing in the lower half of the menu or footer. */
   return (
-    <ul className={`flex flex-wrap items-center gap-3 ${className}`}>
+    <Stagger as="ul" step={0.06} className={`flex flex-wrap items-center gap-3 ${className}`}>
       {SOCIALS.map((social) => {
-        const Icon = ICONS[social.name] ?? FaLink;
+        const Icon = ICONS[social.name] ?? MessageCircleIcon;
         return (
-          <li key={social.name}>
+          <StaggerItem key={social.name} as="li" motionType="pop">
             <motion.a
               whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.94 }}
+              whileTap={{ scale: 0.9 }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
               href={social.href}
               target="_blank"
               rel="noreferrer"
@@ -63,9 +73,9 @@ export function SocialLinks({ variant = 'compact', className = '' }: SocialLinks
               
               <Icon className="h-4 w-4" />
             </motion.a>
-          </li>);
+          </StaggerItem>);
 
       })}
-    </ul>);
+    </Stagger>);
 
 }

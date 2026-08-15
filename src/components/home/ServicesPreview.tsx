@@ -4,7 +4,9 @@ import { motion } from 'framer-motion';
 import { ArrowUpRightIcon } from 'lucide-react';
 import { SectionHeading } from '../SectionHeading';
 import { ServiceIcon } from '../ServiceIcon';
+import { Stagger, StaggerItem } from '../motion/Stagger';
 import { SERVICES } from '../../data/site';
+import { EASE_SILK } from '../../utils/motion';
 
 export function ServicesPreview() {
   return (
@@ -20,55 +22,104 @@ export function ServicesPreview() {
             }
             description="Seven production lines under one roof — so a corporate rollout, a school batch order and a tournament kit can all be handled by the same team." />
           
-          <Link
-            to="/services"
-            className="group flex shrink-0 items-center gap-2 text-[11px] uppercase tracking-widest2 text-gold">
+          <motion.div
+            initial={{ opacity: 0, x: 16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-6% 0px -6% 0px' }}
+            transition={{ duration: 0.5, delay: 0.25, ease: EASE_SILK }}
+            className="shrink-0">
             
-            All services
-            <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+            <Link
+              to="/services"
+              className="group flex items-center gap-2 text-[11px] uppercase tracking-widest2 text-gold">
+              
+              All services
+              <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+          </motion.div>
         </div>
 
-        <div className="mt-14 grid gap-px border border-steel bg-steel sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((service, i) =>
-          <motion.article
+        {/* This section arrives from the left; the showcase below it rises and
+             the category strip after that comes from the right. */}
+        <Stagger
+          step={0.07}
+          className="mt-14 grid gap-px border border-steel bg-steel sm:grid-cols-2 lg:grid-cols-4">
+          
+          {SERVICES.map((service) =>
+          <StaggerItem
             key={service.slug}
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.6, delay: i % 4 * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -4 }}
-            className="group relative bg-coal p-7 transition-colors duration-500 hover:bg-graphite">
+            as="article"
+            motionType="right"
+            distance={26}
+            duration={0.55}
+            childStep={0.05}
+            pressable
+            className="group relative bg-coal p-6 transition-colors duration-500 hover:bg-graphite sm:p-7">
             
-              <span className="absolute inset-x-0 top-0 h-px w-0 bg-gold transition-all duration-500 ease-silk group-hover:w-full" />
-              <span className="flex h-11 w-11 items-center justify-center border border-steel text-gold transition-colors duration-500 group-hover:border-gold">
-                <ServiceIcon name={service.icon} />
-              </span>
-              <h3 className="mt-6 font-display text-xl font-normal text-cream">{service.title}</h3>
-              <p className="mt-3 text-[13px] leading-relaxed text-mist">{service.summary}</p>
-              <Link
-              to={`/services#${service.slug}`}
-              className="mt-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-gold/80 transition hover:text-gold">
+              <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-px w-0 bg-gold transition-all duration-500 ease-silk group-hover:w-full" />
+            
+              <StaggerItem
+              as="span"
+              motionType="pop"
+              className="flex h-11 w-11 items-center justify-center border border-steel text-gold transition-colors duration-500 group-hover:border-gold">
               
-                Details
-                <ArrowUpRightIcon className="h-3 w-3" />
-              </Link>
-            </motion.article>
+                <ServiceIcon name={service.icon} />
+              </StaggerItem>
+              <StaggerItem
+              as="h3"
+              distance={12}
+              duration={0.5}
+              className="mt-6 font-display text-xl font-normal text-cream">
+              
+                {service.title}
+              </StaggerItem>
+              <StaggerItem
+              as="p"
+              distance={10}
+              duration={0.5}
+              className="mt-3 text-[13px] leading-relaxed text-mist">
+              
+                {service.summary}
+              </StaggerItem>
+              <StaggerItem as="div" motionType="fade" duration={0.4} className="mt-5">
+                <Link
+                to={`/services#${service.slug}`}
+                className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-gold/80 transition-colors duration-200 hover:text-gold">
+                
+                  Details
+                  <ArrowUpRightIcon className="h-3 w-3" aria-hidden="true" />
+                </Link>
+              </StaggerItem>
+            </StaggerItem>
           )}
 
-          <div className="flex flex-col justify-between bg-gold p-7">
-            <p className="font-display text-2xl font-light leading-snug text-ink">
-              Not sure which fabric or print method suits your order?
-            </p>
-            <Link
-              to="/contact"
-              className="mt-6 inline-flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-ink">
+          <StaggerItem
+            motionType="scale"
+            duration={0.55}
+            childStep={0.08}
+            className="flex flex-col justify-between bg-gold p-6 sm:p-7">
+            
+            <StaggerItem
+              as="p"
+              distance={12}
+              duration={0.5}
+              className="font-display text-2xl font-light leading-snug text-ink">
               
-              Talk to our team
-              <ArrowUpRightIcon className="h-3 w-3" />
-            </Link>
-          </div>
-        </div>
+              Not sure which fabric or print method suits your order?
+            </StaggerItem>
+            <StaggerItem as="div" motionType="fade" duration={0.4} className="mt-6">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-ink">
+                
+                Talk to our team
+                <ArrowUpRightIcon className="h-3 w-3 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            </StaggerItem>
+          </StaggerItem>
+        </Stagger>
       </div>
     </section>);
 

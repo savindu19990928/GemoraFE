@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRightIcon, XIcon } from 'lucide-react';
 import type { Product } from '../../types';
 import { productImage } from '../../utils/api';
+import { LOGO_IMAGE } from '../../data/site';
 import { useQuote } from '../../contexts/QuoteContext';
 
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
@@ -59,6 +60,10 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
     openQuote();
   };
 
+  // A live row without its own photo still falls back to the crest; that one
+  // gets framed rather than cropped to fill.
+  const isCrest = product ? productImage(product) === LOGO_IMAGE : false;
+
   return (
     <AnimatePresence>
       {product &&
@@ -110,14 +115,18 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
             {/* Everything else scrolls inside the panel, never past the screen */}
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               <div className="grid lg:grid-cols-2">
-                <div className="texture-weave flex items-center justify-center border-b border-steel bg-ink p-8 sm:p-10 lg:border-b-0 lg:border-r">
+                <div className="relative aspect-[4/3] overflow-hidden border-b border-steel bg-ink lg:aspect-auto lg:min-h-[380px] lg:border-b-0 lg:border-r">
                   <motion.img
-                  initial={{ opacity: 0, scale: 0.96 }}
+                  initial={{ opacity: 0, scale: 1.06 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3, delay: 0.06, ease: [0.23, 1, 0.32, 1] }}
+                  transition={{ duration: 0.28, delay: 0.06, ease: [0.23, 1, 0.32, 1] }}
                   src={productImage(product)}
                   alt={product.name}
-                  className="max-h-40 w-full object-contain sm:max-h-56" />
+                  className={
+                  isCrest ?
+                  'texture-weave absolute inset-0 m-auto max-h-[55%] max-w-[55%] object-contain' :
+                  'absolute inset-0 h-full w-full object-cover'
+                  } />
                 
                 </div>
 

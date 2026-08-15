@@ -18,7 +18,9 @@ import { CtaBanner } from '../components/CtaBanner';
 import { useApiResource } from '../hooks/useApiResource';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { fetchCategories, fetchProducts } from '../utils/api';
+import { Stagger, StaggerItem } from '../components/motion/Stagger';
 import { useQuote } from '../contexts/QuoteContext';
+import { EASE_SILK } from '../utils/motion';
 import type { Product } from '../types';
 
 type SortKey = 'featured' | 'name-asc' | 'name-desc';
@@ -28,6 +30,43 @@ const SORTS: {value: SortKey;label: string;}[] = [
 { value: 'name-asc', label: 'Name A–Z' },
 { value: 'name-desc', label: 'Name Z–A' }];
 
+
+interface CategoryChipProps {
+  label: string;
+  active: boolean;
+  onSelect: () => void;
+}
+
+/**
+ * A gold pill slides between chips as the category changes — on a phone this
+ * row is the primary filter control, so the selection should be felt moving.
+ */
+function CategoryChip({ label, active, onSelect }: CategoryChipProps) {
+  return (
+    <StaggerItem motionType="pop" className="shrink-0">
+      <motion.button
+        whileTap={{ scale: 0.94 }}
+        transition={{ duration: 0.14, ease: 'easeOut' }}
+        type="button"
+        onClick={onSelect}
+        aria-pressed={active}
+        className={`relative min-h-[44px] overflow-hidden border px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 ${
+        active ? 'border-gold' : 'border-steel'}`
+        }>
+        
+        {active &&
+        <motion.span
+          layoutId="catalog-chip"
+          transition={{ duration: 0.35, ease: EASE_SILK }}
+          className="absolute inset-0 bg-gold"
+          aria-hidden="true" />
+
+        }
+        <span className={`relative ${active ? 'text-ink' : 'text-mist'}`}>{label}</span>
+      </motion.button>
+    </StaggerItem>);
+
+}
 
 export function Catalog() {
   const [params, setParams] = useSearchParams();
@@ -255,41 +294,36 @@ export function Catalog() {
               </div>
 
               {/* Fast category switching on small screens */}
-              <div className="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:hidden">
-                <motion.button
-                  whileTap={{ scale: 0.95 }}
-                  type="button"
-                  onClick={() => setCategory(null)}
-                  className={`shrink-0 border px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition ${
-                  activeCategory === null ?
-                  'border-gold bg-gold text-ink' :
-                  'border-steel text-mist'}`
-                  }>
-                  
-                  All
-                </motion.button>
+              <Stagger
+                step={0.045}
+                className="no-scrollbar -mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:hidden">
+                
+                <CategoryChip
+                  label="All"
+                  active={activeCategory === null}
+                  onSelect={() => setCategory(null)} />
+                
                 {categories.map((category) =>
-                <motion.button
+                <CategoryChip
                   key={category.id}
-                  whileTap={{ scale: 0.95 }}
-                  type="button"
-                  onClick={() => setCategory(category.id)}
-                  className={`shrink-0 border px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition ${
-                  activeCategory === category.id ?
-                  'border-gold bg-gold text-ink' :
-                  'border-steel text-mist'}`
-                  }>
-                  
-                    {category.name}
-                  </motion.button>
+                  label={category.name}
+                  active={activeCategory === category.id}
+                  onSelect={() => setCategory(category.id)} />
+
                 )}
-              </div>
+              </Stagger>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-[12px] uppercase tracking-[0.14em] text-mist">
+                <motion.p
+                  key={`${activeCategoryName}-${visible.length}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, ease: EASE_SILK }}
+                  className="text-[12px] uppercase tracking-[0.14em] text-mist">
+                  
                   {activeCategoryName} · {visible.length}{' '}
                   {visible.length === 1 ? 'style' : 'styles'}
-                </p>
+                </motion.p>
                 {(activeCategory || search) &&
                 <button
                   type="button"
@@ -333,8 +367,8 @@ export function Catalog() {
                   <div
                   className={
                   effectiveView === 'grid' ?
-                  'mt-8 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3' :
-                  'mt-8 space-y-4'
+                  'mt-8 grid w-full grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3' :
+                  'mt-8 space-y-5'
                   }>
                   
                     <AnimatePresence>

@@ -3,11 +3,96 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { PlayIcon } from 'lucide-react';
 import { SectionHeading } from '../SectionHeading';
+import { Stagger, StaggerItem } from '../motion/Stagger';
+import { CtaButton } from '../CtaButton';
 import { useApiResource } from '../../hooks/useApiResource';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { fetchStories } from '../../utils/api';
+import type { Story } from '../../types';
+import { EASE_SILK } from '../../utils/motion';
+
+/** A skeleton that reads as work in progress rather than a dead grey box. */
+function StorySkeleton() {
+  return (
+    <div className="relative h-80 overflow-hidden border border-steel bg-coal">
+      <span
+        aria-hidden="true"
+        className="animate-shimmer absolute inset-y-0 -left-full w-1/2 bg-gradient-to-r from-transparent via-cream/[0.06] to-transparent" />
+      
+    </div>);
+
+}
+
+interface StoryCardProps {
+  story: Story;
+}
+
+function StoryCard({ story }: StoryCardProps) {
+  return (
+    <StaggerItem
+      motionType="up"
+      distance={32}
+      duration={0.6}
+      childStep={0.06}
+      pressable
+      className="h-full">
+      
+      <Link
+        to={`/gallery?story=${story.id}`}
+        className="group relative block h-80 overflow-hidden border border-steel">
+        
+        <StaggerItem as="figure" motionType="scale" duration={0.9} className="h-full">
+          <img
+            src={story.photos[0]?.photo}
+            alt={story.photos[0]?.description || story.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-[1200ms] ease-silk group-hover:scale-105" />
+          
+        </StaggerItem>
+        <span
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+            'linear-gradient(to top, rgba(7,8,10,0.95) 0%, rgba(7,8,10,0.35) 55%, rgba(7,8,10,0.15) 100%)'
+          }} />
+        
+        <div className="absolute inset-x-0 bottom-0 p-6">
+          <StaggerItem
+            as="span"
+            motionType="right"
+            distance={14}
+            duration={0.45}
+            className="flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-gold">
+            
+            <PlayIcon className="h-3 w-3" aria-hidden="true" />
+            {story.photos.length} photos
+          </StaggerItem>
+          <StaggerItem
+            as="h3"
+            distance={14}
+            duration={0.5}
+            className="mt-3 font-display text-xl font-normal text-cream">
+            
+            {story.title}
+          </StaggerItem>
+          <StaggerItem
+            as="p"
+            distance={10}
+            duration={0.5}
+            className="mt-2 line-clamp-2 text-[12px] leading-relaxed text-cream/70">
+            
+            {story.description}
+          </StaggerItem>
+        </div>
+      </Link>
+    </StaggerItem>);
+
+}
 
 export function StoriesTeaser() {
   const { data, loading } = useApiResource(fetchStories, []);
+  const isWide = useMediaQuery('(min-width: 768px)');
   const stories = (data ?? []).slice(0, 3);
 
   return (
@@ -20,60 +105,44 @@ export function StoriesTeaser() {
           description="Real orders, told photo by photo — open the Gallery to step through each story full screen." />
         
 
+        {loading ?
         <div className="mt-14 grid gap-5 md:grid-cols-3">
-          {loading ?
-          Array.from({ length: 3 }).map((_, i) =>
-          <div key={i} className="h-80 animate-pulse border border-steel bg-coal" />
-          ) :
-          stories.map((story, i) =>
-          <motion.div
-            key={story.id}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}>
-            
-                  <Link
-              to={`/gallery?story=${story.id}`}
-              className="group relative block h-80 overflow-hidden border border-steel">
-              
-                    <img
-                src={story.photos[0]?.photo}
-                alt={story.photos[0]?.description || story.title}
-                className="h-full w-full object-cover transition-transform duration-[1200ms] ease-silk group-hover:scale-105" />
-              
-                    <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                  'linear-gradient(to top, rgba(7,8,10,0.95) 0%, rgba(7,8,10,0.35) 55%, rgba(7,8,10,0.15) 100%)'
-                }} />
-              
-                    <div className="absolute inset-x-0 bottom-0 p-6">
-                      <span className="flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-gold">
-                        <PlayIcon className="h-3 w-3" />
-                        {story.photos.length} photos
-                      </span>
-                      <h3 className="mt-3 font-display text-xl font-normal text-cream">
-                        {story.title}
-                      </h3>
-                      <p className="mt-2 line-clamp-2 text-[12px] leading-relaxed text-cream/70">
-                        {story.description}
-                      </p>
-                    </div>
-                  </Link>
-                </motion.div>
+            {Array.from({ length: 3 }).map((_, i) =>
+          <StorySkeleton key={i} />
           )}
-        </div>
+          </div> :
+        isWide ?
+        <Stagger step={0.12} className="mt-14 grid gap-5 md:grid-cols-3">
+            {stories.map((story) =>
+          <StoryCard key={story.id} story={story} />
+          )}
+          </Stagger> : (
 
-        <div className="mt-12 flex justify-center">
-          <Link
-            to="/gallery"
-            className="border border-gold px-8 py-4 text-[11px] uppercase tracking-widest2 text-gold transition hover:bg-gold hover:text-ink">
-            
+        /* A swipeable rail on phones, so each story is a full-width frame
+           that arrives as it is dragged in rather than a tall stack. */
+        <Stagger
+          step={0.12}
+          className="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-1">
+          
+            {stories.map((story) =>
+          <div key={story.id} className="w-[80vw] max-w-[340px] shrink-0 snap-center">
+                <StoryCard story={story} />
+              </div>
+          )}
+          </Stagger>)
+        }
+
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: '-8% 0px -8% 0px' }}
+          transition={{ duration: 0.55, ease: EASE_SILK }}
+          className="mt-12 flex justify-center">
+          
+          <CtaButton variant="gold" to="/gallery" showArrow={false}>
             Open the Gallery
-          </Link>
-        </div>
+          </CtaButton>
+        </motion.div>
       </div>
     </section>);
 
