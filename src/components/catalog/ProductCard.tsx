@@ -1,62 +1,61 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { EyeIcon, FileTextIcon } from 'lucide-react';
+import { ArrowUpRightIcon, EyeIcon } from 'lucide-react';
 import type { Product } from '../../types';
-import { formatPrice, productImage } from '../../utils/api';
+import { productImage } from '../../utils/api';
 
 interface ProductCardProps {
   product: Product;
   index: number;
   view: 'grid' | 'list';
   onQuickView: (product: Product) => void;
-  onQuote: (product: Product) => void;
 }
 
-export function ProductCard({ product, index, view, onQuickView, onQuote }: ProductCardProps) {
+export function ProductCard({ product, index, view, onQuickView }: ProductCardProps) {
   const image = productImage(product);
+  const delay = Math.min(index * 0.04, 0.32);
 
   if (view === 'list') {
     return (
       <motion.article
-        layout
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: Math.min(index * 0.04, 0.3) }}
-        className="group flex flex-col gap-6 border border-steel bg-coal p-5 transition-colors duration-500 hover:border-gold/50 sm:flex-row sm:items-center">
+        exit={{ opacity: 0, transition: { duration: 0.18, ease: 'easeOut' } }}
+        transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+        className="group flex w-full min-w-0 max-w-full flex-col gap-5 overflow-hidden border border-steel bg-coal p-4 transition-colors duration-300 hover:border-gold/50 sm:flex-row sm:items-center sm:gap-6 sm:p-5">
         
-        <div className="texture-weave flex h-32 w-full shrink-0 items-center justify-center border border-steel bg-ink sm:w-40">
+        <div className="texture-weave flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden border border-steel bg-ink sm:aspect-auto sm:h-32 sm:w-40">
           <img
             src={image}
             alt={product.name}
-            className="h-20 w-24 object-contain opacity-90 transition-transform duration-700 ease-silk group-hover:scale-105" />
+            loading="lazy"
+            className="max-h-[62%] max-w-[58%] object-contain opacity-90 transition-transform duration-500 ease-silk group-hover:scale-105 sm:max-h-[64%] sm:max-w-[62%]" />
           
         </div>
         <div className="min-w-0 flex-1">
           <span className="text-[10px] uppercase tracking-widest2 text-gold">
             {product.category?.name}
           </span>
-          <h3 className="mt-2 font-display text-xl font-normal text-cream">{product.name}</h3>
-          <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-mist">{product.description}</p>
+          <h3 className="mt-2 break-words font-display text-xl font-normal text-cream">
+            {product.name}
+          </h3>
+          <p className="mt-2 max-w-xl break-words text-[13px] leading-relaxed text-mist">
+            {product.description}
+          </p>
         </div>
         <div className="flex shrink-0 flex-col items-start gap-3 sm:items-end">
-          <span className="text-[13px] text-cream">{formatPrice(product.price)}</span>
-          <span className="text-[10px] uppercase tracking-[0.12em] text-mist">Bulk price on quote</span>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => onQuickView(product)}
-              className="border border-steel px-4 py-2.5 text-[10px] uppercase tracking-widest2 text-cream transition hover:border-gold hover:text-gold">
-              
-              Details
-            </button>
-            <button
-              type="button"
-              onClick={() => onQuote(product)}
-              className="border border-gold bg-gold px-4 py-2.5 text-[10px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light">
-              
-              Get Quote
-            </button>
-          </div>
+          <span className="text-[10px] uppercase tracking-[0.14em] text-mist">
+            Pricing on request
+          </span>
+          <motion.button
+            whileTap={{ scale: 0.97 }}
+            type="button"
+            onClick={() => onQuickView(product)}
+            className="flex items-center gap-2 border border-steel px-5 py-2.5 text-[10px] uppercase tracking-widest2 text-cream transition-colors duration-200 hover:border-gold hover:text-gold">
+            
+            <EyeIcon className="h-3.5 w-3.5" />
+            Details
+          </motion.button>
         </div>
       </motion.article>);
 
@@ -64,69 +63,61 @@ export function ProductCard({ product, index, view, onQuickView, onQuote }: Prod
 
   return (
     <motion.article
-      layout
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 22 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: Math.min(index * 0.04, 0.35), ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col border border-steel bg-coal transition-colors duration-500 hover:border-gold/50">
+      exit={{ opacity: 0, transition: { duration: 0.18, ease: 'easeOut' } }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      className="group flex h-full w-full min-w-0 max-w-full flex-col overflow-hidden border border-steel bg-coal transition-colors duration-300 hover:border-gold/50">
       
-      <div className="texture-weave relative flex h-56 items-center justify-center overflow-hidden border-b border-steel bg-ink">
+      {/* Fluid aspect box rather than fixed heights, so the frame scales with
+           the card at every width instead of cropping on narrow screens. */}
+      <div className="texture-weave relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-steel bg-ink sm:aspect-[4/3]">
         <img
           src={image}
           alt={product.name}
-          className="h-28 w-36 object-contain opacity-90 transition-transform duration-[900ms] ease-silk group-hover:scale-110" />
+          loading="lazy"
+          className="max-h-[62%] max-w-[58%] object-contain opacity-90 transition-transform duration-700 ease-silk group-hover:scale-110" />
         
-        <div className="absolute inset-0 hidden items-center justify-center gap-2 bg-ink/85 opacity-0 transition-opacity duration-400 group-hover:opacity-100 lg:flex">
+        {/* Gold sweep on hover — desktop only, where a pointer exists */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-px origin-left scale-x-0 bg-gold transition-transform duration-500 ease-silk group-hover:scale-x-100 lg:block" />
+        
+        <div className="absolute inset-0 hidden items-center justify-center bg-ink/85 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 lg:flex">
           <button
             type="button"
             onClick={() => onQuickView(product)}
-            className="flex items-center gap-2 border border-cream/30 px-4 py-2.5 text-[10px] uppercase tracking-widest2 text-cream transition hover:border-gold hover:text-gold">
+            className="flex items-center gap-2 border border-gold px-5 py-3 text-[10px] uppercase tracking-widest2 text-gold transition-colors duration-200 hover:bg-gold hover:text-ink">
             
             <EyeIcon className="h-3.5 w-3.5" />
-            Details
-          </button>
-          <button
-            type="button"
-            onClick={() => onQuote(product)}
-            className="flex items-center gap-2 border border-gold bg-gold px-4 py-2.5 text-[10px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light">
-            
-            <FileTextIcon className="h-3.5 w-3.5" />
-            Quote
+            View Details
           </button>
         </div>
       </div>
-      <div className="flex flex-1 flex-col p-6">
+
+      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
         <span className="text-[10px] uppercase tracking-widest2 text-gold">
           {product.category?.name}
         </span>
-        <h3 className="mt-3 font-display text-lg font-normal leading-snug text-cream">
+        <h3 className="mt-3 break-words font-display text-lg font-normal leading-snug text-cream">
           {product.name}
         </h3>
-        <p className="mt-2.5 line-clamp-3 flex-1 text-[13px] leading-relaxed text-mist">
+        <p className="mt-2.5 line-clamp-3 break-words text-[13px] leading-relaxed text-mist">
           {product.description}
         </p>
-        <div className="mt-5 flex items-end justify-between border-t border-steel pt-4">
-          <span className="text-[13px] text-cream">{formatPrice(product.price)}</span>
-          <span className="text-[10px] uppercase tracking-[0.12em] text-mist">per piece</span>
-        </div>
 
-        {/* Touch devices get permanent actions instead of the hover overlay */}
-        <div className="mt-4 grid grid-cols-2 gap-2 lg:hidden">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-steel pt-4 sm:mt-6">
+          <span className="min-w-0 text-[10px] uppercase tracking-[0.14em] text-mist">
+            Pricing on request
+          </span>
           <motion.button
             whileTap={{ scale: 0.96 }}
             type="button"
             onClick={() => onQuickView(product)}
-            className="border border-steel py-3 text-[10px] uppercase tracking-widest2 text-cream">
+            className="flex shrink-0 items-center gap-1.5 border border-steel px-4 py-2.5 text-[10px] uppercase tracking-widest2 text-cream transition-colors duration-200 hover:border-gold hover:text-gold lg:hidden">
             
             Details
-          </motion.button>
-          <motion.button
-            whileTap={{ scale: 0.96 }}
-            type="button"
-            onClick={() => onQuote(product)}
-            className="border border-gold bg-gold py-3 text-[10px] uppercase tracking-widest2 text-ink">
-            
-            Quote
+            <ArrowUpRightIcon className="h-3.5 w-3.5 text-gold" />
           </motion.button>
         </div>
       </div>

@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRightIcon, MailIcon, MenuIcon, PhoneIcon, XIcon } from 'lucide-react';
+import { ArrowRightIcon, MenuIcon, XIcon } from 'lucide-react';
 import { Logo } from './Logo';
 import { SocialLinks } from './SocialLinks';
 import { useQuote } from '../contexts/QuoteContext';
-import { CONTACT, LOGO_IMAGE } from '../data/site';
+import { LOGO_IMAGE } from '../data/site';
 
 const LINKS = [
 { to: '/', label: 'Home' },
@@ -80,20 +80,13 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a
-              href={CONTACT.phoneHref}
-              className="hidden items-center gap-2 text-[12px] tracking-wide text-cream/75 transition hover:text-gold xl:flex">
-              
-              <PhoneIcon className="h-3.5 w-3.5 text-gold" />
-              {CONTACT.phone}
-            </a>
             <button
               type="button"
               onClick={() => openQuote()}
               className="group relative hidden overflow-hidden border border-gold px-6 py-2.5 text-[11px] uppercase tracking-widest2 text-gold transition-colors hover:text-ink lg:block">
               
               <span className="absolute inset-0 -translate-y-full bg-gold transition-transform duration-400 ease-silk group-hover:translate-y-0" />
-              <span className="relative">Get a Quote</span>
+              <span className="relative">Request for Quote</span>
             </button>
 
             <button
@@ -192,23 +185,6 @@ export function Navbar() {
               transition={{ delay: 0.5, duration: 0.5 }}
               className="relative mt-8 space-y-5">
               
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <a
-                  href={CONTACT.phoneHref}
-                  className="flex items-center gap-3 border border-steel px-4 py-3 text-[13px] text-cream transition hover:border-gold">
-                  
-                    <PhoneIcon className="h-4 w-4 text-gold" />
-                    {CONTACT.phone}
-                  </a>
-                  <a
-                  href={CONTACT.emailHref}
-                  className="flex items-center gap-3 border border-steel px-4 py-3 text-[13px] text-cream transition hover:border-gold">
-                  
-                    <MailIcon className="h-4 w-4 text-gold" />
-                    <span className="truncate">{CONTACT.email}</span>
-                  </a>
-                </div>
-
                 <SocialLinks className="justify-center" />
 
                 <button
@@ -219,7 +195,7 @@ export function Navbar() {
                 }}
                 className="flex w-full items-center justify-center gap-2 border border-gold bg-gold px-6 py-5 text-[12px] uppercase tracking-widest2 text-ink">
                 
-                  Get a Quote
+                  Request for Quote
                   <ArrowRightIcon className="h-4 w-4" />
                 </button>
               </motion.div>

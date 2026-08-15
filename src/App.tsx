@@ -8,6 +8,8 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { ScrollProgress } from './components/ScrollProgress';
 import { PageTransition } from './components/PageTransition';
 import { WhatsAppFab } from './components/WhatsAppFab';
+import { CustomCursor } from './components/CustomCursor';
+import { BootOverlay } from './components/BootOverlay';
 import { Home } from './pages/Home';
 import { Catalog } from './pages/Catalog';
 import { Services } from './pages/Services';
@@ -50,6 +52,8 @@ export function App() {
           <Footer />
           <QuoteModal />
           <WhatsAppFab />
+          <CustomCursor />
+          <BootOverlay />
         </div>
       </QuoteProvider>
     </BrowserRouter>);

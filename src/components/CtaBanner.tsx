@@ -34,7 +34,7 @@ export function CtaBanner({
         <div className="max-w-2xl">
           <span className="mb-4 flex items-center gap-3 text-[11px] uppercase tracking-widest2 text-gold">
             <span className="h-px w-8 bg-gold/60" aria-hidden="true" />
-            Get a Quote
+            Request for Quote
           </span>
           <h2 className="font-display text-3xl font-light leading-tight text-cream sm:text-4xl lg:text-[2.75rem]">
             {title}
@@ -48,7 +48,7 @@ export function CtaBanner({
             onClick={() => openQuote()}
             className="group flex items-center justify-center gap-2 border border-gold bg-gold px-8 py-4 text-[11px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light">
             
-            Request Quotation
+            Request for Quote
             <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
           </motion.button>
           <motion.a

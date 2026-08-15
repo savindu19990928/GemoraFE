@@ -49,7 +49,7 @@ export function Contact() {
             onClick={() => openQuote()}
             className="border border-gold bg-gold px-8 py-4 text-[11px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light">
             
-            Get a Quote
+            Request for Quote
           </button>
           <a
             href={CONTACT.whatsappHref}

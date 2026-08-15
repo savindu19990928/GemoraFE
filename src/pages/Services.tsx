@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckIcon } from 'lucide-react';
+import { ArrowRightIcon, CheckIcon } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { SectionHeading } from '../components/SectionHeading';
 import { ServiceIcon } from '../components/ServiceIcon';
@@ -44,13 +44,16 @@ export function Services() {
         description="Corporate tees, event merchandise, campus batch orders, sports kits, staff uniforms, logo printing and bulk production — handled end to end in our own facility."
         image={IMAGES.production}>
         
-        <button
+        <motion.button
+          whileTap={{ scale: 0.97 }}
+          transition={{ duration: 0.12, ease: 'easeOut' }}
           type="button"
           onClick={() => openQuote()}
-          className="border border-gold bg-gold px-8 py-4 text-[11px] uppercase tracking-widest2 text-ink transition hover:bg-gold-light">
+          className="group flex items-center gap-2 border border-gold bg-gold px-8 py-4 text-[11px] uppercase tracking-widest2 text-ink transition-colors duration-200 hover:bg-gold-light">
           
-          Get a Quote
-        </button>
+          Request for Quote
+          <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1" />
+        </motion.button>
       </PageHero>
 
       <section className="bg-ink py-20 lg:py-28" aria-labelledby="services-list-heading">
@@ -70,13 +73,22 @@ export function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-70px' }}
               transition={{ duration: 0.6, delay: i % 3 * 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="group scroll-mt-28 bg-coal transition-colors duration-500 hover:bg-graphite">
+              className="group relative scroll-mt-28 bg-coal transition-colors duration-300 hover:bg-graphite">
+              
+                {/* A gold rule unrolls down the row on hover */}
+                <span
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-px origin-top scale-y-0 bg-gold transition-transform duration-300 ease-silk group-hover:scale-y-100" />
               
                 <div className="grid gap-6 p-7 sm:p-9 lg:grid-cols-12 lg:items-center">
                   <div className="flex items-center gap-5 lg:col-span-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-steel text-gold transition-colors duration-500 group-hover:border-gold">
+                    <motion.span
+                    whileHover={{ rotate: -6, scale: 1.06 }}
+                    transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+                    className="flex h-12 w-12 shrink-0 items-center justify-center border border-steel text-gold transition-colors duration-300 group-hover:border-gold">
+                    
                       <ServiceIcon name={service.icon} />
-                    </span>
+                    </motion.span>
                     <div>
                       <span className="block text-[10px] uppercase tracking-widest2 text-gold/70">
                         {String(i + 1).padStart(2, '0')}
@@ -90,21 +102,31 @@ export function Services() {
                     {service.summary}
                   </p>
                   <ul className="space-y-2.5 lg:col-span-3">
-                    {service.details.map((detail) =>
-                  <li key={detail} className="flex items-start gap-2.5 text-[13px] text-cream/80">
+                    {service.details.map((detail, d) =>
+                  <motion.li
+                    key={detail}
+                    initial={{ opacity: 0, x: -8 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.28, delay: 0.08 + d * 0.05, ease: [0.23, 1, 0.32, 1] }}
+                    className="flex items-start gap-2.5 text-[13px] text-cream/80">
+                    
                         <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
                         {detail}
-                      </li>
+                      </motion.li>
                   )}
                   </ul>
                   <div className="lg:col-span-1 lg:text-right">
-                    <button
+                    <motion.button
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ duration: 0.12, ease: 'easeOut' }}
                     type="button"
                     onClick={() => openQuote({ reason: 'promo', notes: `Service: ${service.title}` })}
-                    className="whitespace-nowrap border border-steel px-5 py-2.5 text-[10px] uppercase tracking-widest2 text-cream transition hover:border-gold hover:text-gold">
+                    className="group/quote relative overflow-hidden whitespace-nowrap border border-steel px-5 py-2.5 text-[10px] uppercase tracking-widest2 text-cream transition-colors duration-200 hover:border-gold hover:text-ink">
                     
-                      Quote
-                    </button>
+                      <span className="absolute inset-0 -translate-y-full bg-gold transition-transform duration-300 ease-silk group-hover/quote:translate-y-0" />
+                      <span className="relative">Quote</span>
+                    </motion.button>
                   </div>
                 </div>
               </motion.article>

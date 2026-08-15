@@ -1,15 +1,14 @@
 import React from 'react';
-import { MessageCircle, Music } from 'lucide-react';
-import { FiFacebook, FiInstagram, FiLinkedin } from 'react-icons/fi';
-import { SOCIALS } from '../data/site';
 import { motion } from 'framer-motion';
+import { FaFacebook, FaInstagram, FaWhatsapp, FaLinkedin, FaTiktok, FaLink } from 'react-icons/fa6';
+import { SOCIALS } from '../data/site';
 
 const ICONS: Record<string, React.ElementType> = {
-  Facebook: FiFacebook,
-  Instagram: FiInstagram,
-  WhatsApp: MessageCircle,
-  LinkedIn: FiLinkedin,
-  TikTok: Music
+  Facebook: FaFacebook,
+  Instagram: FaInstagram,
+  WhatsApp: FaWhatsapp,
+  LinkedIn: FaLinkedin,
+  TikTok: FaTiktok
 };
 
 interface SocialLinksProps {
@@ -22,7 +21,7 @@ export function SocialLinks({ variant = 'compact', className = '' }: SocialLinks
     return (
       <ul className={`grid gap-3 sm:grid-cols-2 ${className}`}>
         {SOCIALS.map((social) => {
-          const Icon = ICONS[social.name] ?? MessageCircle;
+          const Icon = ICONS[social.name] ?? FaLink;
           return (
             <li key={social.name}>
               <a
@@ -49,7 +48,7 @@ export function SocialLinks({ variant = 'compact', className = '' }: SocialLinks
   return (
     <ul className={`flex flex-wrap items-center gap-3 ${className}`}>
       {SOCIALS.map((social) => {
-        const Icon = ICONS[social.name] ?? MessageCircle;
+        const Icon = ICONS[social.name] ?? FaLink;
         return (
           <li key={social.name}>
             <motion.a

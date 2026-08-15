@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
 import {
   ArrowLeftIcon,
@@ -10,6 +10,7 @@ import {
 'lucide-react';
 import type { Story } from '../../types';
 import { useQuote } from '../../contexts/QuoteContext';
+import { useDragScroll } from '../../hooks/useDragScroll';
 
 const SLIDE_MS = 5600;
 
@@ -22,7 +23,11 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
   const [storyIndex, setStoryIndex] = useState(initialStoryIndex);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const railRef = useRef<HTMLDivElement>(null);
   const { openQuote } = useQuote();
+
+  // The story rail can be dragged with the mouse, matching the draggable photo
+  useDragScroll(railRef);
 
   useEffect(() => {
     setStoryIndex(initialStoryIndex);
@@ -279,7 +284,10 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
 
         <div className="mt-10 border-t border-cream/10 pt-5 sm:mt-12 sm:pt-6">
           <span className="text-[10px] uppercase tracking-widest2 text-mist">Jump to a story</span>
-          <div className="-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+          <div
+            ref={railRef}
+            className="no-scrollbar -mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+            
             {stories.map((item, i) =>
             <motion.button
               key={item.id}
@@ -294,7 +302,8 @@ export function StoryViewer({ stories, initialStoryIndex = 0 }: StoryViewerProps
                 <img
                 src={item.photos[0]?.photo}
                 alt={item.title}
-                className={`h-full w-full object-cover transition duration-500 ${
+                draggable={false}
+                className={`h-full w-full select-none object-cover transition duration-500 ${
                 i === storyIndex ? 'opacity-100' : 'opacity-55 group-hover:opacity-85'}`
                 } />
               

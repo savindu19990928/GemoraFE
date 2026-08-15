@@ -77,6 +77,38 @@ body {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+/* The custom Gemora cursor replaces the system pointer on fine-pointer devices */
+.cursor-hidden,
+.cursor-hidden * {
+  cursor: none !important;
+}
+/* Drag-to-scroll carousels must not select text mid-drag */
+.is-dragging {
+  user-select: none;
+}
+/* Snap carousels hide their native scrollbar but stay scrollable/swipeable */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Continuous ken-burns drift for ambient banner imagery */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.14) translate3d(-1.5%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+}
+.animate-ken-burns {
+  animation: ken-burns 18s ease-in-out infinite;
+}
 /* Slow ambient drift for the hero crest watermark */
 @keyframes float-slow {
   0%,
@@ -95,6 +127,7 @@ body {
     scroll-behavior: auto;
   }
   .animate-marquee,
+  .animate-ken-burns,
   .animate-float-slow {
     animation: none;
   }

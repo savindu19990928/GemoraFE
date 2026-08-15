@@ -79,8 +79,8 @@ export function InquiryForm() {
     <form onSubmit={handleSubmit} className="border border-steel bg-coal p-7 sm:p-9" noValidate>
       <h2 className="font-display text-2xl font-light text-cream">Send us a message</h2>
       <p className="mt-2 text-[13px] leading-relaxed text-mist">
-        For detailed quotations with sizes, colours and artwork, use the Get a Quote button — it opens
-        the full request form.
+        For detailed quotations with sizes, colours and artwork, use the Request for Quote button — it
+        opens the full request form.
       </p>
 
       <div className="mt-7 grid gap-5 sm:grid-cols-2">

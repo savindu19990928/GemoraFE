@@ -92,9 +92,3 @@ export async function submitContact(payload: ContactPayload): Promise<void> {
 export function productImage(product: Product): string {
   return product.image && product.image.trim().length > 0 ? product.image : LOGO_IMAGE;
 }
-
-export function formatPrice(price: string): string {
-  const value = Number(price);
-  if (!Number.isFinite(value)) return price;
-  return `LKR ${value.toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}

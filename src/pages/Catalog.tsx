@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowRightIcon,
   InfoIcon,
   LayoutGridIcon,
   ListIcon,
@@ -10,21 +11,22 @@ import {
   XIcon } from
 'lucide-react';
 import { PageHero } from '../components/PageHero';
+import { BrandLoader } from '../components/BrandLoader';
 import { ProductCard } from '../components/catalog/ProductCard';
 import { ProductQuickView } from '../components/catalog/ProductQuickView';
 import { CtaBanner } from '../components/CtaBanner';
 import { useApiResource } from '../hooks/useApiResource';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { fetchCategories, fetchProducts } from '../utils/api';
 import { useQuote } from '../contexts/QuoteContext';
 import type { Product } from '../types';
 
-type SortKey = 'featured' | 'name-asc' | 'price-asc' | 'price-desc';
+type SortKey = 'featured' | 'name-asc' | 'name-desc';
 
 const SORTS: {value: SortKey;label: string;}[] = [
 { value: 'featured', label: 'Featured' },
 { value: 'name-asc', label: 'Name A–Z' },
-{ value: 'price-asc', label: 'Price: low to high' },
-{ value: 'price-desc', label: 'Price: high to low' }];
+{ value: 'name-desc', label: 'Name Z–A' }];
 
 
 export function Catalog() {
@@ -36,6 +38,11 @@ export function Catalog() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [quickView, setQuickView] = useState<Product | null>(null);
   const { openQuote } = useQuote();
+
+  /* Below 640px the grid collapses to a single column, so it is identical to the
+     list — the switch has nothing to switch between and is removed entirely. */
+  const canSwitchView = useMediaQuery('(min-width: 640px)');
+  const effectiveView = canSwitchView ? view : 'grid';
 
   const categoriesState = useApiResource(fetchCategories, []);
   const productsState = useApiResource(() => fetchProducts(null), []);
@@ -64,8 +71,7 @@ export function Catalog() {
       return matchesCategory && matchesSearch;
     });
     if (sort === 'name-asc') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
-    if (sort === 'price-asc') list = [...list].sort((a, b) => Number(a.price) - Number(b.price));
-    if (sort === 'price-desc') list = [...list].sort((a, b) => Number(b.price) - Number(a.price));
+    if (sort === 'name-desc') list = [...list].sort((a, b) => b.name.localeCompare(a.name));
     return list;
   }, [products, activeCategory, search, sort]);
 
@@ -122,6 +128,7 @@ export function Catalog() {
         <h2 className="text-[11px] uppercase tracking-widest2 text-gold">Ordering essentials</h2>
         <dl className="mt-4 space-y-3 text-[12px]">
           {[
+        ['Pricing', 'Quoted per order — not published'],
         ['Minimum order', '25 pcs per design'],
         ['Sizes', 'XS – 5XL'],
         ['Lead time', '7 – 10 working days'],
@@ -139,7 +146,7 @@ export function Catalog() {
         onClick={() => openQuote()}
         className="mt-6 w-full border border-gold px-4 py-3 text-[10px] uppercase tracking-widest2 text-gold transition hover:bg-gold hover:text-ink">
         
-          Get a Quote
+          Request for Quote
         </button>
       </div>
     </div>;
@@ -150,7 +157,7 @@ export function Catalog() {
       <PageHero
         eyebrow="Catalog"
         title="Our production range"
-        description="Browse garments by category, then request a quotation with your colours, sizes and quantities. Prices shown are indicative single-unit rates — bulk pricing is always quoted." />
+        description="Browse garments by category to see fabrics, sizes and print options. We do not publish prices — every order is quoted against your quantity, colours and artwork." />
       
 
       <section className="bg-ink py-14 lg:py-20">
@@ -165,10 +172,13 @@ export function Catalog() {
             </div>
           }
 
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-            <aside className="hidden lg:col-span-3 lg:block">{filterPanel}</aside>
+          {/* grid-cols-1 + min-w-0 keeps the single mobile track locked to the
+               container width. Without them the implicit track sizes to its
+               content and every card is pushed wider than the screen. */}
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            <aside className="hidden min-w-0 lg:col-span-3 lg:block">{filterPanel}</aside>
 
-            <div className="lg:col-span-9">
+            <div className="min-w-0 lg:col-span-9">
               <div className="flex flex-col gap-4 border-b border-steel pb-6 lg:flex-row lg:items-center lg:justify-between">
                 <div className="relative flex-1 lg:max-w-sm">
                   <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mist" />
@@ -215,30 +225,32 @@ export function Catalog() {
                       </option>
                     )}
                   </select>
+                  {canSwitchView &&
                   <div className="flex border border-steel">
-                    <button
+                      <button
                       type="button"
                       onClick={() => setView('grid')}
                       aria-label="Grid view"
                       aria-pressed={view === 'grid'}
-                      className={`p-3 transition ${
+                      className={`p-3 transition-colors duration-200 ${
                       view === 'grid' ? 'bg-gold text-ink' : 'text-mist hover:text-gold'}`
                       }>
                       
-                      <LayoutGridIcon className="h-4 w-4" />
-                    </button>
-                    <button
+                        <LayoutGridIcon className="h-4 w-4" />
+                      </button>
+                      <button
                       type="button"
                       onClick={() => setView('list')}
                       aria-label="List view"
                       aria-pressed={view === 'list'}
-                      className={`p-3 transition ${
+                      className={`p-3 transition-colors duration-200 ${
                       view === 'list' ? 'bg-gold text-ink' : 'text-mist hover:text-gold'}`
                       }>
                       
-                      <ListIcon className="h-4 w-4" />
-                    </button>
-                  </div>
+                        <ListIcon className="h-4 w-4" />
+                      </button>
+                    </div>
+                  }
                 </div>
               </div>
 
@@ -293,10 +305,8 @@ export function Catalog() {
               </div>
 
               {loading ?
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                  {Array.from({ length: 6 }).map((_, i) =>
-                <div key={i} className="h-[420px] animate-pulse border border-steel bg-coal" />
-                )}
+              <div className="mt-8 flex min-h-[420px] items-center justify-center border border-steel bg-coal px-6 py-20">
+                  <BrandLoader label="Loading catalog" />
                 </div> :
               visible.length === 0 ?
               <div className="mt-12 border border-steel bg-coal px-8 py-16 text-center">
@@ -316,27 +326,63 @@ export function Catalog() {
                   </button>
                 </div> :
 
-              <motion.div
-                layout
-                className={
-                view === 'grid' ?
-                'mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3' :
-                'mt-8 space-y-4'
-                }>
-                
-                  <AnimatePresence mode="popLayout">
-                    {visible.map((product, i) =>
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    index={i}
-                    view={view}
-                    onQuickView={setQuickView}
-                    onQuote={(p) => openQuote({ reason: 'promo', product: p.name })} />
+              <>
+                  {/* No layout animation on the track: FLIP-scaling a grid
+                     squashes its own children mid-transition, which is what
+                     clipped cards on narrow screens. */}
+                  <div
+                  className={
+                  effectiveView === 'grid' ?
+                  'mt-8 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3' :
+                  'mt-8 space-y-4'
+                  }>
+                  
+                    <AnimatePresence>
+                      {visible.map((product, i) =>
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      index={i}
+                      view={effectiveView}
+                      onQuickView={setQuickView} />
 
-                  )}
-                  </AnimatePresence>
-                </motion.div>
+                    )}
+                    </AnimatePresence>
+                  </div>
+
+                  {/* One quote request for the whole catalog — never per product */}
+                  <motion.aside
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+                  className="mt-10 flex flex-col gap-6 border border-gold/40 bg-coal px-6 py-8 sm:px-9 sm:py-10 lg:flex-row lg:items-center lg:justify-between">
+                  
+                    <div className="max-w-xl">
+                      <span className="flex items-center gap-3 text-[10px] uppercase tracking-widest2 text-gold">
+                        <span className="h-px w-8 bg-gold/60" aria-hidden="true" />
+                        Pricing on request
+                      </span>
+                      <h2 className="mt-4 font-display text-2xl font-light leading-tight text-cream sm:text-3xl">
+                        Prices are quoted, never listed
+                      </h2>
+                      <p className="mt-3 text-[13px] leading-relaxed text-mist sm:text-[14px]">
+                        Rates depend on quantity, fabric, colours and print method. Send one request
+                        with what you need and our team replies with a full quotation, usually within
+                        one business day.
+                      </p>
+                    </div>
+                    <motion.button
+                    whileTap={{ scale: 0.97 }}
+                    type="button"
+                    onClick={() => openQuote()}
+                    className="group flex w-full shrink-0 items-center justify-center gap-2 border border-gold bg-gold px-8 py-4 text-[11px] uppercase tracking-widest2 text-ink transition-colors duration-200 hover:bg-gold-light lg:w-auto">
+                    
+                      Request for Quote
+                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1" />
+                    </motion.button>
+                  </motion.aside>
+                </>
               }
             </div>
           </div>

@@ -50,7 +50,7 @@ export function Footer() {
               onClick={() => openQuote()}
               className="mt-7 w-full border border-gold px-6 py-3.5 text-[11px] uppercase tracking-widest2 text-gold transition hover:bg-gold hover:text-ink sm:w-auto">
               
-              Get a Quote
+              Request for Quote
             </motion.button>
             <div className="mt-8">
               <SocialLinks />

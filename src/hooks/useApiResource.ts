@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ApiResult } from '../utils/api';
+import { popBusy, pushBusy } from '../utils/cursorSignals';
 
 interface State<T> {
   data: T | null;
@@ -21,13 +22,23 @@ export function useApiResource<T>(loader: () => Promise<ApiResult<T>>, deps: unk
 
   const load = useCallback(() => {
     let cancelled = false;
+    let settled = false;
     setState((prev) => ({ ...prev, loading: true, error: null }));
+    // Drives the cursor's loading animation.
+    pushBusy();
+    const settle = () => {
+      if (settled) return;
+      settled = true;
+      popBusy();
+    };
     run().
     then((result) => {
+      settle();
       if (cancelled) return;
       setState({ data: result.data, loading: false, live: result.live, error: null });
     }).
     catch((err: unknown) => {
+      settle();
       if (cancelled) return;
       setState({
         data: null,
@@ -38,6 +49,7 @@ export function useApiResource<T>(loader: () => Promise<ApiResult<T>>, deps: unk
     });
     return () => {
       cancelled = true;
+      settle();
     };
   }, [run]);
 
