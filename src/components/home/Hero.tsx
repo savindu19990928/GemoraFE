@@ -54,6 +54,13 @@ export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    FRAMES.forEach((f) => {
+      const img = new Image();
+      img.src = f.src;
+    });
+  }, []);
+
+  useEffect(() => {
     if (reduceMotion) return;
     const timer = setInterval(() => setFrame((f) => (f + 1) % FRAMES.length), FRAME_MS);
     return () => clearInterval(timer);
@@ -62,8 +69,10 @@ export function Hero() {
   /* Parallax: the photograph sinks slower than the page and the copy lifts
      away slightly faster, so the hero reads as depth rather than one flat plate. */
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  /* Translate only. Scaling this wrapper forced the browser to re-rasterize
+     every photograph inside it on each scroll frame, which is what made the
+     dark mask flash and the scroll stutter. */
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
   const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-14%']);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
@@ -103,42 +112,60 @@ export function Hero() {
       
       <motion.div
         className="absolute inset-0"
-        style={reduceMotion ? undefined : { y: bgY, scale: bgScale }}>
+        style={
+        reduceMotion ?
+        undefined :
+        { y: bgY, willChange: 'transform', backfaceVisibility: 'hidden' }
+        }>
         
-        <AnimatePresence mode="sync">
-          {/* Each frame dissolves in from a slight over-scale, so the cut
-               between shots reads as a camera move rather than a crossfade. */}
-          <motion.div
-            key={active.src}
-            initial={{ opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.03 }}
-            transition={{ duration: 1.2, ease: 'easeInOut' }}
-            className="absolute inset-0">
-            
-            <img
-              src={active.src}
-              alt={active.alt}
-              className={`h-full w-full object-cover object-right sm:object-center ${
-              reduceMotion ? '' : 'animate-ken-burns'}`
-              } />
-            
-          </motion.div>
-        </AnimatePresence>
+        {/* Every frame stays mounted and stacked. Only the incoming frame
+             fades — the one underneath is held at full opacity until it is
+             completely covered, so the shot never dips to black mid-cut and the
+             ken-burns drift is never restarted by a remount. */}
+        {FRAMES.map((item, i) => {
+          const depth = (frame - i + FRAMES.length) % FRAMES.length;
+          return (
+            <motion.div
+              key={item.src}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: depth === 0 ? [0, 1] : 1 }}
+              transition={{ duration: 1.2, ease: 'easeOut' }}
+              style={{ zIndex: FRAMES.length - depth }}
+              className="absolute inset-0">
+              
+              <img
+                src={item.src}
+                alt={i === frame ? item.alt : ''}
+                aria-hidden={i === frame ? undefined : true}
+                /* Only the two frames that can actually be on screen drift.
+                   Animating all four promoted four full-viewport layers and
+                   blew past the compositor's budget; frames deeper than this
+                   are fully covered, so stopping them is invisible. */
+                className={`h-full w-full object-cover object-right sm:object-center ${
+                !reduceMotion && depth <= 1 ? 'animate-ken-burns' : ''}`
+                } />
+              
+            </motion.div>);
 
-        <div className="absolute inset-0 bg-ink/78 sm:bg-ink/72" />
+        })}
+
+        {/* One mask instead of three stacked translucent layers — the same
+             reading contrast in a single paint, so a dropped raster can no
+             longer expose a half-composited stack. */}
         <div
           className="absolute inset-0"
           style={{
+            zIndex: FRAMES.length + 1,
             background:
-            'linear-gradient(to top, rgba(7,8,10,0.98) 0%, rgba(7,8,10,0.6) 55%, rgba(7,8,10,0.55) 100%)'
+            'linear-gradient(to top, rgba(7,8,10,0.99) 0%, rgba(7,8,10,0.88) 55%, rgba(7,8,10,0.86) 100%)'
           }} />
         
         <div
           className="absolute inset-0 hidden sm:block"
           style={{
+            zIndex: FRAMES.length + 2,
             background:
-            'linear-gradient(to right, rgba(7,8,10,0.95) 0%, rgba(7,8,10,0.7) 45%, rgba(7,8,10,0.2) 100%)'
+            'linear-gradient(to right, rgba(7,8,10,0.9) 0%, rgba(7,8,10,0.45) 45%, rgba(7,8,10,0) 100%)'
           }} />
         
       </motion.div>
@@ -200,23 +227,15 @@ export function Hero() {
 
       <motion.div
         style={reduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}
-        className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
+        className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
         
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2, ease: EASE_SILK }}
-          className="relative mb-6 inline-flex items-center gap-2.5 overflow-hidden border border-gold/40 bg-ink/60 px-3.5 py-2 backdrop-blur-sm sm:mb-7 sm:gap-3 sm:px-4">
+          className="relative mb-6 inline-flex items-center gap-2.5 overflow-hidden border border-gold/40 bg-ink/60 px-3.5 py-2 sm:mb-7 sm:gap-3 sm:px-4">
           
-          <span
-            aria-hidden="true"
-            className="animate-shimmer absolute inset-y-0 -left-full w-1/2 bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
-          
-          <motion.span
-            animate={{ opacity: [1, 0.25, 1] }}
-            transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative h-1.5 w-1.5 bg-gold" />
-          
+          <span className="relative h-1.5 w-1.5 bg-gold" />
           <span className="relative text-[9px] uppercase tracking-widest2 text-gold sm:text-[10px]">
             Premium Apparel · Sri Lanka
           </span>
@@ -257,16 +276,11 @@ export function Hero() {
           })}
         </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.95, ease: EASE_SILK }}
-          className="mt-6 max-w-xl text-[14px] leading-relaxed text-cream/70 sm:mt-8 sm:text-base">
-          
+        <p className="mt-6 max-w-xl text-[14px] leading-relaxed text-cream/70 sm:mt-8 sm:text-base">
           From a single team kit to ten thousand campaign tees — Gemora Apparel manufactures premium
           branded clothing with Japanese precision machinery, the finest cotton yarn and Italian
           printing inks. Every order is quoted personally, never checked out online.
-        </motion.p>
+        </p>
 
         <motion.div
           initial="hidden"
@@ -320,10 +334,11 @@ export function Hero() {
           <div className="flex items-center gap-2">
             {FRAMES.map((item, i) =>
             <span key={item.src} className="h-px w-8 overflow-hidden bg-cream/20 sm:w-10">
+                {/* Stable element: the fill replays via keyframes instead of
+                   remounting, which is what made the bars flicker. */}
                 <motion.span
-                key={`${item.src}-${frame === i}`}
                 initial={{ scaleX: 0 }}
-                animate={{ scaleX: frame === i ? 1 : 0 }}
+                animate={{ scaleX: frame === i ? [0, 1] : 0 }}
                 transition={{
                   duration: frame === i && !reduceMotion ? FRAME_MS / 1000 : 0.25,
                   ease: 'linear'
@@ -333,15 +348,17 @@ export function Hero() {
               </span>
             )}
           </div>
-          <div className="mt-3 h-4 overflow-hidden">
-            <AnimatePresence mode="wait">
+          {/* Captions cross over each other in place, so the line is never empty
+               between two labels. */}
+          <div className="relative mt-3 h-4 overflow-hidden">
+            <AnimatePresence initial={false}>
               <motion.span
                 key={active.label}
                 initial={{ y: '100%', opacity: 0 }}
                 animate={{ y: '0%', opacity: 1 }}
                 exit={{ y: '-100%', opacity: 0 }}
-                transition={{ duration: 0.3, ease: EASE_SILK }}
-                className="block text-[10px] uppercase tracking-widest2 text-mist">
+                transition={{ duration: 0.28, ease: EASE_SILK }}
+                className="absolute inset-x-0 top-0 block text-[10px] uppercase tracking-widest2 text-mist">
                 
                 {active.label}
               </motion.span>
