@@ -5,7 +5,7 @@ import { ArrowRightIcon, MenuIcon, XIcon } from 'lucide-react';
 import { Logo } from './Logo';
 import { SocialLinks } from './SocialLinks';
 import { useQuote } from '../contexts/QuoteContext';
-import { LOGO_IMAGE } from '../data/site';
+import { BrandCrest } from './BrandCrest';
 import { EASE_SILK } from '../utils/motion';
 
 const LINKS = [
@@ -49,7 +49,7 @@ export function Navbar() {
         }>
         
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-          <Link to="/" aria-label="Gemora Apparel home" className="shrink-0">
+          <Link to="/" aria-label="Zevora Custom home" className="shrink-0">
             <Logo size={scrolled ? 'sm' : 'md'} />
           </Link>
 
@@ -152,12 +152,7 @@ export function Navbar() {
             transition={{ duration: 0.5, delay: 0.07, ease: EASE_SILK }}
             className="relative flex h-full flex-col overflow-y-auto bg-ink px-5 pb-8 pt-24 sm:px-8">
             
-              <img
-              src={LOGO_IMAGE}
-              alt=""
-              aria-hidden="true"
-              className="animate-float-slow pointer-events-none absolute -right-10 top-24 w-64 opacity-[0.05]" />
-            
+              <BrandCrest className="animate-float-slow pointer-events-none absolute -right-10 top-24 aspect-square w-64 opacity-[0.12]" />
 
               <motion.ul
               initial="hidden"

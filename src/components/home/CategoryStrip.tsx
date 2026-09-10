@@ -6,7 +6,7 @@ import { SectionHeading } from '../SectionHeading';
 import { Stagger, StaggerItem } from '../motion/Stagger';
 import { useApiResource } from '../../hooks/useApiResource';
 import { fetchCategories } from '../../utils/api';
-import { LOGO_IMAGE } from '../../data/site';
+import { BrandCrest } from '../BrandCrest';
 import { EASE_SILK } from '../../utils/motion';
 
 export function CategoryStrip() {
@@ -67,12 +67,7 @@ export function CategoryStrip() {
               to={`/catalog?category=${category.id}`}
               className="group relative flex h-full flex-col justify-between overflow-hidden border border-steel bg-coal p-7 transition-colors duration-500 hover:border-gold/60">
               
-                  <img
-                src={LOGO_IMAGE}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-6 -right-4 w-28 opacity-[0.07] transition-all duration-700 ease-silk group-hover:scale-110 group-hover:opacity-[0.16]" />
-              
+                  <BrandCrest className="pointer-events-none absolute -bottom-6 -right-4 aspect-square w-28 opacity-[0.14] transition-[transform,opacity] duration-700 ease-silk group-hover:scale-110 group-hover:opacity-[0.3]" />
                   <div className="relative">
                     <StaggerItem
                   as="span"

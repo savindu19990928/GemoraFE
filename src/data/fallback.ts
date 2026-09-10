@@ -2,7 +2,7 @@ import type { Category, Product, Story } from '../types';
 import { IMAGES, LOGO_IMAGE, PRODUCT_IMAGES } from './site';
 
 /**
- * Local content used when the live Gemora API cannot be reached
+ * Local content used when the live Zevora Custom API cannot be reached
  * (e.g. offline preview or cross-origin restrictions). The shape matches
  * the documented API responses exactly.
  */

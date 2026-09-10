@@ -1,6 +1,6 @@
 import React from 'react';
 
-/** The Gemora crest reduced to its crown, for places too small for the full logo. */
+/** The brand crest reduced to its crown, for places too small for the full logo. */
 export function CrownMark({ className = '' }: {className?: string;}) {
   return (
     <svg viewBox="0 0 32 27" fill="none" className={className} aria-hidden="true" focusable="false">

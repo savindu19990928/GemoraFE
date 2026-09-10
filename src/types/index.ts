@@ -38,6 +38,12 @@ export interface ContactPayload {
   mobile_number: string;
 }
 
+/** What `POST /contact/` returns on a 201. */
+export interface ContactRecord extends ContactPayload {
+  id: number;
+  created_at: string;
+}
+
 export interface QuoteFormValues {
   customer_name: string;
   company_name: string;

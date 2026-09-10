@@ -130,20 +130,17 @@ body {
 /* Continuous ken-burns drift for ambient banner imagery */
 @keyframes ken-burns {
   0% {
-    transform: scale(1.03) translate3d(0, 0, 0);
+    transform: scale(1.04) translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1.08) translate3d(-1.2%, -1.2%, 0);
+    transform: scale(1.14) translate3d(-1.5%, -1.5%, 0);
   }
   100% {
-    transform: scale(1.03) translate3d(0, 0, 0);
+    transform: scale(1.04) translate3d(0, 0, 0);
   }
 }
-/* A shallower zoom so the browser re-rasters a smaller area each cycle, and a
-   backface hint so the layer is not re-created mid-scroll. */
 .animate-ken-burns {
-  animation: ken-burns 22s ease-in-out infinite;
-  backface-visibility: hidden;
+  animation: ken-burns 18s ease-in-out infinite;
 }
 /* Slow ambient drift for the hero crest watermark */
 @keyframes float-slow {
@@ -169,11 +166,9 @@ body {
     transform: translate3d(6%, 4%, 0) scale(1.18);
   }
 }
-/* No `will-change` here: a running transform animation is promoted anyway, and
-   pinning these full-viewport gradients permanently kept two large layers alive
-   and starved the hero photographs of raster memory. */
 .animate-drift-a {
   animation: drift-a 26s ease-in-out infinite;
+  will-change: transform;
 }
 @keyframes drift-b {
   0%,
@@ -186,6 +181,7 @@ body {
 }
 .animate-drift-b {
   animation: drift-b 34s ease-in-out infinite;
+  will-change: transform;
 }
 /* Slow vertical bob for the hero's floating decorative marks */
 @keyframes float-mark {

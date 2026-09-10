@@ -1,14 +1,14 @@
-export const LOGO_IMAGE = "/ChatGPT_Image_Aug_11,_2026,_01_04_24_AM.png";
+export const LOGO_IMAGE = "/Gold_Logo_Black_BG.png";
 
 
 export const IMAGES = {
-  hero: "/b97e1fe8-b48a-40d2-92d5-94d180ae77db.jpg",
-  production: "/489e0b33-7c1b-4963-bcd9-9adfc4dead50.jpg",
+  hero: "/6ea643c9-fed8-4b24-af79-2d5fe4833bca.jpg",
+  production: "/7c5cc030-757b-478a-8def-218108d53528.jpg",
 
-  team: "/edb30462-beb1-42e1-b1c7-d63c7249bef0.jpg",
-  printing: "/3ccbb8b6-8d0d-4769-834f-b420b6ca6ae6.jpg",
+  team: "/d7a54e62-b92f-4e42-b486-c5248fe5fa6c.jpg",
+  printing: "/aad34b50-7fbf-4202-9f32-138751548709.jpg",
 
-  yarn: "/0f95df2f-b793-4a56-b4fc-e564b23aa7ab.jpg",
+  yarn: "/33a80034-c854-4650-a543-40ae95c90df1.jpg",
   storyCorporate: "/0fed4b17-1774-49e6-9a98-492dcd2aae68.jpg",
 
   storySchool: "/6121e243-5066-48ed-a85e-0af5f8d886dc.jpg",
@@ -106,9 +106,9 @@ export const CONTACT = {
   phoneHref: 'tel:+94710000000',
   whatsapp: '+94 71 000 0000',
   whatsappHref: 'https://wa.me/94710000000',
-  email: 'hello@gemoraapparel.lk',
-  emailHref: 'mailto:hello@gemoraapparel.lk',
-  addressLines: ['Gemora Apparel (Pvt) Ltd', 'No. 128, Nawala Road', 'Nugegoda, Colombo, Sri Lanka'],
+  email: 'hello@zevoracustom.lk',
+  emailHref: 'mailto:hello@zevoracustom.lk',
+  addressLines: ['Zevora Custom (Pvt) Ltd', 'No. 128, Nawala Road', 'Nugegoda, Colombo, Sri Lanka'],
   hours: ['Mon – Fri  ·  8.30 am – 6.00 pm', 'Saturday  ·  9.00 am – 2.00 pm', 'Sunday  ·  Closed'],
   mapEmbed:
   'https://www.google.com/maps?q=Nawala+Road,+Nugegoda,+Sri+Lanka&output=embed',
@@ -116,11 +116,11 @@ export const CONTACT = {
 };
 
 export const SOCIALS = [
-{ name: 'Facebook', href: 'https://facebook.com', handle: '/gemoraapparel' },
-{ name: 'Instagram', href: 'https://instagram.com', handle: '@gemoraapparel' },
+{ name: 'Facebook', href: 'https://facebook.com', handle: '/zevoracustom' },
+{ name: 'Instagram', href: 'https://instagram.com', handle: '@zevoracustom' },
 { name: 'WhatsApp', href: CONTACT.whatsappHref, handle: 'Chat with us' },
-{ name: 'LinkedIn', href: 'https://linkedin.com', handle: '/company/gemora' },
-{ name: 'TikTok', href: 'https://tiktok.com', handle: '@gemoraapparel' }];
+{ name: 'LinkedIn', href: 'https://linkedin.com', handle: '/company/zevora-custom' },
+{ name: 'TikTok', href: 'https://tiktok.com', handle: '@zevoracustom' }];
 
 
 export interface Service {
@@ -268,7 +268,7 @@ export const FAQS = [
 export const TESTIMONIALS = [
 {
   quote:
-  'Gemora produced 480 branded polos for our nationwide rollout and every single piece was consistent. The stitching quality genuinely surprised our operations team.',
+  'Zevora Custom produced 480 branded polos for our nationwide rollout and every single piece was consistent. The stitching quality genuinely surprised our operations team.',
   name: 'Dinesh Perera',
   role: 'Head of Operations, Lanka Logistics'
 },
@@ -280,7 +280,7 @@ export const TESTIMONIALS = [
 },
 {
   quote:
-  'Our batch tees have been through two years of washing and the prints still look new. That is why we come back to Gemora every intake.',
+  'Our batch tees have been through two years of washing and the prints still look new. That is why we come back to Zevora Custom every intake.',
   name: 'Ashan Jayasuriya',
   role: 'Student Union President, University of Colombo'
 },

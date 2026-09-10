@@ -1,12 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import {
-  FaFacebook as FacebookIcon,
-  FaInstagram as InstagramIcon,
-  FaTiktok as MusicIcon,
-  FaWhatsapp as MessageCircleIcon,
-  FaLinkedin as LinkedinIcon
-} from "react-icons/fa";
+import { FacebookIcon, InstagramIcon, LinkedinIcon, MessageCircleIcon, MusicIcon } from 'lucide-react';
 import { Stagger, StaggerItem } from './motion/Stagger';
 import { SOCIALS } from '../data/site';
 

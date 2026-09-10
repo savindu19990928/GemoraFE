@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { smoothScrollIntoView } from '../utils/cursorSignals';
+import { smoothScrollIntoView } from '../utils/signals';
 
 /**
  * Every navigation to a new page starts at the top. Hash links (e.g. /services#bulk)

@@ -1,5 +1,5 @@
 import React from 'react';
-import { LOGO_IMAGE } from '../data/site';
+import { BrandCrest } from './BrandCrest';
 
 interface LogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -8,9 +8,9 @@ interface LogoProps {
 }
 
 const crestSize: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'h-7 w-9',
-  md: 'h-9 w-12',
-  lg: 'h-16 w-24'
+  sm: 'h-8 w-10',
+  md: 'h-10 w-12',
+  lg: 'h-16 w-20'
 };
 
 const wordSize: Record<'sm' | 'md' | 'lg', string> = {
@@ -22,17 +22,16 @@ const wordSize: Record<'sm' | 'md' | 'lg', string> = {
 export function Logo({ size = 'md', showWordmark = true, className = '' }: LogoProps) {
   return (
     <span className={`flex items-center gap-3 ${className}`}>
-      <img
-        src={LOGO_IMAGE}
-        alt="Gemora crown crest"
-        className={`${crestSize[size]} object-contain`} />
+      <BrandCrest
+        label="Zevora Custom"
+        className={`${crestSize[size]} shrink-0`} />
       
       {showWordmark &&
       <span className="flex flex-col leading-none">
           <span className={`font-display ${wordSize[size]} tracking-[0.22em] text-cream`}>
-            GEMORA
+            ZEVORA
           </span>
-          <span className="mt-1 text-[9px] uppercase tracking-widest2 text-gold/80">Apparel</span>
+          <span className="mt-1 text-[9px] uppercase tracking-widest2 text-gold/80">Custom</span>
         </span>
       }
     </span>);

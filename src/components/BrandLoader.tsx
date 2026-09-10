@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { LOGO_IMAGE } from '../data/site';
+import { BrandCrest } from './BrandCrest';
 
 interface BrandLoaderProps {
   /** Short status line shown beneath the crest. */
@@ -22,7 +22,7 @@ const CREST: Record<'sm' | 'md' | 'lg', string> = {
 };
 
 /**
- * The centred loading state for the whole product: the Gemora crest held
+ * The centred loading state for the whole product: the brand crest held
  * inside a turning gold ring. Used anywhere a page or section is waiting on
  * data so the wait always looks like the same brand moment.
  */
@@ -58,14 +58,14 @@ export function BrandLoader({ label = 'Loading', size = 'md', className = '' }: 
              the pulse animation writes its own transform and would otherwise
              overwrite the centring and knock the logo off the ring's middle. */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <motion.img
-            src={LOGO_IMAGE}
-            alt=""
+          <motion.div
             aria-hidden="true"
             animate={reduceMotion ? undefined : { scale: [1, 1.06, 1], opacity: [0.72, 1, 0.72] }}
             transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
-            className={`object-contain ${CREST[size]}`} />
-          
+            className={CREST[size]}>
+            
+            <BrandCrest className="h-full w-full" />
+          </motion.div>
         </div>
       </div>
 

@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRightIcon,
-  InfoIcon,
   LayoutGridIcon,
   ListIcon,
   SearchIcon,
@@ -89,7 +88,6 @@ export function Catalog() {
   const categories = categoriesState.data ?? [];
   const products = productsState.data ?? [];
   const loading = categoriesState.loading || productsState.loading;
-  const offline = !categoriesState.loading && !productsState.loading && !productsState.live;
 
   const counts = useMemo(() => {
     const map = new Map<number, number>();
@@ -201,16 +199,6 @@ export function Catalog() {
 
       <section className="bg-ink py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          {offline &&
-          <div className="mb-8 flex items-start gap-3 border border-gold/40 bg-coal px-5 py-4">
-              <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-              <p className="text-[12px] leading-relaxed text-mist">
-                Showing our reference catalog — the live product feed could not be reached from this
-                preview. Category and product data will populate automatically once the API responds.
-              </p>
-            </div>
-          }
-
           {/* grid-cols-1 + min-w-0 keeps the single mobile track locked to the
                container width. Without them the implicit track sizes to its
                content and every card is pushed wider than the screen. */}

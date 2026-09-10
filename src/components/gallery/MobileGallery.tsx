@@ -4,7 +4,7 @@ import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
 import type { Story } from '../../types';
 import { useQuote } from '../../contexts/QuoteContext';
 import { useDragScroll } from '../../hooks/useDragScroll';
-import { smoothScrollTrackTo } from '../../utils/cursorSignals';
+import { smoothScrollTrackTo } from '../../utils/signals';
 
 interface MobileGalleryProps {
   stories: Story[];

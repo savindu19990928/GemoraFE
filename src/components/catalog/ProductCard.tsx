@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   motion,
+  useInView,
   useMotionTemplate,
   useReducedMotion,
   useSpring,
@@ -64,6 +65,22 @@ function ShineSweep() {
 export function ProductCard({ product, index, view, onQuickView }: ProductCardProps) {
   const reduceMotion = useReducedMotion();
   const [hovered, setHovered] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
+
+  /* The reveal is driven by `animate`, NOT `whileInView`.
+     Framer only passes variant labels down to descendants through
+     `initial`/`animate`; a `whileInView` parent hands its children
+     `initial="hidden"` and no animate label at all. Every line of copy here is
+     a `StaggerItem` with variants and no state of its own, so it depends on
+     that inheritance — and when the catalog swaps grid for list, React reuses
+     this <article> but remounts its whole subtree. Those fresh children mounted
+     into an already-revealed parent, inherited "hidden", and had nothing left
+     to animate them: the row rendered with an image and text at opacity 0.
+     With `animate`, the label is in context, so anything mounting later lands
+     visible. */
+  const inView = useInView(cardRef, { once: true, margin: VIEWPORT.margin });
+  const reveal = inView ? 'visible' : 'hidden';
+
   const image = productImage(product);
   // Live API rows may still ship the bare crest; those keep the framed
   // treatment, real garment photography gets the full bleed.
@@ -93,11 +110,11 @@ export function ProductCard({ product, index, view, onQuickView }: ProductCardPr
   if (view === 'list') {
     return (
       <motion.article
+        ref={cardRef}
         variants={variants}
         initial="hidden"
-        whileInView="visible"
+        animate={reveal}
         exit={EXIT}
-        viewport={VIEWPORT}
         whileTap={{ scale: 0.99, transition: { duration: 0.14, ease: 'easeOut' } }}
         className="group relative flex w-full min-w-0 max-w-full flex-col gap-5 overflow-hidden border border-steel bg-coal p-4 transition-colors duration-300 hover:border-gold/50 sm:flex-row sm:items-center sm:gap-6 sm:p-5">
         
@@ -168,11 +185,11 @@ export function ProductCard({ product, index, view, onQuickView }: ProductCardPr
 
   return (
     <motion.article
+      ref={cardRef}
       variants={variants}
       initial="hidden"
-      whileInView="visible"
+      animate={reveal}
       exit={EXIT}
-      viewport={VIEWPORT}
       whileTap={{ scale: 0.985, transition: { duration: 0.14, ease: 'easeOut' } }}
       onPointerEnter={() => setHovered(true)}
       onPointerMove={onPointerMove}

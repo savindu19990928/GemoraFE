@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ChevronRightIcon } from 'lucide-react';
 import { SplitText } from './motion/SplitText';
-import { LOGO_IMAGE } from '../data/site';
+import { BrandCrest } from './BrandCrest';
 import { EASE_SILK } from '../utils/motion';
 
 interface PageHeroProps {
@@ -46,12 +46,7 @@ export function PageHero({ eyebrow, title, description, image, children }: PageH
           <div className="absolute inset-0 bg-ink/70" />
         </> :
 
-      <img
-        src={LOGO_IMAGE}
-        alt=""
-        aria-hidden="true"
-        className="animate-float-slow pointer-events-none absolute -right-12 top-1/2 w-[70vw] max-w-[280px] -translate-y-1/2 opacity-[0.06] lg:right-[-4rem] lg:w-[34vw] lg:max-w-[440px] lg:opacity-[0.05]" />
-
+      <BrandCrest className="animate-float-slow pointer-events-none absolute -right-12 top-1/2 aspect-square w-[70vw] max-w-[280px] -translate-y-1/2 opacity-[0.14] lg:right-[-4rem] lg:w-[34vw] lg:max-w-[440px] lg:opacity-[0.12]" />
       }
 
       {/* Ambient wash so the header still has life before the page loads in */}

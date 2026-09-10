@@ -3,7 +3,7 @@ import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { CheckIcon, LoaderCircleIcon, PaperclipIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
 import { useQuote } from '../contexts/QuoteContext';
 import { submitContact } from '../utils/api';
-import { popBusy, pushBusy } from '../utils/cursorSignals';
+import { popBusy, pushBusy } from '../utils/signals';
 import type { QuoteFormValues, QuoteReason } from '../types';
 import { CONTACT } from '../data/site';
 import { Logo } from './Logo';
@@ -85,6 +85,34 @@ export function QuoteModal() {
   }, [isOpen, closeQuote]);
 
   const sizesLabel = useMemo(() => sizes.join(', '), [sizes]);
+
+  /* The contact endpoint stores the five identity fields. Everything the
+     visitor told us about the garment is carried into a pre-filled WhatsApp
+     message so the spec reaches the same team, in their words, not ours. */
+  const specLines = useMemo(() => {
+    const lines: [string, string][] = [];
+    if (values.quantity.trim()) lines.push(['Quantity', values.quantity.trim()]);
+    if (values.colors.trim()) lines.push(['Colours', values.colors.trim()]);
+    if (sizes.length) lines.push(['Sizes', sizes.join(', ')]);
+    if (fileName) lines.push(['Artwork file', fileName]);
+    if (values.notes.trim()) lines.push(['Notes', values.notes.trim()]);
+    return lines;
+  }, [values.quantity, values.colors, values.notes, sizes, fileName]);
+
+  const whatsappHref = useMemo(() => {
+    const reasonLabel = REASONS.find((r) => r.value === values.reason)?.label ?? 'Quotation';
+    const body = [
+    `Quotation request — ${reasonLabel}`,
+    `Name: ${values.customer_name.trim()}`,
+    values.company_name.trim() ? `Company: ${values.company_name.trim()}` : '',
+    `Email: ${values.email.trim()}`,
+    `Phone: ${values.mobile_number.trim()}`,
+    ...specLines.map(([key, value]) => `${key}: ${value}`)].
+
+    filter(Boolean).
+    join('\n');
+    return `${CONTACT.whatsappHref}?text=${encodeURIComponent(body)}`;
+  }, [values, specLines]);
 
   const setField = (key: keyof QuoteFormValues, value: string) => {
     setValues((prev) => ({ ...prev, [key]: value }) as QuoteFormValues);
@@ -246,9 +274,30 @@ export function QuoteModal() {
                 className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-mist">
                 
                     Thank you, {values.customer_name.split(' ')[0] || 'there'}. We have your details
-                    and will send a detailed quotation to {values.email}. For anything urgent,
-                    message us on WhatsApp at {CONTACT.whatsapp}.
+                    and will send a detailed quotation to {values.email}.
+                    {specLines.length > 0 ?
+                ' Send the garment spec below across on WhatsApp and we will price it against your exact requirement.' :
+                ` For anything urgent, message us on WhatsApp at ${CONTACT.whatsapp}.`}
                   </motion.p>
+
+                  {specLines.length > 0 &&
+              <motion.dl
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.26, delay: 0.19, ease: EASE }}
+                className="mx-auto mt-7 max-w-md space-y-2 border border-steel bg-ink/50 px-5 py-4 text-left">
+                
+                      {specLines.map(([key, value]) =>
+                <div key={key} className="flex gap-3 text-[12px] leading-relaxed">
+                          <dt className="w-24 shrink-0 uppercase tracking-[0.14em] text-mist">
+                            {key}
+                          </dt>
+                          <dd className="min-w-0 flex-1 break-words text-cream/85">{value}</dd>
+                        </div>
+                )}
+                    </motion.dl>
+              }
+
                   <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -257,12 +306,12 @@ export function QuoteModal() {
                 
                     <motion.a
                   whileTap={{ scale: 0.97 }}
-                  href={CONTACT.whatsappHref}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
                   className="border border-gold bg-gold px-6 py-3 text-[11px] uppercase tracking-widest2 text-ink transition-colors duration-200 hover:bg-gold-light">
                   
-                      WhatsApp Us
+                      {specLines.length > 0 ? 'Send Spec on WhatsApp' : 'WhatsApp Us'}
                     </motion.a>
                     <motion.button
                   whileTap={{ scale: 0.97 }}
@@ -478,6 +527,10 @@ export function QuoteModal() {
                     onChange={(e) => setFileName(e.target.files?.[0]?.name ?? '')} />
                   
                     </label>
+                    <p className="mt-2 text-[11px] leading-relaxed text-mist/80">
+                      We note the file name with your request and collect the artwork itself over
+                      WhatsApp or email when we reply.
+                    </p>
                   </motion.div>
 
                   <motion.div variants={sectionItem} className="mt-6">

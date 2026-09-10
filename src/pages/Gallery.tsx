@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ImageIcon, InfoIcon, RefreshCwIcon } from 'lucide-react';
+import { ImageIcon, RefreshCwIcon } from 'lucide-react';
 import { StoryViewer } from '../components/gallery/StoryViewer';
 import { MobileGallery } from '../components/gallery/MobileGallery';
 import { SectionHeading } from '../components/SectionHeading';
@@ -12,7 +12,7 @@ import { fetchStories } from '../utils/api';
 
 export function Gallery() {
   const [params] = useSearchParams();
-  const { data, loading, live, error, reload } = useApiResource(fetchStories, []);
+  const { data, loading, error, reload } = useApiResource(fetchStories, []);
   const [expanded, setExpanded] = useState<number | null>(null);
 
   const stories = data ?? [];
@@ -43,8 +43,7 @@ export function Gallery() {
             No stories to show yet
           </h1>
           <p className="mt-4 text-[14px] leading-relaxed text-mist">
-            Our gallery is published from the Gemora story feed. Please check back shortly — new
-            production stories are added regularly.
+            New production stories are published here regularly. Please check back shortly.
           </p>
           <button
             type="button"
@@ -71,16 +70,6 @@ export function Gallery() {
 
         <section className="bg-ink py-20 lg:py-28" aria-labelledby="all-stories-heading">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          {!live &&
-            <div className="mb-10 flex items-start gap-3 border border-gold/40 bg-coal px-5 py-4">
-              <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-              <p className="text-[12px] leading-relaxed text-mist">
-                Showing reference stories — the live story feed could not be reached from this preview.
-                Published stories will appear here automatically once the API responds.
-              </p>
-            </div>
-            }
-
           <SectionHeading
               eyebrow="Our Work"
               title={<span id="all-stories-heading">Every story, photo by photo</span>}

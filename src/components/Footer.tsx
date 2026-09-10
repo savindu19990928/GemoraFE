@@ -76,7 +76,7 @@ export function Footer() {
               duration={0.5}
               className="mt-6 max-w-sm text-[13px] leading-relaxed text-mist">
               
-              Gemora Apparel is a trusted promotional apparel partner, producing premium custom
+              Zevora Custom is a trusted promotional apparel partner, producing premium custom
               T-shirts and branded clothing for businesses, schools, universities, sports teams and
               organisations across Sri Lanka.
             </StaggerItem>
@@ -205,7 +205,7 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-[11px] tracking-wide text-mist/70">
             
-            © {new Date().getFullYear()} Gemora Apparel (Pvt) Ltd. All rights reserved.
+            © {new Date().getFullYear()} Zevora Custom (Pvt) Ltd. All rights reserved.
           </motion.p>
         </div>
 

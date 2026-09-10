@@ -18,7 +18,7 @@ export function WhatsAppFab() {
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.92 }}
       className="group fixed bottom-4 right-4 z-30 flex items-center gap-3 border border-gold/60 bg-coal/95 px-3.5 py-3 shadow-lift backdrop-blur-sm transition-colors hover:border-gold sm:bottom-5 sm:right-5 sm:px-4"
-      aria-label="Chat with Gemora Apparel on WhatsApp">
+      aria-label="Chat with Zevora Custom on WhatsApp">
       
       {/* A slow lean, not a bounce — enough to catch the eye on a phone where
            this is the only persistent action on screen. */}

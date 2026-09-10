@@ -25,7 +25,7 @@ export function WhyChooseUs() {
             <SectionHeading
               eyebrow="Why Choose Us"
               title={<span id="why-heading">Quality you can feel in the first ten seconds</span>}
-              description="Garments are judged the moment they are handed over. That is why every Gemora order is built on premium materials, calibrated printing and inspection before it leaves our floor." />
+              description="Garments are judged the moment they are handed over. That is why every Zevora Custom order is built on premium materials, calibrated printing and inspection before it leaves our floor." />
             
             <motion.div
               ref={frameRef}
@@ -37,7 +37,7 @@ export function WhyChooseUs() {
               
               <motion.img
                 src={IMAGES.printing}
-                alt="Close-up of ink being pulled across a screen onto a cotton T-shirt"
+                alt="A technician setting an automatic carousel press as gold ink is laid onto a cotton T-shirt"
                 style={reduceMotion ? undefined : { scale: imageScale, y: imageY }}
                 className="h-full w-full object-cover" />
               

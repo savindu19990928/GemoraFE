@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2Icon, LoaderCircleIcon, TriangleAlertIcon } from 'lucide-react';
 import { submitContact } from '../../utils/api';
@@ -29,6 +29,24 @@ export function InquiryForm() {
 
   const setField = (key: keyof typeof values, value: string) =>
   setValues((prev) => ({ ...prev, [key]: value }) as typeof values);
+
+  /* The contact endpoint stores name, company, reason, email and number. The
+     message the visitor typed is carried to the team on WhatsApp so it is not
+     lost between the form and the reply. */
+  const whatsappHref = useMemo(() => {
+    const reasonLabel = REASONS.find((r) => r.value === values.reason)?.label ?? 'Inquiry';
+    const body = [
+    reasonLabel,
+    `Name: ${values.customer_name.trim()}`,
+    values.company_name.trim() ? `Company: ${values.company_name.trim()}` : '',
+    `Email: ${values.email.trim()}`,
+    `Phone: ${values.mobile_number.trim()}`,
+    values.message.trim() ? `Message: ${values.message.trim()}` : ''].
+
+    filter(Boolean).
+    join('\n');
+    return `${CONTACT.whatsappHref}?text=${encodeURIComponent(body)}`;
+  }, [values]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -71,6 +89,14 @@ export function InquiryForm() {
           Thank you. Our team will reply to {values.email} shortly. For anything urgent, WhatsApp us on{' '}
           {CONTACT.whatsapp}.
         </p>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-7 inline-block border border-gold px-7 py-3.5 text-[11px] uppercase tracking-widest2 text-gold transition-colors duration-200 hover:bg-gold hover:text-ink">
+          
+          Continue on WhatsApp
+        </a>
       </motion.div>);
 
   }

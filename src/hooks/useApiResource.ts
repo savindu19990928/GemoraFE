@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ApiResult } from '../utils/api';
-import { popBusy, pushBusy } from '../utils/cursorSignals';
+import { popBusy, pushBusy } from '../utils/signals';
 
 interface State<T> {
   data: T | null;
@@ -10,7 +10,7 @@ interface State<T> {
 }
 
 /**
- * Loads a resource from the Gemora API. The loader itself resolves with
+ * Loads a resource from the Zevora Custom API. The loader itself resolves with
  * fallback content when the network is unavailable, so `live` communicates
  * whether the user is looking at live data.
  */

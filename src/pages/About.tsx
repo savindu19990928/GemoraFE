@@ -10,22 +10,22 @@ import { DIFFERENTIATORS, IMAGES, STATS } from '../data/site';
 const PHOTOS = [
 {
   src: IMAGES.team,
-  alt: 'The Gemora Apparel production team standing together in the workshop',
+  alt: 'The Zevora Custom production and client-service team standing together in front of the sewing lines',
   caption: 'Our production and client-service team'
 },
 {
   src: IMAGES.production,
-  alt: 'Precision Japanese sewing machines stitching cotton fabric',
+  alt: 'An operator stitching navy cotton fabric on a computerised Japanese sewing machine with a digital control panel',
   caption: 'Japanese precision machinery on the sewing line'
 },
 {
   src: IMAGES.yarn,
-  alt: 'Cones of premium cotton yarn stacked in the mill',
+  alt: 'Cones of premium cotton yarn feeding the tension sensors of a modern circular knitting machine',
   caption: 'Premium combed cotton yarn selection'
 },
 {
   src: IMAGES.printing,
-  alt: 'Italian ink being screen printed onto a black T-shirt',
+  alt: 'An automatic carousel press printing Italian ink onto a black T-shirt',
   caption: 'Italian inks, calibrated screen by screen'
 }];
 
@@ -36,7 +36,7 @@ export function About() {
       <PageHero
         eyebrow="About Us"
         title="Craftsmanship, technology and service — in every garment"
-        description="Gemora Apparel is a trusted promotional apparel partner producing premium custom T-shirts and branded clothing for organisations across Sri Lanka and beyond."
+        description="Zevora Custom is a trusted promotional apparel partner producing premium custom T-shirts and branded clothing for organisations across Sri Lanka and beyond."
         image={IMAGES.team} />
       
 
@@ -129,7 +129,7 @@ export function About() {
       <section className="bg-ink py-20 lg:py-28" aria-labelledby="inside-heading">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
-            eyebrow="Inside Gemora"
+            eyebrow="Inside Zevora Custom"
             align="center"
             title={<span id="inside-heading">Our team and our production process</span>} />
           

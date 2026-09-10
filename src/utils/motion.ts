@@ -2,7 +2,7 @@ import type { Transition, Variants } from 'framer-motion';
 
 /**
  * One shared motion vocabulary for the whole site. Every reveal, stagger and
- * hover in Gemora reads from this file so the timing feels like one hand made
+ * hover in Zevora Custom reads from this file so the timing feels like one hand made
  * it rather than thirty different components guessing.
  */
 

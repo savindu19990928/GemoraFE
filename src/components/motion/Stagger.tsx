@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion, type Variants } from 'framer-motion';
+import React, { useCallback, useRef } from 'react';
+import { motion, useInView, type Variants } from 'framer-motion';
 import { EASE_SILK, SPRING_POP, staggerParent, VIEWPORT_SOFT } from '../../utils/motion';
 
 type MotionTag =
@@ -61,14 +61,31 @@ export function Stagger({
   const Tag = motion[as] as typeof motion.div;
   const variants = staggerParent(step, delay);
 
+  const localRef = useRef<HTMLDivElement | null>(null);
+  const setRefs = useCallback(
+    (node: HTMLDivElement | null) => {
+      localRef.current = node;
+      if (typeof innerRef === 'function') innerRef(node);else
+      if (innerRef) (innerRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
+    },
+    [innerRef]
+  );
+
+  /* Scroll reveals run through `animate`, not `whileInView`. Framer only
+     propagates variant labels to descendants via `initial`/`animate`, so a
+     `whileInView` group hands its items `initial="hidden"` and no animate
+     label — any item that mounts after the group has already revealed (async
+     data arriving, a layout swapping) would be stranded at opacity 0. */
+  const inView = useInView(localRef, { once: true, margin: VIEWPORT_SOFT.margin });
+
   return (
     <Tag
-      ref={innerRef}
+      ref={setRefs}
       onScroll={onScroll}
       id={id}
       variants={variants}
       initial="hidden"
-      {...onMount ? { animate: 'visible' } : { whileInView: 'visible', viewport: VIEWPORT_SOFT }}
+      animate={onMount || inView ? 'visible' : 'hidden'}
       className={className}
       {...aria}>
       

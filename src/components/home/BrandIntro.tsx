@@ -33,7 +33,7 @@ export function BrandIntro() {
             
             <motion.img
               src={IMAGES.production}
-              alt="Industrial sewing machines stitching cotton fabric in the Gemora production floor"
+              alt="A machine operator guiding navy cotton fabric through a computerised industrial sewing machine on the Zevora Custom production floor"
               style={reduceMotion ? undefined : { y: imageY, scale: imageScale }}
               className="h-full w-full object-cover" />
             
@@ -76,7 +76,7 @@ export function BrandIntro() {
               aria-hidden={true}
               className="h-px w-8 origin-left bg-gold/60" />
             
-            About Gemora
+            About Zevora Custom
           </StaggerItem>
 
           <StaggerItem

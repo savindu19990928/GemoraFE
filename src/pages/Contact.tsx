@@ -124,7 +124,7 @@ export function Contact() {
 
             <div className="overflow-hidden border border-steel">
               <iframe
-                title="Gemora Apparel location on Google Maps"
+                title="Zevora Custom location on Google Maps"
                 src={CONTACT.mapEmbed}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -146,7 +146,7 @@ export function Contact() {
 
             <div>
               <h2 className="mb-4 text-[11px] uppercase tracking-widest2 text-gold">
-                Follow Gemora
+                Follow Zevora Custom
               </h2>
               <SocialLinks variant="labelled" />
             </div>

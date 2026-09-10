@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BrandLoader } from './BrandLoader';
-import { subscribeBusy } from '../utils/cursorSignals';
+import { subscribeBusy } from '../utils/signals';
 
 const MIN_VISIBLE_MS = 600;
 const MAX_VISIBLE_MS = 3200;
@@ -51,7 +51,7 @@ export function BootOverlay() {
         transition={{ duration: 0.3, ease: 'easeOut' }}
         className="fixed inset-0 z-[200] flex items-center justify-center bg-ink px-6">
         
-          <BrandLoader size="lg" label="Gemora Apparel" />
+          <BrandLoader size="lg" label="Zevora Custom" />
         </motion.div>
       }
     </AnimatePresence>);

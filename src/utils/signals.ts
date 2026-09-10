@@ -1,8 +1,10 @@
 /**
- * Tiny pub/sub for busy state.
+ * Tiny app-wide signal bus plus the smooth-scroll helpers used by carousels
+ * and in-page jump links.
  *
- * One signal feeds it:
- *  - "busy": something is loading (API resource, form submission, first paint)
+ * One signal lives here: "busy" — something is loading (an API resource, a
+ * form submission, first paint). The boot overlay listens to it so the brand
+ * loader stays up until the first data comes back.
  */
 
 type BusyListener = (busy: boolean) => void;
@@ -34,16 +36,15 @@ export function popBusy(): void {
   emitBusy();
 }
 
-/** Smooth vertical scroll. */
+/** Smooth vertical scroll to an absolute document offset. */
 export function smoothScrollToY(top: number): void {
   if (typeof window === 'undefined') return;
   const target = Math.max(0, top);
-  const delta = target - window.scrollY;
-  if (Math.abs(delta) < 8) return;
+  if (Math.abs(target - window.scrollY) < 8) return;
   window.scrollTo({ top: target, behavior: 'smooth' });
 }
 
-/** Scrolls an element into view under the fixed header. */
+/** Scrolls an element into view, clearing the fixed header. */
 export function smoothScrollIntoView(element: HTMLElement, offset = 104): void {
   if (typeof window === 'undefined') return;
   smoothScrollToY(element.getBoundingClientRect().top + window.scrollY - offset);

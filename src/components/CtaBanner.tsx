@@ -4,7 +4,8 @@ import { motion } from 'framer-motion';
 import { Stagger, StaggerItem } from './motion/Stagger';
 import { CtaButton } from './CtaButton';
 import { useQuote } from '../contexts/QuoteContext';
-import { CONTACT, LOGO_IMAGE } from '../data/site';
+import { CONTACT } from '../data/site';
+import { BrandCrest } from './BrandCrest';
 
 interface CtaBannerProps {
   title?: string;
@@ -19,12 +20,7 @@ export function CtaBanner({
 
   return (
     <section className="relative overflow-clip border-y border-steel bg-graphite py-20 lg:py-24">
-      <img
-        src={LOGO_IMAGE}
-        alt=""
-        aria-hidden="true"
-        className="animate-float-slow pointer-events-none absolute -left-16 top-1/2 w-[40vw] max-w-[420px] -translate-y-1/2 opacity-[0.06]" />
-      
+      <BrandCrest className="animate-float-slow pointer-events-none absolute -left-16 top-1/2 aspect-square w-[40vw] max-w-[420px] -translate-y-1/2 opacity-[0.14]" />
       {/* A gold wash drifting behind the copy — the section is otherwise a flat
            slab on a phone. */}
       <span
