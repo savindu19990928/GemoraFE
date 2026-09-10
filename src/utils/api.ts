@@ -2,7 +2,7 @@ import type { Category, ContactPayload, ContactRecord, Product, Story } from '..
 import { FALLBACK_CATEGORIES, FALLBACK_PRODUCTS, FALLBACK_STORIES } from '../data/fallback';
 import { LOGO_IMAGE } from '../data/site';
 
-export const API_BASE = 'https://www.zevoracustom.lk/api';
+export const API_BASE = 'https://admin.zevoracustom.lk/api';
 
 const TIMEOUT_MS = 9000;
 
