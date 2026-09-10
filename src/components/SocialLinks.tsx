@@ -1,15 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FacebookIcon, InstagramIcon, LinkedinIcon, MessageCircleIcon, MusicIcon } from 'lucide-react';
+import { MessageCircle, Music } from 'lucide-react';
+import { FiFacebook, FiInstagram, FiLinkedin } from 'react-icons/fi';
 import { Stagger, StaggerItem } from './motion/Stagger';
 import { SOCIALS } from '../data/site';
 
 const ICONS: Record<string, React.ElementType> = {
-  Facebook: FacebookIcon,
-  Instagram: InstagramIcon,
-  WhatsApp: MessageCircleIcon,
-  LinkedIn: LinkedinIcon,
-  TikTok: MusicIcon
+  Facebook: FiFacebook,
+  Instagram: FiInstagram,
+  WhatsApp: MessageCircle,
+  LinkedIn: FiLinkedin,
+  TikTok: Music
 };
 
 interface SocialLinksProps {
@@ -22,7 +23,7 @@ export function SocialLinks({ variant = 'compact', className = '' }: SocialLinks
     return (
       <Stagger as="ul" step={0.07} className={`grid gap-3 sm:grid-cols-2 ${className}`}>
         {SOCIALS.map((social) => {
-          const Icon = ICONS[social.name] ?? MessageCircleIcon;
+          const Icon = ICONS[social.name] ?? MessageCircle;
           return (
             <StaggerItem key={social.name} as="li" distance={18} duration={0.5} pressable>
               <a
@@ -51,7 +52,7 @@ export function SocialLinks({ variant = 'compact', className = '' }: SocialLinks
   return (
     <Stagger as="ul" step={0.06} className={`flex flex-wrap items-center gap-3 ${className}`}>
       {SOCIALS.map((social) => {
-        const Icon = ICONS[social.name] ?? MessageCircleIcon;
+        const Icon = ICONS[social.name] ?? MessageCircle;
         return (
           <StaggerItem key={social.name} as="li" motionType="pop">
             <motion.a
