@@ -208,7 +208,7 @@ export function ProductShowcase() {
             innerRef={trackRef}
             onScroll={onTrackScroll}
             step={0.1}
-            className="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8">
+            className="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 touch-pan-x overscroll-x-contain">
             
             {SIGNATURE_PIECES.map((item, i) =>
             <StaggerItem

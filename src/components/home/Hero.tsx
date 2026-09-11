@@ -58,15 +58,36 @@ export function Hero() {
 
   /* The banner keeps turning for everyone: it is a slow cross-fade with no
      movement, which is safe under a reduced-motion preference. The ken-burns
-     drift layered on top is the part that stays gated (see below). */
+     drift layered on top is the part that stays gated (see below).
+     Uses document visibility listener to pause on iOS/mobile tab switch or screen lock. */
   useEffect(() => {
-    const timer = setInterval(() => {
-      setFrame((f) => {
-        setPrevFrame(f);
-        return (f + 1) % FRAMES.length;
-      });
-    }, FRAME_MS);
-    return () => clearInterval(timer);
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    const startTimer = () => {
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => {
+        setFrame((f) => {
+          setPrevFrame(f);
+          return (f + 1) % FRAMES.length;
+        });
+      }, FRAME_MS);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (timer) clearInterval(timer);
+        timer = null;
+      } else {
+        startTimer();
+      }
+    };
+
+    startTimer();
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      if (timer) clearInterval(timer);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
   }, []);
 
   /* Parallax: the photograph sinks slower than the page and the copy lifts
@@ -109,7 +130,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       onPointerMove={onPointerMove}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink isolate [contain:paint]">
+      className="relative flex min-h-screen min-h-[100svh] items-center overflow-hidden bg-ink isolate">
 
       <motion.div
         className="absolute inset-0 z-0"
@@ -123,6 +144,9 @@ export function Hero() {
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
                 transform: 'translateZ(0)',
+                WebkitTransform: 'translateZ(0)',
+                transformStyle: 'flat',
+                WebkitTransformStyle: 'flat',
               }
         }>
 
@@ -138,7 +162,9 @@ export function Hero() {
           // Incoming frame is on top (zIndex 2) fading in smoothly from 0 to 1.
           // Outgoing frame stays solid underneath (zIndex 1, opacity 1) until covered.
           // Inactive frames are hidden at zIndex 0.
+          // In WebKit/Safari, providing both zIndex and translate3d Z depth prevents z-fighting:
           const zIndex = isCurrent ? 2 : isPrevious ? 1 : 0;
+          const translateZ = isCurrent ? 'translate3d(0, 0, 1px)' : 'translate3d(0, 0, 0px)';
 
           return (
             <motion.div
@@ -152,7 +178,8 @@ export function Hero() {
                 willChange: isVisible ? 'opacity' : 'auto',
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
-                transform: 'translateZ(0)',
+                transform: translateZ,
+                WebkitTransform: translateZ,
               }}
               transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
               className="absolute inset-0 pointer-events-none">
@@ -162,11 +189,15 @@ export function Hero() {
                 alt={item.alt}
                 loading={index === 0 ? 'eager' : 'lazy'}
                 decoding="async"
+                draggable={false}
                 style={{
                   willChange: isVisible ? 'transform' : 'auto',
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
                   transform: 'translateZ(0)',
+                  WebkitTransform: 'translateZ(0)',
+                  WebkitTouchCallout: 'none',
+                  userSelect: 'none',
                 }}
                 className={`h-full w-full object-cover object-right sm:object-center ${
                   reduceMotion || !isVisible ? '' : 'animate-ken-burns'

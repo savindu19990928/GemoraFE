@@ -22,8 +22,11 @@ html {
 body {
   background-color: var(--ink);
   color: var(--cream);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
   /* `clip` rather than `hidden` so decorative overhang is cut without
      breaking the sticky showcase column. */
   overflow-x: clip;
@@ -131,6 +134,7 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -138,13 +142,16 @@ body {
 /* Continuous ken-burns drift for ambient banner imagery — 3D composited */
 @keyframes ken-burns {
   0% {
-    transform: scale3d(1.02, 1.02, 1) translate3d(0, 0, 0);
+    transform: scale(1.02) translate3d(0, 0, 0);
+    -webkit-transform: scale(1.02) translate3d(0, 0, 0);
   }
   50% {
-    transform: scale3d(1.08, 1.08, 1) translate3d(-1%, -1%, 0);
+    transform: scale(1.08) translate3d(-1%, -1%, 0);
+    -webkit-transform: scale(1.08) translate3d(-1%, -1%, 0);
   }
   100% {
-    transform: scale3d(1.02, 1.02, 1) translate3d(0, 0, 0);
+    transform: scale(1.02) translate3d(0, 0, 0);
+    -webkit-transform: scale(1.02) translate3d(0, 0, 0);
   }
 }
 .animate-ken-burns {
@@ -153,6 +160,8 @@ body {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  -webkit-perspective: 1000px;
 }
 /* Slow ambient drift for the hero crest watermark */
 @keyframes float-slow {
