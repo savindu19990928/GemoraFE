@@ -61,7 +61,7 @@ export function Testimonials() {
               <motion.blockquote
                 key={active.name}
                 custom={direction}
-                drag={reduceMotion ? false : 'x'}
+                drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.16}
                 onDragEnd={(_, info) => {

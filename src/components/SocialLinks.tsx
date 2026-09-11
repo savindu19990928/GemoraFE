@@ -1,16 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Music } from 'lucide-react';
-import { FiFacebook, FiInstagram, FiLinkedin } from 'react-icons/fi';
+import { MessageCircle } from 'lucide-react';
+import { FaFacebook, FaInstagram, FaLinkedin, FaWhatsapp, FaTiktok } from 'react-icons/fa6';
 import { Stagger, StaggerItem } from './motion/Stagger';
 import { SOCIALS } from '../data/site';
 
 const ICONS: Record<string, React.ElementType> = {
-  Facebook: FiFacebook,
-  Instagram: FiInstagram,
-  WhatsApp: MessageCircle,
-  LinkedIn: FiLinkedin,
-  TikTok: Music
+  Facebook: FaFacebook,
+  Instagram: FaInstagram,
+  WhatsApp: FaWhatsapp,
+  LinkedIn: FaLinkedin,
+  TikTok: FaTiktok
 };
 
 interface SocialLinksProps {

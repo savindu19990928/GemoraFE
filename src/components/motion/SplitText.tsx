@@ -1,6 +1,8 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { EASE_SILK, staggerParent, VIEWPORT_SOFT } from '../../utils/motion';
+import React, { useEffect, useRef } from 'react';
+import { motion, type Variants } from 'framer-motion';
+import { useReveal } from '../../hooks/useReveal';
+import { useMotionScale } from '../../hooks/useMotionScale';
+import { EASE_SILK, staggerParent } from '../../utils/motion';
 
 type Heading = 'h1' | 'h2' | 'h3' | 'p' | 'span';
 
@@ -19,20 +21,29 @@ interface SplitTextProps {
   onMount?: boolean;
 }
 
-const WORD = {
-  hidden: { opacity: 0, y: '0.5em', filter: 'blur(6px)' },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.6, ease: EASE_SILK }
-  }
-};
+/** Below the tablet breakpoint the blur is dropped: animating a filter on a
+ *  phone GPU stutters, and travel alone carries the same beat. */
+function wordVariants(scale: number): Variants {
+  const blurred = scale >= 0.7;
+  return {
+    hidden: { opacity: 0, y: '0.5em', ...(blurred ? { filter: 'blur(6px)' } : {}) },
+    visible: {
+      opacity: 1,
+      y: 0,
+      ...(blurred ? { filter: 'blur(0px)' } : {}),
+      transition: { duration: 0.6, ease: EASE_SILK }
+    }
+  };
+}
 
 /**
  * Reveals a headline word by word. On a phone, where a heading is often the
  * only thing on screen, this is what makes the section feel like it arrives
  * rather than simply being there.
+ *
+ * The reveal is driven by `animate` rather than `whileInView` so the words —
+ * which carry no state of their own — always inherit a label they can animate
+ * to, including on engines where the intersection observer never fires.
  */
 export function SplitText({
   text,
@@ -48,27 +59,39 @@ export function SplitText({
   const Tag = motion[as] as typeof motion.h2;
   const marks = highlight.map((word) => word.toLowerCase());
   const words = text.split(' ');
+  const scale = useMotionScale();
+
+  const ref = useRef<HTMLHeadingElement | null>(null);
+  const revealed = useReveal(ref, { immediate: onMount });
+  const firstRender = useRef(true);
+  useEffect(() => {
+    firstRender.current = false;
+  });
+
+  const label = revealed ? 'visible' : 'hidden';
+  const word = wordVariants(scale);
 
   return (
     <Tag
+      ref={ref}
       id={id}
       variants={staggerParent(step, delay)}
-      initial="hidden"
-      {...onMount ? { animate: 'visible' } : { whileInView: 'visible', viewport: VIEWPORT_SOFT }}
+      initial={firstRender.current ? 'hidden' : label}
+      animate={label}
       className={className}
       aria-label={text}>
       
-      {words.map((word, i) => {
-        const clean = word.replace(/[^\p{L}\p{N}-]/gu, '').toLowerCase();
+      {words.map((item, i) => {
+        const clean = item.replace(/[^\p{L}\p{N}-]/gu, '').toLowerCase();
         const accent = marks.includes(clean);
         return (
           <motion.span
-            key={`${word}-${i}`}
-            variants={WORD}
+            key={`${item}-${i}`}
+            variants={word}
             aria-hidden="true"
             className={`mr-[0.26em] inline-block ${accent ? highlightClassName : ''}`}>
             
-            {word}
+            {item}
           </motion.span>);
 
       })}

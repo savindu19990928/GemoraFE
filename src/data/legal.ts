@@ -17,7 +17,7 @@ export const PRIVACY_POLICY: LegalDocument = {
   title: 'Privacy Policy',
   updated: '1 August 2026',
   intro:
-  'Zevora Custom (Pvt) Ltd respects your privacy. This policy explains what information we collect when you request a quotation or contact us, how we use it, and the choices available to you.',
+  'Avenor Apparel (Pvt) Ltd, the company that owns and manages the Zevora Custom brand, respects your privacy. This policy explains what information we collect when you request a quotation or contact us, how we use it, and the choices available to you.',
   sections: [
   {
     heading: '1. Information we collect',
@@ -62,7 +62,7 @@ export const PRIVACY_POLICY: LegalDocument = {
   {
     heading: '6. Your rights',
     paragraphs: [
-    'You may request access to, correction of, or deletion of the personal information we hold about you, and you may withdraw consent for marketing messages at any time. Write to hello@zevoracustom.lk and we will respond promptly.']
+    'You may request access to, correction of, or deletion of the personal information we hold about you, and you may withdraw consent for marketing messages at any time. Write to info@zevoracustom.lk and we will respond promptly.']
 
   },
   {
@@ -74,7 +74,7 @@ export const PRIVACY_POLICY: LegalDocument = {
   {
     heading: '8. Contact',
     paragraphs: [
-    'Questions about this policy can be sent to hello@zevoracustom.lk or posted to Zevora Custom (Pvt) Ltd, No. 128, Nawala Road, Nugegoda, Colombo, Sri Lanka.']
+    'Questions about this policy can be sent to info@zevoracustom.lk or posted to Avenor Apparel (Pvt) Ltd, No. 128, Nawala Road, Nugegoda, Colombo, Sri Lanka.']
 
   }]
 
@@ -137,7 +137,7 @@ export const RETURNS_POLICY: LegalDocument = {
   {
     heading: '7. How to raise a claim',
     paragraphs: [
-    'Email hello@zevoracustom.lk or WhatsApp +94 71 000 0000 with your order reference, photographs and a short description. We acknowledge every claim within two business days.']
+    'Email info@zevoracustom.lk or WhatsApp +94 71 000 0000 with your order reference, photographs and a short description. We acknowledge every claim within two business days.']
 
   }]
 
@@ -148,7 +148,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
   title: 'Terms of Service',
   updated: '1 August 2026',
   intro:
-  'These terms govern the use of this website and the supply of custom apparel by Zevora Custom (Pvt) Ltd. By requesting a quotation or placing an order, you agree to them.',
+  'These terms govern the use of this website and the supply of custom apparel by Avenor Apparel (Pvt) Ltd, trading as Zevora Custom. By requesting a quotation or placing an order, you agree to them.',
   sections: [
   {
     heading: '1. Quotations',
@@ -199,7 +199,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
   {
     heading: '8. Website content',
     paragraphs: [
-    'All text, imagery and branding on this website belong to Zevora Custom (Pvt) Ltd and may not be reproduced without written permission. Portfolio imagery is published with client consent.']
+    'All text, imagery and branding on this website belong to Avenor Apparel (Pvt) Ltd and may not be reproduced without written permission. Portfolio imagery is published with client consent.']
 
   },
   {

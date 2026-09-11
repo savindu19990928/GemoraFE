@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { BrandCrest } from './BrandCrest';
 
 interface BrandLoaderProps {
@@ -27,8 +27,10 @@ const CREST: Record<'sm' | 'md' | 'lg', string> = {
  * data so the wait always looks like the same brand moment.
  */
 export function BrandLoader({ label = 'Loading', size = 'md', className = '' }: BrandLoaderProps) {
-  const reduceMotion = useReducedMotion();
-
+  /* A loading indicator is functional feedback, not decoration, so it keeps
+     turning even for visitors who prefer reduced motion — otherwise the wait
+     looks like a frozen page. (iOS reports reduced motion in Low Power Mode,
+     which is exactly when a request is slow enough to need the indicator.) */
   return (
     <div
       role="status"
@@ -41,7 +43,7 @@ export function BrandLoader({ label = 'Loading', size = 'md', className = '' }: 
         {/* Leading arc — the main sense of progress */}
         <motion.span
           aria-hidden="true"
-          animate={reduceMotion ? undefined : { rotate: 360 }}
+          animate={{ rotate: 360 }}
           transition={{ duration: 1.1, repeat: Infinity, ease: 'linear' }}
           className="absolute inset-0 rounded-full border-2 border-transparent border-t-gold" />
         
@@ -49,7 +51,7 @@ export function BrandLoader({ label = 'Loading', size = 'md', className = '' }: 
         {/* Counter-turning inner ring, quieter and slower */}
         <motion.span
           aria-hidden="true"
-          animate={reduceMotion ? undefined : { rotate: -360 }}
+          animate={{ rotate: -360 }}
           transition={{ duration: 2.8, repeat: Infinity, ease: 'linear' }}
           className="absolute inset-[7px] rounded-full border border-dashed border-gold/30" />
         
@@ -60,7 +62,7 @@ export function BrandLoader({ label = 'Loading', size = 'md', className = '' }: 
         <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
             aria-hidden="true"
-            animate={reduceMotion ? undefined : { scale: [1, 1.06, 1], opacity: [0.72, 1, 0.72] }}
+            animate={{ scale: [1, 1.06, 1], opacity: [0.72, 1, 0.72] }}
             transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
             className={CREST[size]}>
             
@@ -75,7 +77,7 @@ export function BrandLoader({ label = 'Loading', size = 'md', className = '' }: 
           {[0, 1, 2].map((i) =>
           <motion.span
             key={i}
-            animate={reduceMotion ? undefined : { opacity: [0.2, 1, 0.2] }}
+            animate={{ opacity: [0.2, 1, 0.2] }}
             transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut', delay: i * 0.16 }}
             className="h-1 w-1 rounded-full bg-gold" />
 

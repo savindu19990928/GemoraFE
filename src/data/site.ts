@@ -1,23 +1,38 @@
-export const LOGO_IMAGE = "/Gold_Logo_Black_BG.png";
+/** The ZVR monogram. The supplied artwork carries no wordmark — the brand
+ *  name is set in type beside it (see `Logo`). */
+export const LOGO_MARK = "/logo.png";
 
 
+/** Stand-in used when an API product row ships without a photograph. */
+export const LOGO_IMAGE = LOGO_MARK;
+
+/** The brand is produced and managed by this registered company. */
+export const COMPANY = {
+  brand: 'Zevora Custom',
+  legalName: 'Avenor Apparel (Pvt) Ltd'
+};
+
+/** Documentary photography from our own floor and our own clients. */
 export const IMAGES = {
-  hero: "/6ea643c9-fed8-4b24-af79-2d5fe4833bca.jpg",
-  production: "/7c5cc030-757b-478a-8def-218108d53528.jpg",
+  hero: "/5db5ea1a-ce31-4d36-850b-8a44657cc9f8.jpg",
+  production: "/b729b1ce-6ee1-47ab-848d-cc5323932a5d.jpg",
 
-  team: "/d7a54e62-b92f-4e42-b486-c5248fe5fa6c.jpg",
-  printing: "/aad34b50-7fbf-4202-9f32-138751548709.jpg",
+  team: "/7b5f3467-0667-4c8f-9092-7046a48a49a3.jpg",
+  printing: "/77c843ed-7494-4b15-986f-db1b53df05ed.jpg",
 
-  yarn: "/33a80034-c854-4650-a543-40ae95c90df1.jpg",
-  storyCorporate: "/0fed4b17-1774-49e6-9a98-492dcd2aae68.jpg",
+  yarn: "/3b3a65a9-b4a9-4f3a-bab2-bc1b189ca0ab.jpg",
+  /** Finished-garment inspection — the shot that carries "Why Choose Us". */
+  quality: "/4b952f18-8dc6-4c44-a24e-55d05524358e.jpg",
 
-  storySchool: "/6121e243-5066-48ed-a85e-0af5f8d886dc.jpg",
+  storyCorporate: "/514e3d43-f70b-4a8b-beab-ef20a0da55e8.jpg",
 
-  storySports: "/54eb43c3-4f33-489d-9e4c-d628456828e3.jpg",
+  storySchool: "/15728c1b-7162-4707-9783-644568e6cc27.jpg",
 
-  storyEvent: "/34af5ed9-d4ac-480a-addc-48c95f50d9af.jpg",
+  storySports: "/5920e3ea-4ace-48a3-a633-56113b6bd0cb.jpg",
 
-  storyPacking: "/b370fa7f-7b35-42cd-bb39-3361a87abf2f.jpg"
+  storyEvent: "/f8b5b365-0e11-4176-a918-8504146b5294.jpg",
+
+  storyPacking: "/58610e2b-4f52-4094-b1c5-7eac08d80b72.jpg"
 
 };
 
@@ -106,9 +121,9 @@ export const CONTACT = {
   phoneHref: 'tel:+94710000000',
   whatsapp: '+94 71 000 0000',
   whatsappHref: 'https://wa.me/94710000000',
-  email: 'hello@zevoracustom.lk',
-  emailHref: 'mailto:hello@zevoracustom.lk',
-  addressLines: ['Zevora Custom (Pvt) Ltd', 'No. 128, Nawala Road', 'Nugegoda, Colombo, Sri Lanka'],
+  email: 'info@zevoracustom.lk',
+  emailHref: 'mailto:info@zevoracustom.lk',
+  addressLines: ['Avenor Apparel (Pvt) Ltd', 'No. 128, Nawala Road', 'Nugegoda, Colombo, Sri Lanka'],
   hours: ['Mon – Fri  ·  8.30 am – 6.00 pm', 'Saturday  ·  9.00 am – 2.00 pm', 'Sunday  ·  Closed'],
   mapEmbed:
   'https://www.google.com/maps?q=Nawala+Road,+Nugegoda,+Sri+Lanka&output=embed',

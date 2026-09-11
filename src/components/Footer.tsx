@@ -5,7 +5,7 @@ import { ArrowUpRightIcon, MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react'
 import { Logo } from './Logo';
 import { SocialLinks } from './SocialLinks';
 import { Stagger, StaggerItem } from './motion/Stagger';
-import { CONTACT, SERVICES } from '../data/site';
+import { COMPANY, CONTACT, SERVICES } from '../data/site';
 import { useQuote } from '../contexts/QuoteContext';
 
 const EXPLORE = [
@@ -78,7 +78,7 @@ export function Footer() {
               
               Zevora Custom is a trusted promotional apparel partner, producing premium custom
               T-shirts and branded clothing for businesses, schools, universities, sports teams and
-              organisations across Sri Lanka.
+              organisations across Sri Lanka. Managed by {COMPANY.legalName}.
             </StaggerItem>
             <StaggerItem motionType="pop" className="mt-7">
               <motion.button
@@ -205,7 +205,7 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-[11px] tracking-wide text-mist/70">
             
-            © {new Date().getFullYear()} Zevora Custom (Pvt) Ltd. All rights reserved.
+            © {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.
           </motion.p>
         </div>
 

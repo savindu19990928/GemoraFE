@@ -93,6 +93,6 @@ export const FALLBACK_STORIES: Story[] = [
   photos: [
   { id: 11, photo: IMAGES.storyEvent, description: '300 crew tees in five working days — from brief to backstage.', order_number: 1 },
   { id: 12, photo: IMAGES.printing, description: 'Reflective accents added so the crew stayed visible through night build-up.', order_number: 2 },
-  { id: 13, photo: IMAGES.hero, description: 'Folded, bagged by size and handed over the night before doors opened.', order_number: 3 }]
+  { id: 13, photo: IMAGES.storyPacking, description: 'Folded, bagged by size and handed over the night before doors opened.', order_number: 3 }]
 
 }];

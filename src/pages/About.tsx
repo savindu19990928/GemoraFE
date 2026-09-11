@@ -25,7 +25,7 @@ const PHOTOS = [
 },
 {
   src: IMAGES.printing,
-  alt: 'An automatic carousel press printing Italian ink onto a black T-shirt',
+  alt: 'A print technician pulling gold Italian ink across a screen onto a black cotton T-shirt',
   caption: 'Italian inks, calibrated screen by screen'
 }];
 
@@ -36,7 +36,7 @@ export function About() {
       <PageHero
         eyebrow="About Us"
         title="Craftsmanship, technology and service — in every garment"
-        description="Zevora Custom is a trusted promotional apparel partner producing premium custom T-shirts and branded clothing for organisations across Sri Lanka and beyond."
+        description="Zevora Custom — managed by Avenor Apparel (Pvt) Ltd — is a trusted promotional apparel partner producing premium custom T-shirts and branded clothing for organisations across Sri Lanka and beyond."
         image={IMAGES.team} />
       
 
@@ -56,7 +56,14 @@ export function About() {
                 brand with confidence.
               </p>
               <p>
-                Because every order is different, nothing is sold through a checkout. You brief us, we
+                Zevora Custom is owned and managed by{' '}
+                <span className="text-cream">Avenor Apparel (Pvt) Ltd</span>, the Colombo-based
+                apparel manufacturer behind our production floor. Because the brand and the factory
+                answer to the same team, the person who quotes your order is the person who can
+                account for how it is cut, printed and packed.
+              </p>
+              <p>
+                Since every order is different, nothing is sold through a checkout. You brief us, we
                 quote you properly, and production only begins once you are satisfied with the
                 mock-up, the fabric and the price.
               </p>
@@ -85,6 +92,13 @@ export function About() {
               </div>
             )}
             <div className="col-span-2 bg-graphite p-8">
+              <dt className="text-[11px] uppercase tracking-widest2 text-gold">Managed by</dt>
+              <dd className="mt-3 text-[14px] leading-relaxed text-mist">
+                <span className="text-cream">Avenor Apparel (Pvt) Ltd</span> — the registered company
+                that owns, produces and manages the Zevora Custom brand.
+              </dd>
+            </div>
+            <div className="col-span-2 bg-coal p-8">
               <dt className="text-[11px] uppercase tracking-widest2 text-gold">Where we work</dt>
               <dd className="mt-3 text-[14px] leading-relaxed text-mist">
                 Colombo-based manufacturing with islandwide delivery and export shipping on request.

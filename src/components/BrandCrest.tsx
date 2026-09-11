@@ -1,5 +1,5 @@
 import React from 'react';
-import { LOGO_IMAGE } from '../data/site';
+import { LOGO_MARK } from '../data/site';
 
 interface BrandCrestProps {
   /** Sizing, positioning and opacity are supplied by the caller. */
@@ -9,12 +9,12 @@ interface BrandCrestProps {
 }
 
 /**
- * The ZVR monogram lifted out of the supplied stacked brand asset.
+ * The ZVR monogram, on its own.
  *
- * The artwork ships as a square lockup (monogram above the wordmark) on a
- * black field, so it is framed as a background and positioned on the monogram
- * alone. `mix-blend-screen` drops the black field into whichever dark surface
- * the mark sits on, which is every surface it is used on.
+ * The supplied asset is the mark with no wordmark in it — the brand name is
+ * set in type beside it (see `Logo`) so it stays crisp at every size. The
+ * artwork is contained rather than cropped, and `mix-blend-screen` drops the
+ * dark halo baked into the PNG into whichever dark surface the mark sits on.
  */
 export function BrandCrest({ className = '', label }: BrandCrestProps) {
   return (
@@ -22,11 +22,10 @@ export function BrandCrest({ className = '', label }: BrandCrestProps) {
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      className={`block bg-no-repeat mix-blend-screen ${className}`}
+      className={`block bg-center bg-no-repeat mix-blend-screen ${className}`}
       style={{
-        backgroundImage: `url(${LOGO_IMAGE})`,
-        backgroundSize: '235%',
-        backgroundPosition: '53% 30%'
+        backgroundImage: `url(${LOGO_MARK})`,
+        backgroundSize: 'contain'
       }} />);
 
 

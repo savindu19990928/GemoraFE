@@ -36,8 +36,8 @@ export function WhyChooseUs() {
               className="mt-10 h-56 overflow-hidden border border-steel sm:h-80">
               
               <motion.img
-                src={IMAGES.printing}
-                alt="A technician setting an automatic carousel press as gold ink is laid onto a cotton T-shirt"
+                src={IMAGES.quality}
+                alt="A Zevora Custom quality inspector holding a freshly printed cotton T-shirt to the light, with sorted stacks of finished polos on the bench beside her"
                 style={reduceMotion ? undefined : { scale: imageScale, y: imageY }}
                 className="h-full w-full object-cover" />
               

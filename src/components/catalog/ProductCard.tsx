@@ -1,19 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  motion,
-  useInView,
-  useMotionTemplate,
-  useReducedMotion,
-  useSpring,
-  type Variants } from
-'framer-motion';
+import { motion, useMotionTemplate, useSpring, type Variants } from 'framer-motion';
 import { ArrowUpRightIcon, EyeIcon } from 'lucide-react';
 import type { Product } from '../../types';
 import { productImage } from '../../utils/api';
 import { LOGO_IMAGE } from '../../data/site';
 import { useTilt } from '../../hooks/useTilt';
+import { useReveal } from '../../hooks/useReveal';
 import { StaggerItem } from '../motion/Stagger';
-import { EASE_SILK, staggerDelay, VIEWPORT } from '../../utils/motion';
+import { EASE_SILK, staggerDelay } from '../../utils/motion';
 
 interface ProductCardProps {
   product: Product;
@@ -34,9 +28,9 @@ const EXIT = {
  * photograph settles out of an over-scale, the index pops, and the copy
  * arrives line by line rather than all at once with the frame.
  */
-function cardVariants(delay: number, reduceMotion: boolean): Variants {
+function cardVariants(delay: number): Variants {
   return {
-    hidden: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 30, scale: 0.95 },
+    hidden: { opacity: 0, y: 24, scale: 0.96 },
     visible: {
       opacity: 1,
       y: 0,
@@ -44,9 +38,9 @@ function cardVariants(delay: number, reduceMotion: boolean): Variants {
       transition: {
         duration: 0.65,
         ease: EASE_SILK,
-        delay: reduceMotion ? 0 : delay,
-        staggerChildren: reduceMotion ? 0 : 0.055,
-        delayChildren: reduceMotion ? 0 : delay + 0.16
+        delay,
+        staggerChildren: 0.055,
+        delayChildren: delay + 0.16
       }
     }
   };
@@ -63,29 +57,33 @@ function ShineSweep() {
 }
 
 export function ProductCard({ product, index, view, onQuickView }: ProductCardProps) {
-  const reduceMotion = useReducedMotion();
   const [hovered, setHovered] = useState(false);
   const cardRef = useRef<HTMLElement>(null);
 
-  /* The reveal is driven by `animate`, NOT `whileInView`.
+  /* The reveal is driven by `animate`, NOT `whileInView`, and `initial` flips
+     to "visible" once the card has landed.
      Framer only passes variant labels down to descendants through
-     `initial`/`animate`; a `whileInView` parent hands its children
-     `initial="hidden"` and no animate label at all. Every line of copy here is
-     a `StaggerItem` with variants and no state of its own, so it depends on
-     that inheritance — and when the catalog swaps grid for list, React reuses
-     this <article> but remounts its whole subtree. Those fresh children mounted
-     into an already-revealed parent, inherited "hidden", and had nothing left
-     to animate them: the row rendered with an image and text at opacity 0.
-     With `animate`, the label is in context, so anything mounting later lands
-     visible. */
-  const inView = useInView(cardRef, { once: true, margin: VIEWPORT.margin });
-  const reveal = inView ? 'visible' : 'hidden';
+     `initial`/`animate`. Every line of copy here is a `StaggerItem` with
+     variants and no state of its own, so it depends on that inheritance — and
+     when the catalog swaps grid for list, React reuses this <article> but
+     remounts its whole subtree. Those fresh children used to mount into an
+     already-revealed parent, inherit `initial="hidden"`, and have nothing left
+     to animate them: switching back to card view rendered black cards with the
+     image and every line of text stuck at opacity 0. Handing late arrivals a
+     *visible* starting label is what makes the swap safe in both directions. */
+  const revealed = useReveal(cardRef);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    firstRender.current = false;
+  });
+  const reveal = revealed ? 'visible' : 'hidden';
+  const initialLabel = firstRender.current ? 'hidden' : reveal;
 
   const image = productImage(product);
   // Live API rows may still ship the bare crest; those keep the framed
   // treatment, real garment photography gets the full bleed.
   const isCrest = image === LOGO_IMAGE;
-  const variants = cardVariants(staggerDelay(index, 0.08, 0.4), Boolean(reduceMotion));
+  const variants = cardVariants(staggerDelay(index, 0.08, 0.4));
 
   const { enabled: tiltOn, rotateX, rotateY, glareX, glareY, onPointerMove, onPointerLeave } =
   useTilt({ max: 5 });
@@ -112,7 +110,7 @@ export function ProductCard({ product, index, view, onQuickView }: ProductCardPr
       <motion.article
         ref={cardRef}
         variants={variants}
-        initial="hidden"
+        initial={initialLabel}
         animate={reveal}
         exit={EXIT}
         whileTap={{ scale: 0.99, transition: { duration: 0.14, ease: 'easeOut' } }}
@@ -187,7 +185,7 @@ export function ProductCard({ product, index, view, onQuickView }: ProductCardPr
     <motion.article
       ref={cardRef}
       variants={variants}
-      initial="hidden"
+      initial={initialLabel}
       animate={reveal}
       exit={EXIT}
       whileTap={{ scale: 0.985, transition: { duration: 0.14, ease: 'easeOut' } }}

@@ -24,13 +24,24 @@ import { ShippingPolicy } from './pages/legal/ShippingPolicy';
 import { NotFound } from './pages/NotFound';
 
 export function App() {
+  /* The published page title. */
+  React.useEffect(() => {
+    document.title = 'Zevora Custom | Custom T-Shirts & Branded Apparel in Sri Lanka';
+  }, []);
+
   return (
     <BrowserRouter>
-      {/* `reducedMotion="user"` drops every transform animation site-wide when
-           the visitor asks for it, leaving opacity so nothing goes missing.
+      {/* `reducedMotion="never"` is deliberate. Safari reports
+           `prefers-reduced-motion: reduce` whenever iOS Low Power Mode is on,
+           so `"user"` silently flattened the entire site for a large share of
+           Apple visitors — no reveals, no page transitions, nothing. The motion
+           that genuinely causes discomfort is the continuous, looping kind
+           (marquees, ken-burns drift, parallax); that stays gated on the real
+           preference in index.css and via `useReducedMotion` in the components
+           that own it. Short, one-shot reveals now play everywhere.
            `overflow-x-clip` (not hidden) contains overhang without turning this
            wrapper into a scroll container, which would break sticky sections. */}
-      <MotionConfig reducedMotion="user">
+      <MotionConfig reducedMotion="never">
         <QuoteProvider>
           <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-ink">
             <ScrollToTop />
