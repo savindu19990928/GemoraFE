@@ -27,7 +27,7 @@ export function BrandIntro() {
             ref={frameRef}
             initial={{ opacity: 0, x: -30, scale: 0.97 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: true, margin: '-10% 0px -10% 0px' }}
+            viewport={{ once: true, margin: '0px 0px -40px 0px' }}
             transition={{ duration: 0.8, ease: EASE_SILK }}
             className="h-[300px] overflow-hidden border border-steel sm:h-[440px]">
             
@@ -43,14 +43,14 @@ export function BrandIntro() {
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.9 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: '-10% 0px -10% 0px' }}
+            viewport={{ once: true, margin: '0px 0px -40px 0px' }}
             transition={{ type: 'spring', stiffness: 380, damping: 26, mass: 0.7, delay: 0.22 }}
             className="absolute -bottom-7 right-0 w-44 border border-gold/40 bg-ink p-5 sm:-bottom-8 sm:w-56 sm:p-6">
             
             <motion.span
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10% 0px -10% 0px' }}
+              viewport={{ once: true, margin: '0px 0px -40px 0px' }}
               transition={{ duration: 0.5, delay: 0.4, ease: EASE_SILK }}
               className="block font-display text-3xl font-light text-gold sm:text-4xl">
               

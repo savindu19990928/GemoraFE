@@ -56,7 +56,7 @@ ref: RefObject<Element | null>,
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) setRevealed(true);
       },
-      { rootMargin: `0px 0px -${Math.round(threshold * 100)}% 0px` }
+      { rootMargin: '0px 0px -40px 0px' }
     );
     observer.observe(el);
 

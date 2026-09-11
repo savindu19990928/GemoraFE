@@ -26,11 +26,11 @@ export function staggerParent(step = 0.08, delay = 0): Variants {
   };
 }
 
-/** Shared viewport config so every section triggers at the same point. */
-export const VIEWPORT = { once: true, margin: '-12% 0px -10% 0px' } as const;
+/** Shared viewport config so every section triggers at the same point. Uses px margin for Safari WebKit reliability. */
+export const VIEWPORT = { once: true, margin: '0px 0px -40px 0px' } as const;
 
 /** Triggers a little earlier — for groups that need to finish before the fold. */
-export const VIEWPORT_SOFT = { once: true, margin: '-6% 0px -6% 0px' } as const;
+export const VIEWPORT_SOFT = { once: true, margin: '0px 0px -10px 0px' } as const;
 
 /** A short, confident settle for badges and icons that should feel physical. */
 export const SPRING_POP: Transition = {

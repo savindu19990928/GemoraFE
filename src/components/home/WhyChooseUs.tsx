@@ -31,7 +31,7 @@ export function WhyChooseUs() {
               ref={frameRef}
               initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10% 0px -10% 0px' }}
+              viewport={{ once: true, margin: '0px 0px -40px 0px' }}
               transition={{ duration: 0.7, ease: EASE_SILK }}
               className="mt-10 h-56 overflow-hidden border border-steel sm:h-80">
               

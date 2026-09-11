@@ -25,7 +25,7 @@ export function CategoryStrip() {
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-6% 0px -6% 0px' }}
+            viewport={{ once: true, margin: '0px 0px -20px 0px' }}
             transition={{ duration: 0.5, delay: 0.25, ease: EASE_SILK }}
             className="shrink-0">
             

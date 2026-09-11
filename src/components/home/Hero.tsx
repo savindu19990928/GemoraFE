@@ -143,10 +143,6 @@ export function Hero() {
                 willChange: 'transform',
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
-                transform: 'translateZ(0)',
-                WebkitTransform: 'translateZ(0)',
-                transformStyle: 'flat',
-                WebkitTransformStyle: 'flat',
               }
         }>
 
@@ -162,9 +158,7 @@ export function Hero() {
           // Incoming frame is on top (zIndex 2) fading in smoothly from 0 to 1.
           // Outgoing frame stays solid underneath (zIndex 1, opacity 1) until covered.
           // Inactive frames are hidden at zIndex 0.
-          // In WebKit/Safari, providing both zIndex and translate3d Z depth prevents z-fighting:
           const zIndex = isCurrent ? 2 : isPrevious ? 1 : 0;
-          const translateZ = isCurrent ? 'translate3d(0, 0, 1px)' : 'translate3d(0, 0, 0px)';
 
           return (
             <motion.div
@@ -178,8 +172,6 @@ export function Hero() {
                 willChange: isVisible ? 'opacity' : 'auto',
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
-                transform: translateZ,
-                WebkitTransform: translateZ,
               }}
               transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
               className="absolute inset-0 pointer-events-none">
@@ -194,8 +186,6 @@ export function Hero() {
                   willChange: isVisible ? 'transform' : 'auto',
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
-                  transform: 'translateZ(0)',
-                  WebkitTransform: 'translateZ(0)',
                   WebkitTouchCallout: 'none',
                   userSelect: 'none',
                 }}

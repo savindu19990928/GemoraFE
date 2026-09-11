@@ -180,7 +180,7 @@ export function Footer() {
         <motion.div
           initial={{ opacity: 0, scaleX: 0 }}
           whileInView={{ opacity: 1, scaleX: 1 }}
-          viewport={{ once: true, margin: '-5% 0px -5% 0px' }}
+          viewport={{ once: true, margin: '0px 0px -20px 0px' }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="gold-rule mt-14 origin-center" />
         
@@ -201,7 +201,7 @@ export function Footer() {
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: '-5% 0px -5% 0px' }}
+            viewport={{ once: true, margin: '0px 0px -20px 0px' }}
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-[11px] tracking-wide text-mist/70">
             
@@ -212,7 +212,7 @@ export function Footer() {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-5% 0px -5% 0px' }}
+          viewport={{ once: true, margin: '0px 0px -20px 0px' }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8 border-t border-steel/70 pt-6 text-center">
           

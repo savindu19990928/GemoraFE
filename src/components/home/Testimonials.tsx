@@ -46,7 +46,7 @@ export function Testimonials() {
           <motion.span
             initial={{ opacity: 0, scale: 0.5, rotate: -12 }}
             whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-            viewport={{ once: true, margin: '-8% 0px -8% 0px' }}
+            viewport={{ once: true, margin: '0px 0px -30px 0px' }}
             transition={{ type: 'spring', stiffness: 380, damping: 24, mass: 0.7 }}
             className="absolute -top-6 left-1/2 -translate-x-1/2 text-gold/30"
             aria-hidden="true">

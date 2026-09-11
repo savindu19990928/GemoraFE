@@ -135,7 +135,7 @@ export function StoriesTeaser() {
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.96 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, margin: '-8% 0px -8% 0px' }}
+          viewport={{ once: true, margin: '0px 0px -30px 0px' }}
           transition={{ duration: 0.55, ease: EASE_SILK }}
           className="mt-12 flex justify-center">
           

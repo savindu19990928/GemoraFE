@@ -192,12 +192,12 @@ export function ProductCard({ product, index, view, onQuickView }: ProductCardPr
       onPointerEnter={() => setHovered(true)}
       onPointerMove={onPointerMove}
       onPointerLeave={handleLeave}
-      style={{ perspective: 1200 }}
+      style={{ perspective: 1200, WebkitPerspective: 1200 }}
       className="group relative h-full w-full min-w-0 max-w-full">
       
       <motion.div
         style={
-        tiltOn ? { rotateX, rotateY, y: liftY, transformStyle: 'preserve-3d' } : undefined
+        tiltOn ? { rotateX, rotateY, y: liftY, transformStyle: 'preserve-3d', WebkitTransformStyle: 'preserve-3d' } : undefined
         }
         className="relative flex h-full flex-col overflow-hidden border border-steel bg-coal transition-[border-color,box-shadow] duration-300 ease-silk group-hover:border-gold/45 group-hover:shadow-lift">
         

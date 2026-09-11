@@ -42,7 +42,7 @@ export function TrustMarquee() {
       aria-label="What we produce"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: '-5% 0px -5% 0px' }}
+      viewport={{ once: true, margin: '0px' }}
       transition={{ duration: 0.5, ease: EASE_SILK }}
       className="texture-weave relative overflow-hidden border-y border-steel bg-coal py-4 sm:py-5">
       

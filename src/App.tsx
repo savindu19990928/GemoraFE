@@ -43,7 +43,7 @@ export function App() {
            wrapper into a scroll container, which would break sticky sections. */}
       <MotionConfig reducedMotion="never">
         <QuoteProvider>
-          <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-ink">
+          <div className="flex min-h-screen w-full flex-col bg-ink">
             <ScrollToTop />
             <ScrollProgress />
             <Navbar />
