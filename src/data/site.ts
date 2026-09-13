@@ -2,6 +2,9 @@
  *  name is set in type beside it (see `Logo`). */
 export const LOGO_MARK = "/logo.png";
 
+/** The supplied gold wordmark artwork for "ZEVORA CUSTOM". */
+export const WORDMARK_IMAGE = "/zevora-wordmark.png";
+
 
 /** Stand-in used when an API product row ships without a photograph. */
 export const LOGO_IMAGE = LOGO_MARK;

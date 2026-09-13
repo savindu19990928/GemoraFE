@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrandCrest } from './BrandCrest';
+import { WORDMARK_IMAGE } from '../data/site';
 
 interface LogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -13,41 +14,34 @@ const crestSize: Record<'sm' | 'md' | 'lg', string> = {
   lg: 'h-16 w-20'
 };
 
-const wordSize: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'text-[15px]',
-  md: 'text-xl',
-  lg: 'text-3xl'
-};
-
-const subSize: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'text-[8px]',
-  md: 'text-[10px]',
-  lg: 'text-[13px]'
+const wordmarkSize: Record<'sm' | 'md' | 'lg', string> = {
+  sm: 'h-6 sm:h-7 w-auto max-w-[100px] sm:max-w-[120px]',
+  md: 'h-8 sm:h-9 w-auto max-w-[125px] sm:max-w-[155px]',
+  lg: 'h-12 sm:h-14 w-auto max-w-[200px] sm:max-w-[250px]'
 };
 
 /**
- * The mark carries no type of its own, so the brand name is set in Cinzel —
- * the face used in the supplied lockup artwork — and stays sharp at any size.
+ * The brand mark combines the ZVR monogram crest with the official
+ * "ZEVORA CUSTOM" gold wordmark artwork, scaled responsively for each lockup size.
  */
 export function Logo({ size = 'md', showWordmark = true, className = '' }: LogoProps) {
   return (
-    <span className={`flex items-center gap-3 ${className}`}>
+    <span className={`flex items-center gap-2.5 sm:gap-3 ${className}`}>
       <BrandCrest
         label={showWordmark ? undefined : 'Zevora Custom'}
         className={`${crestSize[size]} shrink-0`} />
       
-      {showWordmark &&
-      <span className="flex flex-col leading-none">
-          <span className={`font-brand font-semibold ${wordSize[size]} tracking-[0.14em] text-cream`}>
-            ZEVORA
-          </span>
-          <span
-          className={`mt-1.5 font-brand ${subSize[size]} tracking-[0.34em] text-gold`}>
-          
-            CUSTOM
-          </span>
-        </span>
-      }
-    </span>);
-
+      {showWordmark && (
+        <img
+          src={WORDMARK_IMAGE}
+          alt="Zevora Custom"
+          width={1024}
+          height={371}
+          decoding="async"
+          draggable={false}
+          className={`${wordmarkSize[size]} object-contain select-none shrink-0 transition-all duration-300`}
+        />
+      )}
+    </span>
+  );
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Hero } from '../components/home/Hero';
 import { TrustMarquee } from '../components/home/TrustMarquee';
@@ -13,8 +13,13 @@ import { Testimonials } from '../components/home/Testimonials';
 import { SectionHeading } from '../components/SectionHeading';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { CtaBanner } from '../components/CtaBanner';
+import { clearSiteCache } from '../utils/cache';
 
 export function Home() {
+  useEffect(() => {
+    clearSiteCache();
+  }, []);
+
   return (
     <main>
       <Hero />

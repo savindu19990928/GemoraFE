@@ -20,6 +20,7 @@ async function getJson<T>(path: string): Promise<T> {
   try {
     const res = await fetch(`${API_BASE}${path}`, {
       headers: { Accept: 'application/json' },
+      cache: 'no-store',
       signal: controller.signal
     });
     if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
