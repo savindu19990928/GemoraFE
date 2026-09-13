@@ -7,8 +7,6 @@
 export const CACHE_CLEAR_TARGET_SITES: string[] = [
   'zevoracustom.lk',
   'www.zevoracustom.lk',
-  'gemoraapparel.lk',
-  'www.gemoraapparel.lk',
   'gemorafe-727633019198.us-central1.run.app',
   'localhost',
   '127.0.0.1'

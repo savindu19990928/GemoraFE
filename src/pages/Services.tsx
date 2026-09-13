@@ -117,7 +117,7 @@ export function Services() {
                     )}
                   </ul>
                   <div className="lg:col-span-1 lg:text-right">
-                    <motion.button
+                    {/* <motion.button
                       whileTap={{ scale: 0.95 }}
                       transition={{ duration: 0.12, ease: 'easeOut' }}
                       type="button"
@@ -126,7 +126,7 @@ export function Services() {
 
                       <span className="absolute inset-0 -translate-y-full bg-gold transition-transform duration-300 ease-silk group-hover/quote:translate-y-0" />
                       <span className="relative">Quote</span>
-                    </motion.button>
+                    </motion.button> */}
                   </div>
                 </div>
               </motion.article>

@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     allowedHosts: [
-      'www.gemoraapparel.lk',
+      'www.zevoracustom.lk',
       'https://gemorafe-727633019198.us-central1.run.app'
     ]
   },
@@ -13,7 +13,7 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 8080,
     allowedHosts: [
-      'www.gemoraapparel.lk',
+      'www.zevoracustom.lk',
       'https://gemorafe-727633019198.us-central1.run.app'
     ]
   }
