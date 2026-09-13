@@ -50,7 +50,18 @@ export function Navbar() {
         
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link to="/" aria-label="Zevora Custom home" className="shrink-0">
-            <Logo size={scrolled ? 'sm' : 'md'} />
+            <Logo
+              crestClassName={
+                scrolled
+                  ? 'h-9 sm:h-10 w-11 sm:w-12'
+                  : 'h-11 sm:h-12 w-14 sm:w-16'
+              }
+              wordmarkClassName={
+                scrolled
+                  ? 'h-7 sm:h-8 w-auto max-w-[115px] sm:max-w-[135px]'
+                  : 'h-9 sm:h-10 w-auto max-w-[145px] sm:max-w-[175px]'
+              }
+            />
           </Link>
 
           <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">

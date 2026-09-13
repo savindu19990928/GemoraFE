@@ -6,6 +6,8 @@ interface LogoProps {
   size?: 'sm' | 'md' | 'lg';
   showWordmark?: boolean;
   className?: string;
+  crestClassName?: string;
+  wordmarkClassName?: string;
 }
 
 const crestSize: Record<'sm' | 'md' | 'lg', string> = {
@@ -24,12 +26,19 @@ const wordmarkSize: Record<'sm' | 'md' | 'lg', string> = {
  * The brand mark combines the ZVR monogram crest with the official
  * "ZEVORA CUSTOM" gold wordmark artwork, scaled responsively for each lockup size.
  */
-export function Logo({ size = 'md', showWordmark = true, className = '' }: LogoProps) {
+export function Logo({
+  size = 'md',
+  showWordmark = true,
+  className = '',
+  crestClassName = '',
+  wordmarkClassName = ''
+}: LogoProps) {
   return (
     <span className={`flex items-center gap-2.5 sm:gap-3 ${className}`}>
       <BrandCrest
         label={showWordmark ? undefined : 'Zevora Custom'}
-        className={`${crestSize[size]} shrink-0`} />
+        className={`${crestClassName || crestSize[size]} shrink-0 transition-all duration-300`}
+      />
       
       {showWordmark && (
         <img
@@ -39,7 +48,7 @@ export function Logo({ size = 'md', showWordmark = true, className = '' }: LogoP
           height={371}
           decoding="async"
           draggable={false}
-          className={`${wordmarkSize[size]} object-contain select-none shrink-0 transition-all duration-300`}
+          className={`${wordmarkClassName || wordmarkSize[size]} object-contain select-none shrink-0 transition-all duration-300`}
         />
       )}
     </span>
