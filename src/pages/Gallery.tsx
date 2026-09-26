@@ -7,6 +7,7 @@ import { MobileGallery } from '../components/gallery/MobileGallery';
 import { SectionHeading } from '../components/SectionHeading';
 import { BrandLoader } from '../components/BrandLoader';
 import { CtaBanner } from '../components/CtaBanner';
+import { SeoHead } from '../components/SeoHead';
 import { useApiResource } from '../hooks/useApiResource';
 import { fetchStories } from '../utils/api';
 
@@ -60,6 +61,12 @@ export function Gallery() {
 
   return (
     <main>
+      <SeoHead
+        title="Production Gallery & Client Works | Zevora Custom Sri Lanka"
+        description="See real client productions from Zevora Custom: corporate polo orders, event marathon t-shirts, school batch apparel, and sports team jerseys manufactured in Colombo."
+        canonicalPath="/gallery"
+        keywords="custom t-shirt gallery, client apparel projects sri lanka, polo shirt printing examples, zevora work"
+      />
       {/* Touch screens get a purpose-built swipe carousel; desktop keeps the story viewer */}
       <div className="lg:hidden">
         <MobileGallery stories={stories} initialStoryIndex={initialIndex} />

@@ -3,7 +3,7 @@
 Welcome to the Gemora Apparel API documentation for front-end clients. This API is designed for public visitors, allowing them to view our catalogue (categories, products) and stories, and to submit contact/quotation requests.
 
 ## Base URL
-`https://www.zevoracustom.lk/api/`
+`https://admin.zevoracustom.lk/api/`
 
 ---
 

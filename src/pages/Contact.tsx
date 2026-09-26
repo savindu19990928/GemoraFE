@@ -6,6 +6,7 @@ import { SectionHeading } from '../components/SectionHeading';
 import { SocialLinks } from '../components/SocialLinks';
 import { InquiryForm } from '../components/contact/InquiryForm';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { SeoHead } from '../components/SeoHead';
 import { useQuote } from '../contexts/QuoteContext';
 import { CONTACT } from '../data/site';
 
@@ -38,6 +39,12 @@ export function Contact() {
 
   return (
     <main>
+      <SeoHead
+        title="Contact Us & Request a Quote | Zevora Custom Sri Lanka"
+        description="Get in touch with Zevora Custom for quotes, sample requests, and custom apparel inquiries. Located at No. 128, Nawala Road, Nugegoda, Colombo, Sri Lanka. Fast WhatsApp and email responses."
+        canonicalPath="/contact"
+        keywords="contact zevora custom, custom t-shirt quote sri lanka, apparel inquiry colombo, t-shirt manufacturer phone"
+      />
       <PageHero
         eyebrow="Contact"
         title="Talk to a real person about your order"

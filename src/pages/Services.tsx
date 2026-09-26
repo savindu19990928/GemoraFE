@@ -8,6 +8,7 @@ import { ServiceIcon } from '../components/ServiceIcon';
 import { CtaBanner } from '../components/CtaBanner';
 import { HowItWorks } from '../components/home/HowItWorks';
 import { useQuote } from '../contexts/QuoteContext';
+import { SeoHead } from '../components/SeoHead';
 import { IMAGES, SERVICES } from '../data/site';
 
 const PRINT_METHODS = [
@@ -38,6 +39,12 @@ export function Services() {
 
   return (
     <main>
+      <SeoHead
+        title="Apparel Manufacturing & Printing Services | Zevora Custom Sri Lanka"
+        description="Comprehensive apparel production services: corporate t-shirts, event merchandise, school batch tees, sports team jerseys, staff uniforms, and custom logo printing."
+        canonicalPath="/services"
+        keywords="custom apparel services sri lanka, screen printing colombo, embroidery sri lanka, dtf printing colombo, uniform manufacturing sri lanka"
+      />
       <PageHero
         eyebrow="Our Services"
         title="Custom apparel production for every kind of team"

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckIcon } from 'lucide-react';
+import { SeoHead } from './SeoHead';
 import { PageHero } from './PageHero';
 import { CtaBanner } from './CtaBanner';
 import { LEGAL_DOCUMENTS, type LegalDocument } from '../data/legal';
@@ -11,6 +12,11 @@ export function LegalDocumentView({ document }: {document: LegalDocument;}) {
 
   return (
     <main>
+      <SeoHead
+        title={`${document.title} | Zevora Custom`}
+        description={document.intro}
+        canonicalPath={`/${document.slug}`}
+      />
       <PageHero eyebrow={document.title} title={document.title} description={document.intro}>
         <p className="text-[11px] uppercase tracking-[0.14em] text-gold">
           Last updated {document.updated}

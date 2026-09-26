@@ -18,6 +18,7 @@ import { useApiResource } from '../hooks/useApiResource';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { fetchCategories, fetchProducts } from '../utils/api';
 import { Stagger, StaggerItem } from '../components/motion/Stagger';
+import { SeoHead } from '../components/SeoHead';
 import { useQuote } from '../contexts/QuoteContext';
 import { EASE_SILK } from '../utils/motion';
 import type { Product } from '../types';
@@ -191,6 +192,12 @@ export function Catalog() {
 
   return (
     <main>
+      <SeoHead
+        title="Apparel Catalog | Custom T-Shirts, Polos & Hoodies | Zevora Custom"
+        description="Explore our full collection of custom apparel in Sri Lanka: premium combed cotton crew necks, corporate pique polos, sports team jerseys, hoodies, and uniforms."
+        canonicalPath="/catalog"
+        keywords="custom t-shirts catalog, polo shirts sri lanka, sports jerseys, hoodies colombo, bulk t-shirts sri lanka"
+      />
       <PageHero
         eyebrow="Catalog"
         title="Our production range"

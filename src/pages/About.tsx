@@ -4,6 +4,7 @@ import { PageHero } from '../components/PageHero';
 import { SectionHeading } from '../components/SectionHeading';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { CtaBanner } from '../components/CtaBanner';
+import { SeoHead } from '../components/SeoHead';
 import { Testimonials } from '../components/home/Testimonials';
 import { DIFFERENTIATORS, IMAGES, STATS } from '../data/site';
 
@@ -33,6 +34,12 @@ const PHOTOS = [
 export function About() {
   return (
     <main>
+      <SeoHead
+        title="About Us | Precision Apparel Manufacturing | Zevora Custom Sri Lanka"
+        description="Learn about Zevora Custom and Avenor Apparel (Pvt) Ltd. Combining Japanese precision machinery, combed cotton yarn, and Italian printing inks for top-tier apparel manufacturing in Colombo."
+        canonicalPath="/about"
+        keywords="about zevora custom, avenor apparel pvt ltd, apparel factory colombo, t-shirt manufacturer sri lanka"
+      />
       <PageHero
         eyebrow="About Us"
         title="Craftsmanship, technology and service — in every garment"

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- 1. Home Page (Main Page) -->
+  <url>
+    <loc>https://zevoracustom.lk/</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://zevoracustom.lk/logo.png</image:loc>
+      <image:title>Zevora Custom - Custom T-Shirts and Apparel Sri Lanka</image:title>
+      <image:caption>Zevora Custom brand monogram crest</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zevoracustom.lk/5db5ea1a-ce31-4d36-850b-8a44657cc9f8.jpg</image:loc>
+      <image:title>Garment Production Line Colombo</image:title>
+      <image:caption>Apparel sewing lines in Colombo, Sri Lanka</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 2. Product Catalog -->
+  <url>
+    <loc>https://zevoracustom.lk/catalog</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://zevoracustom.lk/a10c2527-37e4-4891-9b7d-2350b4fe2e49.jpg</image:loc>
+      <image:title>Custom Crew Neck T-Shirt Sri Lanka</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zevoracustom.lk/59d4e56f-40a0-464d-a961-b33692b675c4.jpg</image:loc>
+      <image:title>Corporate Pique Polo Shirts Colombo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zevoracustom.lk/b27f6573-0578-4fd2-a21c-0f7ede5dc06e.jpg</image:loc>
+      <image:title>Custom 320 GSM Pullover Hoodies</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zevoracustom.lk/8654156e-1b0a-40a3-84ab-0a1dd9249481.jpg</image:loc>
+      <image:title>Sublimated Sports Team Jersey Sri Lanka</image:title>
+    </image:image>
+  </url>
+
+  <!-- 3. Services -->
+  <url>
+    <loc>https://zevoracustom.lk/services</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 4. Production & Client Gallery -->
+  <url>
+    <loc>https://zevoracustom.lk/gallery</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 5. Contact & Quote Request -->
+  <url>
+    <loc>https://zevoracustom.lk/contact</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 6. About Us -->
+  <url>
+    <loc>https://zevoracustom.lk/about</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <!-- 7. Frequently Asked Questions -->
+  <url>
+    <loc>https://zevoracustom.lk/faq</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 8. Shipping & Delivery -->
+  <url>
+    <loc>https://zevoracustom.lk/shipping-and-delivery</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- 9. Returns & Exchange Policy -->
+  <url>
+    <loc>https://zevoracustom.lk/returns-and-exchange</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- 10. Privacy Policy -->
+  <url>
+    <loc>https://zevoracustom.lk/privacy-policy</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <!-- 11. Terms of Service -->
+  <url>
+    <loc>https://zevoracustom.lk/terms-of-service</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+</urlset>

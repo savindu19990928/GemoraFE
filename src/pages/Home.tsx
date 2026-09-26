@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { SeoHead } from '../components/SeoHead';
 import { Hero } from '../components/home/Hero';
 import { TrustMarquee } from '../components/home/TrustMarquee';
 import { ServicesPreview } from '../components/home/ServicesPreview';
@@ -22,6 +23,12 @@ export function Home() {
 
   return (
     <main>
+      <SeoHead
+        title="Zevora Custom | Custom T-Shirts & Branded Apparel in Sri Lanka"
+        description="Sri Lanka's premier custom t-shirt and apparel manufacturer. Combed cotton t-shirts, corporate pique polos, sports jerseys, hoodies, and uniform printing with Italian inks & embroidery. Islandwide delivery."
+        canonicalPath="/"
+        keywords="custom t-shirts sri lanka, t shirt printing colombo, branded apparel sri lanka, corporate polo shirts sri lanka, custom hoodies colombo, sports jerseys sri lanka, uniform manufacturers colombo, screen printing sri lanka, zevora custom"
+      />
       <Hero />
       <TrustMarquee />
       <ServicesPreview />

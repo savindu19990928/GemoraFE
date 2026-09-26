@@ -1,10 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Logo } from '../components/Logo';
+import { SeoHead } from '../components/SeoHead';
 
 export function NotFound() {
   return (
     <main className="flex min-h-[100svh] items-center justify-center bg-ink px-6 py-32">
+      <SeoHead
+        title="Page Not Found | Zevora Custom"
+        description="The requested page could not be found on Zevora Custom."
+        noindex={true}
+      />
       <div className="max-w-md text-center">
         <Logo size="lg" showWordmark={false} className="justify-center opacity-60" />
         <p className="mt-8 text-[11px] uppercase tracking-widest2 text-gold">Error 404</p>
