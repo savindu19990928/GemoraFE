@@ -2,31 +2,14 @@
 
 User-agent: *
 Allow: /
-Allow: /favicon.ico
-Allow: /favicon.svg
-Allow: /favicon-*.png
-Allow: /apple-touch-icon.png
-Allow: /site.webmanifest
-Allow: /*.jpg$
-Allow: /*.jpeg$
-Allow: /*.png$
-Allow: /*.svg$
-Allow: /*.webp$
-Allow: /*.css$
-Allow: /*.js$
-
-# Disallow administrative/backend API endpoints
 Disallow: /api/
 
-# Googlebot Image Crawler
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
 User-agent: Googlebot-Image
 Allow: /
-Allow: /favicon.ico
-Allow: /favicon-*.png
-Allow: /*.jpg$
-Allow: /*.jpeg$
-Allow: /*.png$
-Allow: /*.webp$
 
 # XML Sitemaps
 Sitemap: https://zevoracustom.lk/sitemap.xml
