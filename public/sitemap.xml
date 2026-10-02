@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   
-  <!-- 1. Home Page (Main Page) -->
+  <!-- 1. Home Page (Main Apex URL) -->
   <url>
     <loc>https://zevoracustom.lk/</loc>
-    <lastmod>2026-09-26</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://zevoracustom.lk/logo.png</image:loc>
@@ -20,12 +20,12 @@
     </image:image>
   </url>
 
-  <!-- 2. Product Catalog -->
+  <!-- 2. Product Catalog (Subpage) -->
   <url>
     <loc>https://zevoracustom.lk/catalog</loc>
-    <lastmod>2026-09-26</lastmod>
+    <lastmod>2026-10-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.80</priority>
     <image:image>
       <image:loc>https://zevoracustom.lk/a10c2527-37e4-4891-9b7d-2350b4fe2e49.jpg</image:loc>
       <image:title>Custom Crew Neck T-Shirt Sri Lanka</image:title>
@@ -44,20 +44,20 @@
     </image:image>
   </url>
 
-  <!-- 3. Services -->
+  <!-- 3. Services (Subpage) -->
   <url>
     <loc>https://zevoracustom.lk/services</loc>
-    <lastmod>2026-09-26</lastmod>
+    <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
 
-  <!-- 4. Production & Client Gallery -->
+  <!-- 4. Production & Client Gallery (Subpage) -->
   <url>
     <loc>https://zevoracustom.lk/gallery</loc>
-    <lastmod>2026-09-26</lastmod>
+    <lastmod>2026-10-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.70</priority>
   </url>
 
   <!-- 5. Contact & Quote Request -->

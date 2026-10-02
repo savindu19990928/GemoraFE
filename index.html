@@ -91,7 +91,75 @@
         "publisher": {
           "@id": "https://zevoracustom.lk/#organization"
         },
-        "inLanguage": "en-US"
+        "inLanguage": "en-US",
+        "hasPart": [
+          {
+            "@type": "WebPage",
+            "@id": "https://zevoracustom.lk/catalog#webpage",
+            "url": "https://zevoracustom.lk/catalog",
+            "name": "Apparel Catalog"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://zevoracustom.lk/services#webpage",
+            "url": "https://zevoracustom.lk/services",
+            "name": "Manufacturing Services"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://zevoracustom.lk/about#webpage",
+            "url": "https://zevoracustom.lk/about",
+            "name": "About Us"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://zevoracustom.lk/contact#webpage",
+            "url": "https://zevoracustom.lk/contact",
+            "name": "Contact & Quotations"
+          }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://zevoracustom.lk/#navigation",
+        "name": "Main Site Navigation",
+        "itemListElement": [
+          {
+            "@type": "SiteNavigationElement",
+            "position": 1,
+            "name": "Home",
+            "description": "Zevora Custom - Custom T-Shirts and Apparel Manufacturer Sri Lanka",
+            "url": "https://zevoracustom.lk/"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 2,
+            "name": "Catalog",
+            "description": "Browse custom t-shirts, corporate polos, sports jerseys, hoodies, and uniforms",
+            "url": "https://zevoracustom.lk/catalog"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 3,
+            "name": "Services",
+            "description": "Screen printing with Italian inks, DTF full-color transfers, and embroidery",
+            "url": "https://zevoracustom.lk/services"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 4,
+            "name": "About Us",
+            "description": "Japanese sewing machinery standards and factory in Colombo, Sri Lanka",
+            "url": "https://zevoracustom.lk/about"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 5,
+            "name": "Contact",
+            "description": "Instant apparel quotation, showroom address, phone, and WhatsApp chat",
+            "url": "https://zevoracustom.lk/contact"
+          }
+        ]
       },
       {
         "@type": ["Organization", "ClothingStore", "LocalBusiness"],
@@ -148,7 +216,23 @@
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <header>
+      <a href="https://zevoracustom.lk/">Zevora Custom</a>
+      <nav aria-label="Main Navigation">
+        <a href="https://zevoracustom.lk/">Home</a>
+        <a href="https://zevoracustom.lk/catalog">Catalog</a>
+        <a href="https://zevoracustom.lk/services">Services</a>
+        <a href="https://zevoracustom.lk/about">About Us</a>
+        <a href="https://zevoracustom.lk/gallery">Gallery</a>
+        <a href="https://zevoracustom.lk/contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Zevora Custom | Custom T-Shirts &amp; Branded Apparel in Sri Lanka</h1>
+      <p>Sri Lanka's premier custom t-shirt and apparel manufacturer. Combed cotton t-shirts, corporate pique polos, sports jerseys, hoodies, and uniform printing with Italian inks &amp; embroidery. Islandwide delivery and global export.</p>
+    </main>
+  </div>
   <script type="module" src="/src/index.tsx"></script>
 </body>
 
