@@ -48,24 +48,32 @@ server {
 
 Google Search displays favicons next to search results according to strict criteria:
 1. **Square & Multiple of 48px**:
-   - `public/favicon-48x48.png` (48x48 px - Google's exact crawl size)
-   - `public/favicon-96x96.png` (96x96 px)
-   - `public/favicon-192x192.png` (192x192 px)
-   - `public/favicon-512x512.png` (512x512 px)
-   - `public/apple-touch-icon.png` (180x180 px)
+   - `public/favicon-48x48.png` (48x48 px - Google's primary crawl size)
+   - `public/favicon-96x96.png` (96x96 px - Google Retina/High-DPI)
+   - `public/favicon-144x144.png` (144x144 px)
+   - `public/favicon-192x192.png` (192x192 px - Android / PWA)
+   - `public/favicon-512x512.png` (512x512 px - PWA Splash)
+   - `public/apple-touch-icon.png` (180x180 px - iOS Home Screen)
+   - `public/favicon-32x32.png` & `public/favicon-16x16.png` (Desktop browser tabs)
 2. **Multi-resolution Windows ICO**:
-   - `public/favicon.ico` containing `16x16`, `32x32`, and `48x48` layers.
+   - `public/favicon.ico` and `/favicon.ico` containing `16x16`, `32x32`, and `48x48` layers.
    - Google directly checks `/favicon.ico` on site root.
-3. **Transparent Background for Browser Tabs**:
-   - The favicon uses the gold ZVR monogram on a 100% transparent canvas (alpha = 0) with zero background boxes, squircles, or fill rectangles.
-   - Browser tabs (Chrome, Firefox, Safari, Edge) display the crisp gold brand emblem seamlessly blending directly into the user's browser tab theme (light or dark mode).
+3. **Solid Black Background (#000000)**:
+   - Built with a solid black canvas (`#000000`) for maximum visual contrast on Google Search result pages (both white light-mode and dark-mode themes).
+   - Monogram is scaled to 70% with optical center balancing so it is guaranteed to fit inside Google's circular mask without clipping the corners or swashes of the logo.
 4. **Google Search Central Guidelines**:
    - Both the home page and favicon files are fully permitted in `robots.txt`.
    - Tags are declared in `index.html`:
      ```html
      <link rel="icon" href="/favicon.ico" sizes="any" />
      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
      <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+     <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png" />
+     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
      ```
 
 ---

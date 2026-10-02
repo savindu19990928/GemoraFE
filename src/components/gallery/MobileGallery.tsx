@@ -127,6 +127,7 @@ export function MobileGallery({ stories, initialStoryIndex = 0 }: MobileGalleryP
         <div
           ref={trackRef}
           onScroll={onScroll}
+          role="region"
           className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto"
           aria-label={`${story.title} photos`}>
           

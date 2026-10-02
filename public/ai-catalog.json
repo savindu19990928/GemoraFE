@@ -1,0 +1,59 @@
+{
+  "$schema": "https://agenticresourcediscovery.org/spec/v1.0/schema.json",
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Zevora Custom",
+    "legalName": "Avenor Apparel (Pvt) Ltd",
+    "domain": "zevoracustom.lk",
+    "url": "https://zevoracustom.lk/",
+    "contact": {
+      "email": "info@zevoracustom.lk",
+      "phone": "+94 71 000 0000"
+    }
+  },
+  "catalogs": [
+    {
+      "id": "urn:air:zevoracustom.lk:catalog:custom-apparel",
+      "name": "Custom Apparel Manufacturing Services",
+      "description": "Custom t-shirt printing, corporate polos, sports jerseys, hoodies, and uniform manufacturing in Sri Lanka.",
+      "url": "https://zevoracustom.lk/catalog",
+      "type": "catalog",
+      "representativeQueries": [
+        "custom t-shirt printing colombo",
+        "corporate polo shirts sri lanka",
+        "custom hoodies manufacturer",
+        "sports jersey sublimation sri lanka",
+        "bulk apparel printing quotation"
+      ]
+    },
+    {
+      "id": "urn:air:zevoracustom.lk:services:printing-methods",
+      "name": "Fabric Printing and Embroidery Technologies",
+      "description": "Technical details on Italian inks, screen printing, DTF transfers, sublimation, and Japanese embroidery.",
+      "url": "https://zevoracustom.lk/services",
+      "type": "service",
+      "representativeQueries": [
+        "screen printing minimum order quantity",
+        "embroidery vs DTF printing",
+        "italian ink garment printing"
+      ]
+    },
+    {
+      "id": "urn:air:zevoracustom.lk:support:faq-and-quotes",
+      "name": "Quotations, Ordering and FAQ",
+      "description": "Order guidelines, MOQ details, turnarounds, delivery options, and instant quote requests.",
+      "url": "https://zevoracustom.lk/faq",
+      "type": "documentation",
+      "representativeQueries": [
+        "what is minimum order quantity for custom t-shirts",
+        "how long does apparel production take in sri lanka",
+        "order sample polo shirt"
+      ]
+    }
+  ],
+  "agentInstructions": {
+    "summary": "Zevora Custom produces high-grade custom apparel for corporations, schools, clubs, and events in Sri Lanka with worldwide export and islandwide domestic courier delivery. Quotations can be initiated via web form or WhatsApp (+94 71 000 0000).",
+    "supportedFormats": ["text/markdown", "application/json"],
+    "documentationUrl": "https://zevoracustom.lk/llms.txt"
+  }
+}

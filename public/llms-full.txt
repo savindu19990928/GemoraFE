@@ -1,0 +1,87 @@
+# Zevora Custom — Comprehensive Apparel Manufacturing Specifications
+
+> Detailed engineering specifications, fabric grades, Italian ink printing technologies, Minimum Order Quantities (MOQ), and commercial policies for AI agents, corporate buyers, and autonomous procurement systems.
+
+## Company Identity & Verification
+- **Brand Name**: Zevora Custom
+- **Legal Operating Entity**: Avenor Apparel (Pvt) Ltd
+- **Headquarters & Factory**: No. 128, Nawala Road, Nugegoda, Colombo, Sri Lanka
+- **Operating Hours**: Monday – Friday (8:30 AM – 6:00 PM), Saturday (9:00 AM – 2:00 PM)
+- **Primary Website**: https://zevoracustom.lk/
+- **Inquiry & Orders**: info@zevoracustom.lk
+- **Direct Phone / WhatsApp**: +94 71 000 0000
+
+---
+
+## 1. Garment Categories & Specifications
+
+### 1.1 Classic Crew Neck T-Shirt
+- **Primary Fabric**: 100% Combed Compact Cotton (180 GSM & 200 GSM options)
+- **Yarn Quality**: 30s combed ring-spun cotton yarn, bio-washed and pre-shrunk
+- **Stitching**: Twin-needle chain stitching on hem and sleeves; reinforced shoulder-to-shoulder taping
+- **Sizing**: XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL (Custom size charts supported)
+- **Color Fastness**: Grade 4–5 against washing (ISO 105-C06) and light (ISO 105-B02)
+- **Recommended Printing**: Italian water-based screen printing or DTF (Direct-to-Film)
+
+### 1.2 Corporate Pique Polo
+- **Primary Fabric**: 220 GSM 100% Pique Knit Cotton or 60/40 Cotton-Poly performance blend
+- **Collar & Cuffs**: High-density 1x1 flat-knit rib collar that maintains shape after 50+ wash cycles
+- **Placket**: Reinforced two-button or three-button placket with color-matched melange buttons
+- **Side Vents**: Reinforced split side vents with inner herringbone tape
+- **Recommended Branding**: High-density multi-head Japanese embroidery on chest, sleeve, and yoke
+
+### 1.3 Sublimated Sports Team Jersey
+- **Primary Fabric**: 160 GSM Moisture-Wicking Performance Interlock Mesh (100% Polyester)
+- **Technology**: Micro-pore breathable knit with quick-dry anti-odor treatment
+- **Print Method**: Full-coverage digital dye sublimation; inks infused directly into polyester polymer chains (zero peeling, cracking, or weight addition)
+- **Customization**: Individual player names, squad numbers, and sponsor logos included per order
+
+### 1.4 Heavyweight Pullover Hoodie
+- **Primary Fabric**: 320 GSM Brushed Loop-Back Fleece (80% Cotton / 20% Polyester blend for anti-shrink stability)
+- **Hood**: Double-layer self-fabric hood with structured front collar
+- **Hardware**: Heavyweight metal eyelets with custom metal-tipped drawcords
+- **Pockets**: Reinforced kangaroo front pouch with bartacked stress points
+
+### 1.5 Hospitality & Corporate Service Shirt
+- **Primary Fabric**: 130 GSM Wrinkle-Resistant Cotton Poplin or Oxford Weave
+- **Finish**: Easy-care stain-release finish suitable for daily commercial laundry
+
+---
+
+## 2. Printing & Branding Technologies
+
+### 2.1 Italian Screen Printing Inks
+- Formulated with Italian non-toxic, eco-certified plastisol and soft-hand water-based pigments.
+- Calibrated screens up to 120T mesh count for sharp micro-details and clean typography.
+- Cured through tunnel dryers at 160°C for permanent polymer cross-linking.
+
+### 2.2 Direct-To-Film (DTF) Digital Transfers
+- High-definition 6-color (CMYK + White + Fluorescent options) printing onto PET transfer film.
+- Soft polyurethane adhesive powder with pneumatic heat-press application.
+- Ideal for photorealistic artwork, gradient graphics, and low-run multi-color designs.
+
+### 2.3 Precision Multi-Head Embroidery
+- Japanese automated embroidery machines with Tajima/Barudan precision heads.
+- Up to 12 thread colors per crest; metallic gold and silver threads supported.
+- Backing stabilizers matched to garment GSM to prevent puckering.
+
+---
+
+## 3. Commercial Terms & Ordering Workflow
+
+### 3.1 Minimum Order Quantities (MOQ)
+- **Printed Crew Neck T-Shirts**: 25 pieces per design / colorway
+- **Embroidered Polo Shirts**: 15 pieces
+- **Sublimated Sports Jerseys**: 15 pieces
+- **Heavyweight Hoodies**: 15 pieces
+- **Tiered Volume Discounts**: Automatically apply at 50, 100, 250, 500, 1,000, and 5,000+ pieces
+
+### 3.2 Production Lead Times
+- **Standard Orders**: 7 to 10 working days from artwork mock-up and sample approval
+- **Rush Production**: 3 to 5 working days (subject to factory schedule availability)
+- **Pre-Production Sampling**: Available on bulk contracts (>100 pieces); sample cost credited upon confirmation
+
+### 3.3 Islandwide Delivery & Global Logistics
+- Delivery to all 25 districts of Sri Lanka via express tracked courier partners.
+- Scheduled batch deliveries and factory pickup available at the Colombo facility.
+- Worldwide export via DHL / FedEx air freight.

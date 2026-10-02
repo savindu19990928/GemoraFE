@@ -1,0 +1,20 @@
+# Zevora Custom
+
+> Premier custom t-shirt and apparel manufacturer in Sri Lanka, producing combed-cotton tees, corporate pique polos, sports jerseys, hoodies, and staff uniforms with Japanese precision stitching and Italian inks.
+
+Zevora Custom (operated by Avenor Apparel Pvt Ltd, Colombo, Sri Lanka) is a dedicated garment manufacturing and apparel branding facility. We produce high-durability custom apparel for businesses, global brands, startup merch drops, school societies, university batches, and sports clubs with nationwide delivery across Sri Lanka and worldwide export.
+
+## Core Pages
+
+- [Home](https://zevoracustom.lk/): Company overview, signature garment showcase, customer testimonials, and direct quotation requests.
+- [Apparel Catalog](https://zevoracustom.lk/catalog): Browse classic crew neck t-shirts, corporate pique polos, performance sports jerseys, 320 GSM fleece hoodies, and hospitality work shirts.
+- [Manufacturing Services](https://zevoracustom.lk/services): Detailed guide to our production technologies: Italian-ink screen printing, DTF full-color transfers, dye sublimation, and precision multi-head embroidery.
+- [Production Gallery](https://zevoracustom.lk/gallery): Photo documentary of factory floor operations, fabric cutting, screen calibration, and finished client batches.
+- [About Us](https://zevoracustom.lk/about): Factory background, Japanese sewing machinery, Italian inks, quality inspection benchmarks, and showroom location in Nugegoda, Colombo.
+- [Contact & Quotations](https://zevoracustom.lk/contact): Request instant customized apparel quotes, access Google Maps location, phone numbers, and direct WhatsApp chat (+94 71 000 0000).
+- [Frequently Asked Questions](https://zevoracustom.lk/faq): Production timelines (7–10 days), minimum order quantities (MOQ 25 pcs), sampling, fabric GSM options, and islandwide delivery.
+
+## Machine-Readable Resources & Documentation
+
+- [Full Apparel Technical Specifications](https://zevoracustom.lk/llms-full.txt): Comprehensive garment GSMs, stitch density, wash-test certifications, Italian ink formulas, and bulk B2B ordering tiers for LLMs.
+- [AI Agent Resource Discovery Catalog](https://zevoracustom.lk/ai-catalog.json): Autonomous AI Agent Resource Discovery (ARD v1.0) JSON manifest with structured endpoints and representative queries.
