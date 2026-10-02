@@ -58,9 +58,9 @@ Google Search displays favicons next to search results according to strict crite
 2. **Multi-resolution Windows ICO**:
    - `public/favicon.ico` and `/favicon.ico` containing `16x16`, `32x32`, and `48x48` layers.
    - Google directly checks `/favicon.ico` on site root.
-3. **Solid Black Background (#000000)**:
-   - Built with a solid black canvas (`#000000`) for maximum visual contrast on Google Search result pages (both white light-mode and dark-mode themes).
-   - Monogram is scaled to 70% with optical center balancing so it is guaranteed to fit inside Google's circular mask without clipping the corners or swashes of the logo.
+3. **Transparent Background (Alpha = 0)**:
+   - The favicon uses the gold ZVR monogram on a 100% transparent canvas (alpha = 0) with zero background boxes, squircles, or fill rectangles.
+   - Clean, borderless transparency ensures the gold emblem blends seamlessly directly into any browser tab theme or search result background.
 4. **Google Search Central Guidelines**:
    - Both the home page and favicon files are fully permitted in `robots.txt`.
    - Tags are declared in `index.html`:
