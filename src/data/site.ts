@@ -120,10 +120,10 @@ export const SIGNATURE_PIECES: SignaturePiece[] = [
 
 
 export const CONTACT = {
-  phone: '+94 71 000 0000',
-  phoneHref: 'tel:+94710000000',
-  whatsapp: '+94 71 000 0000',
-  whatsappHref: 'https://wa.me/94710000000',
+  phone: '+94 74 415 8154',
+  phoneHref: 'tel:+94744158154',
+  whatsapp: '+94 74 415 8154',
+  whatsappHref: 'https://wa.me/94744158154',
   email: 'info@zevoracustom.lk',
   emailHref: 'mailto:info@zevoracustom.lk',
   addressLines: ['Avenor Apparel (Pvt) Ltd', 'No. 128, Nawala Road', 'Nugegoda, Colombo, Sri Lanka'],
