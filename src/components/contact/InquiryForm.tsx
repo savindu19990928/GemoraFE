@@ -160,7 +160,7 @@ export function InquiryForm() {
             className={fieldClass}
             value={values.mobile_number}
             onChange={(e) => setField('mobile_number', e.target.value)}
-            placeholder="+94 71 000 0000"
+            placeholder="+94 74 415 8154"
             inputMode="tel" />
           
           {errors.mobile_number &&

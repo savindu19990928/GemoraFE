@@ -41,9 +41,29 @@ export function Services() {
     <main>
       <SeoHead
         title="Apparel Manufacturing & Printing Services | Zevora Custom Sri Lanka"
-        description="Comprehensive apparel production services: corporate t-shirts, event merchandise, school batch tees, sports team jerseys, staff uniforms, and custom logo printing."
+        description="Comprehensive apparel production services: corporate t-shirts, event merchandise, school batch tees, sports team jerseys, staff uniforms, and custom logo printing with Italian inks."
         canonicalPath="/services"
-        keywords="custom apparel services sri lanka, screen printing colombo, embroidery sri lanka, dtf printing colombo, uniform manufacturing sri lanka"
+        keywords="custom apparel services sri lanka, screen printing sri lanka, embroidery sri lanka, dtf printing sri lanka, sublimation jerseys sri lanka, uniform manufacturing sri lanka"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' }
+        ]}
+        jsonLd={{
+          '@type': 'ItemList',
+          name: 'Zevora Custom Manufacturing Services',
+          itemListElement: SERVICES.map((service, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'Service',
+              name: service.title,
+              description: service.summary,
+              url: `https://zevoracustom.lk/services#${service.slug}`,
+              provider: { '@id': 'https://zevoracustom.lk/#organization' },
+              areaServed: ['Sri Lanka', 'Worldwide']
+            }
+          }))
+        }}
       />
       <PageHero
         eyebrow="Our Services"

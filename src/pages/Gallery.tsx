@@ -63,9 +63,19 @@ export function Gallery() {
     <main>
       <SeoHead
         title="Production Gallery & Client Works | Zevora Custom Sri Lanka"
-        description="See real client productions from Zevora Custom: corporate polo orders, event marathon t-shirts, school batch apparel, and sports team jerseys manufactured in Colombo."
+        description="See real client productions from Zevora Custom: corporate polo orders, event marathon t-shirts, school batch apparel, and sports team jerseys manufactured in Wadduwa, Sri Lanka."
         canonicalPath="/gallery"
         keywords="custom t-shirt gallery, client apparel projects sri lanka, polo shirt printing examples, zevora work"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Gallery', path: '/gallery' }
+        ]}
+        jsonLd={{
+          '@type': 'CollectionPage',
+          name: 'Zevora Custom Production Gallery',
+          url: 'https://zevoracustom.lk/gallery',
+          about: { '@id': 'https://zevoracustom.lk/#organization' }
+        }}
       />
       {/* Touch screens get a purpose-built swipe carousel; desktop keeps the story viewer */}
       <div className="lg:hidden">

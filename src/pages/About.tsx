@@ -36,14 +36,24 @@ export function About() {
     <main>
       <SeoHead
         title="About Us | Precision Apparel Manufacturing | Zevora Custom Sri Lanka"
-        description="Learn about Zevora Custom and Avenor Apparel (Pvt) Ltd. Combining Japanese precision machinery, combed cotton yarn, and Italian printing inks for top-tier apparel manufacturing in Colombo."
+        description="Learn about Zevora Custom and Avenor Apparel (PVT) LTD. From Local Impact to Global Reach — combining Japanese precision machinery, combed cotton yarn, and Italian inks in Wadduwa, Sri Lanka."
         canonicalPath="/about"
-        keywords="about zevora custom, avenor apparel pvt ltd, apparel factory colombo, t-shirt manufacturer sri lanka"
+        keywords="about zevora custom, avenor apparel pvt ltd, apparel factory wadduwa, t-shirt manufacturer sri lanka"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'About Us', path: '/about' }
+        ]}
+        jsonLd={{
+          '@type': 'AboutPage',
+          name: 'About Zevora Custom',
+          url: 'https://zevoracustom.lk/about',
+          about: { '@id': 'https://zevoracustom.lk/#organization' }
+        }}
       />
       <PageHero
         eyebrow="About Us"
         title="Craftsmanship, technology and service — in every garment"
-        description="Zevora Custom — managed by Avenor Apparel (Pvt) Ltd — is a trusted promotional apparel partner producing premium custom T-shirts and branded clothing for organisations across Sri Lanka and beyond."
+        description="Zevora Custom — managed by Avenor Apparel (PVT) LTD — is a trusted promotional apparel partner producing premium custom T-shirts and branded clothing for organisations across Sri Lanka and beyond."
         image={IMAGES.team} />
       
 
@@ -64,7 +74,7 @@ export function About() {
               </p>
               <p>
                 Zevora Custom is owned and managed by{' '}
-                <span className="text-cream">Avenor Apparel (Pvt) Ltd</span>, the Colombo-based
+                <span className="text-cream">Avenor Apparel (PVT) LTD</span>, the Wadduwa-based
                 apparel manufacturer behind our production floor. Because the brand and the factory
                 answer to the same team, the person who quotes your order is the person who can
                 account for how it is cut, printed and packed.
@@ -101,14 +111,14 @@ export function About() {
             <div className="col-span-2 bg-graphite p-8">
               <dt className="text-[11px] uppercase tracking-widest2 text-gold">Managed by</dt>
               <dd className="mt-3 text-[14px] leading-relaxed text-mist">
-                <span className="text-cream">Avenor Apparel (Pvt) Ltd</span> — the registered company
+                <span className="text-cream">Avenor Apparel (PVT) LTD</span> — the registered company
                 that owns, produces and manages the Zevora Custom brand.
               </dd>
             </div>
             <div className="col-span-2 bg-coal p-8">
               <dt className="text-[11px] uppercase tracking-widest2 text-gold">Where we work</dt>
               <dd className="mt-3 text-[14px] leading-relaxed text-mist">
-                Colombo-based manufacturing with islandwide delivery and export shipping on request.
+                Wadduwa-based manufacturing with islandwide delivery and export shipping on request.
                 Corporate clients can visit the facility by appointment.
               </dd>
             </div>

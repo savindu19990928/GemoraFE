@@ -15,7 +15,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { AnimatedCounter } from '../AnimatedCounter';
 import { CtaButton } from '../CtaButton';
 import { smoothScrollToY } from '../../utils/signals';
-import { IMAGES, STATS } from '../../data/site';
+import { COMPANY, IMAGES, STATS } from '../../data/site';
 import { BrandCrest } from '../BrandCrest';
 import { EASE_SILK } from '../../utils/motion';
 
@@ -27,7 +27,7 @@ const FRAMES = [
   {
     src: IMAGES.hero,
     label: 'On our floor',
-    alt: 'Our sewing lines in Colombo, with machine operators finishing cotton T-shirts under task lighting'
+    alt: 'Our sewing lines in Wadduwa, with machine operators finishing cotton T-shirts under task lighting'
   },
   {
     src: IMAGES.production,
@@ -290,7 +290,7 @@ export function Hero() {
             className="relative h-1.5 w-1.5 bg-gold" />
 
           <span className="relative text-[9px] uppercase tracking-widest2 text-gold sm:text-[10px]">
-            Premium Apparel · Sri Lanka
+            {COMPANY.tagline}
           </span>
         </motion.div>
 

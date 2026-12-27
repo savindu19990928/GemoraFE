@@ -72,9 +72,16 @@ export function Footer() {
             </StaggerItem>
             <StaggerItem
               as="p"
+              motionType="fade"
+              duration={0.45}
+              className="mt-4 text-[11px] uppercase tracking-widest2 text-gold">
+              {COMPANY.tagline}
+            </StaggerItem>
+            <StaggerItem
+              as="p"
               distance={14}
               duration={0.5}
-              className="mt-6 max-w-sm text-[13px] leading-relaxed text-mist">
+              className="mt-4 max-w-sm text-[13px] leading-relaxed text-mist">
               
               Zevora Custom is a trusted promotional apparel partner, producing premium custom
               T-shirts and branded clothing for businesses, schools, universities, sports teams and

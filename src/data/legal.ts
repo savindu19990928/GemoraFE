@@ -17,7 +17,7 @@ export const PRIVACY_POLICY: LegalDocument = {
   title: 'Privacy Policy',
   updated: '1 August 2026',
   intro:
-  'Avenor Apparel (Pvt) Ltd, the company that owns and manages the Zevora Custom brand, respects your privacy. This policy explains what information we collect when you request a quotation or contact us, how we use it, and the choices available to you.',
+  'Avenor Apparel (PVT) LTD, the company that owns and manages the Zevora Custom brand, respects your privacy. This policy explains what information we collect when you request a quotation or contact us, how we use it, and the choices available to you.',
   sections: [
   {
     heading: '1. Information we collect',
@@ -74,7 +74,7 @@ export const PRIVACY_POLICY: LegalDocument = {
   {
     heading: '8. Contact',
     paragraphs: [
-    'Questions about this policy can be sent to info@zevoracustom.lk or posted to Avenor Apparel (Pvt) Ltd, No. 128, Nawala Road, Nugegoda, Colombo, Sri Lanka.']
+    'Questions about this policy can be sent to info@zevoracustom.lk or posted to Avenor Apparel (PVT) LTD, 16D Centre Road, Wadduwa, Sri Lanka.']
 
   }]
 
@@ -137,7 +137,7 @@ export const RETURNS_POLICY: LegalDocument = {
   {
     heading: '7. How to raise a claim',
     paragraphs: [
-    'Email info@zevoracustom.lk or WhatsApp +94 71 000 0000 with your order reference, photographs and a short description. We acknowledge every claim within two business days.']
+    'Email info@zevoracustom.lk or WhatsApp +94 74 415 8154 with your order reference, photographs and a short description. We acknowledge every claim within two business days.']
 
   }]
 
@@ -148,7 +148,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
   title: 'Terms of Service',
   updated: '1 August 2026',
   intro:
-  'These terms govern the use of this website and the supply of custom apparel by Avenor Apparel (Pvt) Ltd, trading as Zevora Custom. By requesting a quotation or placing an order, you agree to them.',
+  'These terms govern the use of this website and the supply of custom apparel by Avenor Apparel (PVT) LTD, trading as Zevora Custom. By requesting a quotation or placing an order, you agree to them.',
   sections: [
   {
     heading: '1. Quotations',
@@ -199,7 +199,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
   {
     heading: '8. Website content',
     paragraphs: [
-    'All text, imagery and branding on this website belong to Avenor Apparel (Pvt) Ltd and may not be reproduced without written permission. Portfolio imagery is published with client consent.']
+    'All text, imagery and branding on this website belong to Avenor Apparel (PVT) LTD and may not be reproduced without written permission. Portfolio imagery is published with client consent.']
 
   },
   {
@@ -235,7 +235,7 @@ export const SHIPPING_POLICY: LegalDocument = {
   {
     heading: '3. Collection',
     paragraphs: [
-    'Orders may be collected from our Nugegoda facility during business hours once we confirm they are ready. Please bring your order reference.']
+    'Orders may be collected from our Wadduwa facility during business hours once we confirm they are ready. Please bring your order reference.']
 
   },
   {

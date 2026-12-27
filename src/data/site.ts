@@ -12,7 +12,8 @@ export const LOGO_IMAGE = LOGO_MARK;
 /** The brand is produced and managed by this registered company. */
 export const COMPANY = {
   brand: 'Zevora Custom',
-  legalName: 'Avenor Apparel (Pvt) Ltd'
+  legalName: 'Avenor Apparel (PVT) LTD',
+  tagline: 'From Local Impact to Global Reach'
 };
 
 /** Documentary photography from our own floor and our own clients. */
@@ -126,11 +127,11 @@ export const CONTACT = {
   whatsappHref: 'https://wa.me/94744158154',
   email: 'info@zevoracustom.lk',
   emailHref: 'mailto:info@zevoracustom.lk',
-  addressLines: ['Avenor Apparel (Pvt) Ltd', 'No. 128, Nawala Road', 'Nugegoda, Colombo, Sri Lanka'],
+  addressLines: ['Avenor Apparel (PVT) LTD', '16D Centre Road', 'Wadduwa, Sri Lanka'],
   hours: ['Mon – Fri  ·  8.30 am – 6.00 pm', 'Saturday  ·  9.00 am – 2.00 pm', 'Sunday  ·  Closed'],
   mapEmbed:
-  'https://www.google.com/maps?q=Nawala+Road,+Nugegoda,+Sri+Lanka&output=embed',
-  mapLink: 'https://www.google.com/maps/search/?api=1&query=Nawala+Road+Nugegoda+Sri+Lanka'
+  'https://www.google.com/maps?q=16D+Centre+Road,+Wadduwa,+Sri+Lanka&output=embed',
+  mapLink: 'https://www.google.com/maps/search/?api=1&query=16D+Centre+Road+Wadduwa+Sri+Lanka'
 };
 
 export const SOCIALS = [
@@ -271,7 +272,7 @@ export const FAQS = [
 },
 {
   q: 'Do you deliver islandwide?',
-  a: 'Yes. We deliver to every district in Sri Lanka through trusted courier partners, and offer scheduled batch delivery for large orders. Colombo-area orders can also be collected from our facility.'
+  a: 'Yes. We deliver to every district in Sri Lanka through trusted courier partners, and offer scheduled batch delivery for large orders. Orders can also be collected from our Wadduwa facility.'
 },
 {
   q: 'What printing methods do you use?',

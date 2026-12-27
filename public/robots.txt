@@ -8,6 +8,7 @@ Allow: /ai-catalog.json
 Allow: /.well-known/
 Disallow: /api/
 
+# Search Engine Crawlers
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
@@ -15,14 +16,34 @@ Disallow: /api/
 User-agent: Googlebot-Image
 Allow: /
 
-# AI Agents & LLM Crawlers
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+
+# AI Agents, Answer Engines & LLM Crawlers
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-Web
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Google-Extended

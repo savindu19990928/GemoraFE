@@ -41,9 +41,19 @@ export function Contact() {
     <main>
       <SeoHead
         title="Contact Us & Request a Quote | Zevora Custom Sri Lanka"
-        description="Get in touch with Zevora Custom for quotes, sample requests, and custom apparel inquiries. Located at No. 128, Nawala Road, Nugegoda, Colombo, Sri Lanka. Fast WhatsApp and email responses."
+        description="Get in touch with Zevora Custom for quotes, sample requests, and custom apparel inquiries. Located at 16D Centre Road, Wadduwa, Sri Lanka. Fast WhatsApp and email responses."
         canonicalPath="/contact"
-        keywords="contact zevora custom, custom t-shirt quote sri lanka, apparel inquiry colombo, t-shirt manufacturer phone"
+        keywords="contact zevora custom, custom t-shirt quote sri lanka, apparel inquiry wadduwa, t-shirt manufacturer phone"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: '/contact' }
+        ]}
+        jsonLd={{
+          '@type': 'ContactPage',
+          name: 'Contact Zevora Custom',
+          url: 'https://zevoracustom.lk/contact',
+          mainEntity: { '@id': 'https://zevoracustom.lk/#organization' }
+        }}
       />
       <PageHero
         eyebrow="Contact"

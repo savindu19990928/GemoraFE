@@ -196,7 +196,17 @@ export function Catalog() {
         title="Apparel Catalog | Custom T-Shirts, Polos & Hoodies | Zevora Custom"
         description="Explore our full collection of custom apparel in Sri Lanka: premium combed cotton crew necks, corporate pique polos, sports team jerseys, hoodies, and uniforms."
         canonicalPath="/catalog"
-        keywords="custom t-shirts catalog, polo shirts sri lanka, sports jerseys, hoodies colombo, bulk t-shirts sri lanka"
+        keywords="custom t-shirts catalog, polo shirts sri lanka, sports jerseys, hoodies sri lanka, bulk t-shirts sri lanka"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Catalog', path: '/catalog' }
+        ]}
+        jsonLd={{
+          '@type': 'CollectionPage',
+          name: 'Zevora Custom Apparel Catalog',
+          url: 'https://zevoracustom.lk/catalog',
+          about: { '@id': 'https://zevoracustom.lk/#organization' }
+        }}
       />
       <PageHero
         eyebrow="Catalog"

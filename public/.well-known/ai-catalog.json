@@ -12,7 +12,7 @@
       "displayName": "Zevora Custom Apparel Manufacturing",
       "type": "text/markdown",
       "url": "https://zevoracustom.lk/llms.txt",
-      "description": "Zevora Custom garment manufacturing services: combed-cotton t-shirts, corporate pique polos, sports team jerseys, 320 GSM fleece hoodies, and hospitality staff uniforms with Japanese precision machinery and Italian inks.",
+      "description": "Zevora Custom (operated by Avenor Apparel (PVT) LTD, Wadduwa, Sri Lanka) — From Local Impact to Global Reach. Garment manufacturing services: combed-cotton t-shirts, corporate pique polos, sports team jerseys, 320 GSM fleece hoodies, and hospitality staff uniforms with Japanese precision machinery and Italian inks.",
       "tags": [
         "apparel",
         "custom-t-shirts",
@@ -33,11 +33,11 @@
       "representativeQueries": [
         "Custom t-shirt printing and manufacturing in Sri Lanka",
         "Corporate pique polo shirts with custom embroidery",
-        "Sports jersey full-dye sublimation printing Colombo",
+        "Sports jersey full-dye sublimation printing Sri Lanka",
         "Bulk hoodie manufacturing and quotation"
       ],
       "version": "1.0.0",
-      "updatedAt": "2026-10-02T00:00:00Z"
+      "updatedAt": "2026-12-28T00:00:00Z"
     },
     {
       "identifier": "urn:air:zevoracustom.lk:spec:full-guide",
@@ -65,7 +65,7 @@
         "Minimum order quantities MOQ and rush production lead times"
       ],
       "version": "1.0.0",
-      "updatedAt": "2026-10-02T00:00:00Z"
+      "updatedAt": "2026-12-28T00:00:00Z"
     },
     {
       "identifier": "urn:air:zevoracustom.lk:services:catalog-overview",
@@ -90,7 +90,7 @@
         "Custom apparel pricing Sri Lanka"
       ],
       "version": "1.0.0",
-      "updatedAt": "2026-10-02T00:00:00Z"
+      "updatedAt": "2026-12-28T00:00:00Z"
     }
   ]
 }

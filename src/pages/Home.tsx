@@ -14,7 +14,20 @@ import { Testimonials } from '../components/home/Testimonials';
 import { SectionHeading } from '../components/SectionHeading';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { CtaBanner } from '../components/CtaBanner';
+import { FAQS } from '../data/site';
 import { clearSiteCache } from '../utils/cache';
+
+const homeFaqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: FAQS.slice(0, 5).map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a
+    }
+  }))
+};
 
 export function Home() {
   useEffect(() => {
@@ -25,9 +38,10 @@ export function Home() {
     <main>
       <SeoHead
         title="Zevora Custom | Custom T-Shirts & Branded Apparel in Sri Lanka"
-        description="Sri Lanka's premier custom t-shirt and apparel manufacturer. Combed cotton t-shirts, corporate pique polos, sports jerseys, hoodies, and uniform printing with Italian inks & embroidery. Islandwide delivery."
+        description="From Local Impact to Global Reach — Sri Lanka's premier custom t-shirt and apparel manufacturer. Combed cotton t-shirts, corporate pique polos, sports jerseys, hoodies, and uniform printing with Italian inks & embroidery. Islandwide delivery and export."
         canonicalPath="/"
-        keywords="custom t-shirts sri lanka, t shirt printing colombo, branded apparel sri lanka, corporate polo shirts sri lanka, custom hoodies colombo, sports jerseys sri lanka, uniform manufacturers colombo, screen printing sri lanka, zevora custom"
+        keywords="custom t-shirts sri lanka, t shirt printing wadduwa, t shirt printing colombo, branded apparel sri lanka, corporate polo shirts sri lanka, custom hoodies sri lanka, sports jerseys sri lanka, uniform manufacturers sri lanka, screen printing sri lanka, zevora custom"
+        jsonLd={homeFaqSchema}
       />
       <Hero />
       <TrustMarquee />
